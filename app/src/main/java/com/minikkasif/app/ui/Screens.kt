@@ -551,7 +551,7 @@ fun NotesScreen(
                 posts.forEach { post ->
                     PostCard(
                         post = post,
-                        canDelete = post.profileId == state.activeProfileId,
+                        canDelete = true,
                         onDelete = { onDelete(post.id) }
                     )
                 }

@@ -337,7 +337,7 @@ class AppRepository private constructor(private val context: Context) {
                 id = "m" + System.currentTimeMillis().toString(36) +
                     Random.nextInt(1000, 10000).toString(36),
                 profileId = state.activeProfileId,
-                name = profile.name.ifBlank { "Ebeveyn" },
+                name = "Ebeveyn",
                 avatar = profile.avatar,
                 avatarColor = profile.avatarColor,
                 text = trimmed,
@@ -352,7 +352,7 @@ class AppRepository private constructor(private val context: Context) {
         var deleted = false
         update { state ->
             val post = state.board.firstOrNull { it.id == id }
-            if (post == null || post.profileId != state.activeProfileId) {
+            if (post == null) {
                 state
             } else {
                 deleted = true

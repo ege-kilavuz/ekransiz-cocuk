@@ -189,7 +189,7 @@ fun AppRoot(repository: AppRepository) {
                             state = state,
                             remainingMillis = remaining,
                             onStartTimer = { minutes ->
-                                if (!repository.startTimer(minutes)) {
+                                if (!repository.startTimer(minutes, updateGoal = false)) {
                                     notify("Süren bir ekransız zaman varken yenisi başlatılamaz.")
                                 }
                             },
@@ -221,7 +221,7 @@ fun AppRoot(repository: AppRepository) {
                             },
                             onDelete = { id ->
                                 val ok = repository.deletePost(id)
-                                if (!ok) notify("Bu notu silme yetkiniz yok.")
+                                if (!ok) notify("Not bulunamadı.")
                                 ok
                             }
                         )
