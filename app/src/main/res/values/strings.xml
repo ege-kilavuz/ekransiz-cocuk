@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ekransız Çocuk</string>
+    <string name="widget_label">Ekransız Süre</string>
+    <string name="widget_desc">Ekransız süreni, hedefini ve XP\'ni gösterir; dokunarak 10 dk mola başlatır.</string>
+</resources>
