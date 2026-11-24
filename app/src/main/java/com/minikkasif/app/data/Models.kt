@@ -15,11 +15,11 @@ enum class ThemeId(val key: String, val label: String, val emoji: String) {
 }
 
 enum class Category(val key: String, val label: String) {
-    OUTDOOR("outdoor", "Dışarıda"),
-    CREATE("create", "Üret"),
-    MOVE("move", "Hareket et"),
-    QUIET("quiet", "Sakin zaman"),
-    TOGETHER("together", "Birlikte");
+    OUTDOOR("outdoor", "Açık hava"),
+    CREATE("create", "Yaratıcılık"),
+    MOVE("move", "Hareket"),
+    QUIET("quiet", "Sakinlik"),
+    TOGETHER("together", "Birlikte zaman");
 
     companion object {
         fun fromKey(key: String?): Category = entries.firstOrNull { it.key == key } ?: OUTDOOR
@@ -33,8 +33,10 @@ data class ActivityItem(
     val category: Category,
     val time: String,
     val age: String,
+    val minAge: Int,
     val xp: Int,
     val desc: String,
+    val benefit: String,
     val materials: List<String>,
     val steps: List<String>,
     val tip: String
@@ -144,7 +146,17 @@ data class Sticker(
 
 data class Routine(
     val id: String,
-    val label: String
+    val label: String,
+    val description: String = ""
+)
+
+data class GuideArticle(
+    val id: String,
+    val emoji: String,
+    val title: String,
+    val summary: String,
+    val paragraphs: List<String>,
+    val checklist: List<String> = emptyList()
 )
 
 data class DayReport(

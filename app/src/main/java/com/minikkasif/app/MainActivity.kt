@@ -47,7 +47,7 @@ class MainActivity : ComponentActivity() {
         if (outcome != null) {
             Toast.makeText(
                 this,
-                "Mola tamamlandı · +${outcome.xp} XP",
+                "Ekransız süre tamamlandı · ${outcome.minutes} dk",
                 Toast.LENGTH_LONG
             ).show()
             repository.refreshWidget()

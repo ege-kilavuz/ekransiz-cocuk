@@ -36,13 +36,11 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.minikkasif.app.data.ActivityItem
-import com.minikkasif.app.data.Badge
 import com.minikkasif.app.data.DayReport
 import com.minikkasif.app.data.DateUtils
-import com.minikkasif.app.data.Level
+import com.minikkasif.app.data.GuideArticle
 import com.minikkasif.app.data.MissionStatus
 import com.minikkasif.app.data.Post
-import com.minikkasif.app.data.Sticker
 import com.minikkasif.app.data.ThemeId
 
 // ------------------------------------------------------------------ temel kart
@@ -266,10 +264,10 @@ fun WeekStrip(days: List<String>, today: String, hasProgress: (String) -> Boolea
     }
 }
 
-// ------------------------------------------------------------------ görev
+// ------------------------------------------------------------------ etkinlik
 
 @Composable
-fun MissionRow(
+fun ActivityRow(
     item: ActivityItem,
     status: MissionStatus,
     onClick: () -> Unit
@@ -305,19 +303,14 @@ fun MissionRow(
                 )
                 Text(
                     when (status) {
-                        MissionStatus.DONE -> "Tamamlandı · +${item.xp} XP"
-                        MissionStatus.PENDING -> "Onay bekliyor · +${item.xp} XP"
-                        MissionStatus.OPEN -> "${item.category.label} · +${item.xp} XP"
+                        MissionStatus.DONE -> "Bugün yapıldı"
+                        MissionStatus.PENDING -> "Onay bekliyor"
+                        MissionStatus.OPEN -> "${item.category.label} · ${item.age} · ${item.time}"
                     },
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 10.sp
                 )
             }
-            Text(
-                item.time,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                fontSize = 10.sp
-            )
             Spacer(Modifier.width(8.dp))
             Box(
                 modifier = Modifier
@@ -347,151 +340,11 @@ fun MissionRow(
     }
 }
 
-// ------------------------------------------------------------------ seviye
-
-@Composable
-fun LevelCard(
-    level: Level,
-    index: Int,
-    currentIndex: Int,
-    xp: Int,
-    progress: Float
-) {
-    val unlocked = index <= currentIndex
-    AppCard(
-        containerColor = if (index == currentIndex) {
-            MaterialTheme.colorScheme.primaryContainer
-        } else {
-            MaterialTheme.colorScheme.surface
-        }
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            AvatarBubble(level.emoji, "#fcf1d8", 42.dp)
-            Spacer(Modifier.width(12.dp))
-            Column(Modifier.weight(1f)) {
-                Text(
-                    level.name,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 14.sp,
-                    color = if (unlocked) MaterialTheme.colorScheme.onSurface
-                    else MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Text(
-                    level.description,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontSize = 10.sp
-                )
-                Spacer(Modifier.height(6.dp))
-                ThinProgress(progress)
-            }
-            Spacer(Modifier.width(10.dp))
-            Text(
-                when {
-                    index == currentIndex -> "Buradasın"
-                    unlocked -> "✓ Açıldı"
-                    else -> "🔒 ${level.xp} XP"
-                },
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                fontSize = 9.sp,
-                fontWeight = FontWeight.Bold,
-                textAlign = TextAlign.End
-            )
-        }
-    }
-}
-
-// ------------------------------------------------------------------ rozet / sticker
-
-@Composable
-fun BadgeCard(badge: Badge, value: Int, modifier: Modifier = Modifier) {
-    val unlocked = value >= badge.target
-    AppCard(
-        modifier = modifier,
-        containerColor = if (unlocked) {
-            MaterialTheme.colorScheme.secondaryContainer
-        } else {
-            MaterialTheme.colorScheme.surface
-        }
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                if (unlocked) badge.emoji else "🔒",
-                fontSize = 28.sp,
-                modifier = Modifier.width(40.dp),
-                textAlign = TextAlign.Center
-            )
-            Spacer(Modifier.width(8.dp))
-            Column(Modifier.weight(1f)) {
-                Text(
-                    badge.name,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 13.sp
-                )
-                Text(
-                    if (unlocked) "Başarım açıldı! ✨" else badge.description,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontSize = 10.sp
-                )
-                Spacer(Modifier.height(5.dp))
-                Text(
-                    "${value.coerceAtMost(badge.target)} / ${badge.target}",
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontSize = 9.sp,
-                    fontWeight = FontWeight.Bold
-                )
-                Spacer(Modifier.height(3.dp))
-                ThinProgress(value.toFloat() / badge.target.coerceAtLeast(1))
-            }
-        }
-    }
-}
-
-@Composable
-fun StickerCard(sticker: Sticker, earned: Boolean) {
-    Surface(
-        shape = RoundedCornerShape(12.dp),
-        color = if (earned) {
-            MaterialTheme.colorScheme.primaryContainer
-        } else {
-            MaterialTheme.colorScheme.surfaceVariant
-        },
-        border = BorderStroke(
-            1.dp,
-            if (earned) MaterialTheme.colorScheme.primary
-            else MaterialTheme.colorScheme.outline
-        )
-    ) {
-        Row(
-            modifier = Modifier.padding(9.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                if (earned) sticker.emoji else "🔒",
-                fontSize = 24.sp,
-                modifier = Modifier.width(34.dp),
-                textAlign = TextAlign.Center
-            )
-            Spacer(Modifier.width(6.dp))
-            Column {
-                Text(sticker.name, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                Text(
-                    sticker.description,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontSize = 10.sp
-                )
-            }
-        }
-    }
-}
-
-// ------------------------------------------------------------------ rapor / pano
+// ------------------------------------------------------------------ rapor
 
 @Composable
 fun ReportRow(report: DayReport) {
-    val maxUnits = maxOf(
-        report.activityCount.toFloat() / com.minikkasif.app.data.Rules.DAY_GOAL,
-        report.minutes.toFloat() / com.minikkasif.app.data.Rules.MINUTE_GOAL
-    )
+    val maxUnits = report.minutes.toFloat() / com.minikkasif.app.data.Rules.MINUTE_GOAL
     Row(
         modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -511,20 +364,81 @@ fun ReportRow(report: DayReport) {
         Box(Modifier.weight(1f).padding(horizontal = 6.dp)) {
             ThinProgress(maxUnits.coerceIn(0f, 1f))
         }
-        Column(horizontalAlignment = Alignment.End, modifier = Modifier.width(105.dp)) {
+        Column(horizontalAlignment = Alignment.End, modifier = Modifier.width(95.dp)) {
             Text(
-                "${report.activityCount} görev",
+                "${report.minutes} dk",
                 fontSize = 9.sp,
                 fontWeight = FontWeight.Bold
             )
             Text(
-                "${report.minutes} dk · ${report.xp} XP",
+                "${report.activityCount} etkinlik",
                 fontSize = 8.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
     }
 }
+
+// ------------------------------------------------------------------ rehber
+
+@Composable
+fun GuideCard(
+    article: GuideArticle,
+    expanded: Boolean,
+    onToggle: () -> Unit
+) {
+    AppCard(
+        containerColor = if (expanded) {
+            MaterialTheme.colorScheme.primaryContainer
+        } else {
+            MaterialTheme.colorScheme.surface
+        }
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(article.emoji, fontSize = 24.sp, modifier = Modifier.width(38.dp))
+            Column(Modifier.weight(1f)) {
+                Text(article.title, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                Text(
+                    article.summary,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = 10.sp
+                )
+            }
+            TextButton(onClick = onToggle) {
+                Text(if (expanded) "Kapat" else "Oku", fontSize = 10.sp)
+            }
+        }
+        if (expanded) {
+            Spacer(Modifier.height(8.dp))
+            article.paragraphs.forEach { paragraph ->
+                Text(paragraph, fontSize = 11.sp)
+                Spacer(Modifier.height(8.dp))
+            }
+            if (article.checklist.isNotEmpty()) {
+                Surface(
+                    shape = RoundedCornerShape(10.dp),
+                    color = MaterialTheme.colorScheme.surface,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(Modifier.padding(10.dp)) {
+                        Text(
+                            "Kontrol listesi",
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 11.sp
+                        )
+                        Spacer(Modifier.height(4.dp))
+                        article.checklist.forEach { item ->
+                            Text("☐ $item", fontSize = 10.sp)
+                            Spacer(Modifier.height(3.dp))
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// ------------------------------------------------------------------ not
 
 @Composable
 fun PostCard(post: Post, canDelete: Boolean, onDelete: () -> Unit) {
@@ -596,7 +510,7 @@ fun ThemeOption(
             Column {
                 Text("${theme.emoji} ${theme.label}", fontSize = 12.sp, fontWeight = FontWeight.Bold)
                 Text(
-                    if (selected) "Aktif konsept" else "Geçiş için dokun",
+                    if (selected) "Aktif tema" else "Seçmek için dokunun",
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 10.sp
                 )

@@ -34,7 +34,7 @@
             android:paddingTop="3dp"
             android:paddingRight="7dp"
             android:paddingBottom="3dp"
-            android:text="⭐ 0 XP"
+            android:text="✅ 0 etkinlik"
             android:textColor="#70551a"
             android:textSize="10sp"
             android:textStyle="bold" />
@@ -89,7 +89,7 @@
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:text="bugün ekransız zaman"
+                android:text="bugün ekransız süre"
                 android:textColor="#6b7a68"
                 android:textSize="9sp" />
         </LinearLayout>
@@ -139,7 +139,7 @@
             android:paddingTop="3dp"
             android:paddingRight="7dp"
             android:paddingBottom="3dp"
-            android:text="🔥 0 gün seri"
+            android:text="📅 0 gün"
             android:textColor="#70551a"
             android:textSize="10sp"
             android:textStyle="bold" />
@@ -153,7 +153,7 @@
             android:ellipsize="end"
             android:gravity="right"
             android:maxLines="1"
-            android:text="Harika gidiyorsun! 🌿"
+            android:text="Bugün henüz süre yok"
             android:textColor="#8a6d20"
             android:textSize="10sp"
             android:textStyle="bold" />
@@ -189,3 +189,4 @@
             android:textStyle="bold" />
     </LinearLayout>
 </LinearLayout>
+

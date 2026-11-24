@@ -121,7 +121,7 @@ class AppRepository private constructor(private val context: Context) {
         val index = current.profiles.size
         val profile = Profile(
             id = id,
-            name = "Kaşif ${index + 1}",
+            name = "Çocuk ${index + 1}",
             avatar = Content.avatars[index % Content.avatars.size],
             avatarColor = Content.avatarColors[index % Content.avatarColors.size]
         )
@@ -147,33 +147,15 @@ class AppRepository private constructor(private val context: Context) {
         return true
     }
 
-    // ---------------------------------------------------------------- görevler
+    // ---------------------------------------------------------------- etkinlikler
 
+    /** Ebeveyn etkinliği yaptı olarak işaretler; onay akışı yoktur. */
     fun completeActivity(activityId: String): ActionResult? {
         if (Content.activity(activityId) == null) return null
         val current = _state.value
         val today = DateUtils.todayKey()
         val status = Progression.status(current.activeProfile, activityId, today)
         if (status != MissionStatus.OPEN) return null
-
-        if (current.requireApproval) {
-            update { state ->
-                val profile = state.activeProfile
-                val pending = (
-                    profile.pending + PendingTask(
-                        activityId = activityId,
-                        day = today,
-                        at = System.currentTimeMillis()
-                    )
-                    ).takeLast(Rules.MAX_PENDING)
-                state.copy(
-                    profiles = state.profiles + (
-                        state.activeProfileId to profile.copy(pending = pending)
-                        )
-                )
-            }
-            return ActionResult("Görev onaya gönderildi. ⏳")
-        }
         return award(activityId, today)
     }
 
@@ -188,7 +170,7 @@ class AppRepository private constructor(private val context: Context) {
         val alreadyDone = profile.days[task.day]?.activities?.contains(task.activityId) == true
         if (alreadyDone) {
             removePending(task.activityId, task.day)
-            return ActionResult("Bu görev zaten tamamlanmış. ✓")
+            return ActionResult("Bu etkinlik zaten işaretlenmiş. ✓")
         }
 
         val awarded = award(task.activityId, task.day) ?: return null
@@ -238,9 +220,7 @@ class AppRepository private constructor(private val context: Context) {
             )
             val newBadges = Progression.newBadges(profile, updated, day)
             result = ActionResult(
-                message = newBadges.firstOrNull()?.let {
-                    "Yeni başarım: ${it.name} ${it.emoji}"
-                } ?: "Harika! ${item.xp} XP kazandın. ⭐",
+                message = "Etkinlik kaydedildi. ✓",
                 newBadge = newBadges.firstOrNull()
             )
             state.copy(
@@ -357,7 +337,7 @@ class AppRepository private constructor(private val context: Context) {
                 id = "m" + System.currentTimeMillis().toString(36) +
                     Random.nextInt(1000, 10000).toString(36),
                 profileId = state.activeProfileId,
-                name = profile.name.ifBlank { "Kaşif" },
+                name = profile.name.ifBlank { "Ebeveyn" },
                 avatar = profile.avatar,
                 avatarColor = profile.avatarColor,
                 text = trimmed,

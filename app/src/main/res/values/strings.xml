@@ -2,5 +2,5 @@
 <resources>
     <string name="app_name">Ekransız Çocuk</string>
     <string name="widget_label">Ekransız Süre</string>
-    <string name="widget_desc">Ekransız süreni, hedefini ve XP\'ni gösterir; dokunarak 10 dk mola başlatır.</string>
+    <string name="widget_desc">Bugünkü ekransız süreyi ve hedefi gösterir; dokunarak 10 dakikalık süre başlatır.</string>
 </resources>

@@ -34,21 +34,18 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.minikkasif.app.data.AppRepository
 import com.minikkasif.app.data.Content
-import com.minikkasif.app.data.DateUtils
-import com.minikkasif.app.data.PendingTask
 import com.minikkasif.app.data.Progression
-import com.minikkasif.app.data.TimerOutcome
 import com.minikkasif.app.speech.Speaker
 import com.minikkasif.app.timer.TimerScheduler
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 private enum class Tab(val label: String, val emoji: String) {
-    HOME("Ana", "🏡"),
-    MISSIONS("Görev", "🌿"),
-    JOURNEY("Yolculuk", "🧭"),
-    REWARDS("Ödüller", "🏅"),
-    BOARD("Pano", "💬")
+    PANEL("Panel", "🏠"),
+    ACTIVITIES("Etkinlikler", "🧩"),
+    REPORT("Rapor", "📊"),
+    GUIDE("Rehber", "📚"),
+    NOTES("Notlar", "📝")
 }
 
 @Composable
@@ -61,20 +58,19 @@ fun AppRoot(repository: AppRepository) {
         scope.launch { snackbarHost.showSnackbar(message) }
     }
 
-    var tabName by rememberSaveable { mutableStateOf(Tab.HOME.name) }
-    var showSettings by rememberSaveable { mutableStateOf(false) }
-    var showParent by rememberSaveable { mutableStateOf(false) }
+    var tabName by rememberSaveable { mutableStateOf(Tab.PANEL.name) }
+    var showSettings by remember { mutableStateOf(false) }
     var showGate by remember { mutableStateOf(false) }
     var activityId by rememberSaveable { mutableStateOf<String?>(null) }
     var showProfiles by remember { mutableStateOf(false) }
-    var celebrationTitle by remember { mutableStateOf<String?>(null) }
-    var celebrationBody by remember { mutableStateOf("") }
+    var infoTitle by remember { mutableStateOf<String?>(null) }
+    var infoBody by remember { mutableStateOf("") }
     var remaining by remember { mutableStateOf(0L) }
 
-    val tab = Tab.entries.firstOrNull { it.name == tabName } ?: Tab.HOME
+    val tab = Tab.entries.firstOrNull { it.name == tabName } ?: Tab.PANEL
     val timer = state.timer
 
-    // Tek zamanlayıcı: süre bitince krediyi yalnızca bir kez işler.
+    // Tek zamanlayıcı: süre bitince kaydı yalnızca bir kez işler.
     LaunchedEffect(timer?.endAt) {
         if (timer == null) {
             remaining = 0L
@@ -87,10 +83,11 @@ fun AppRoot(repository: AppRepository) {
                 val outcome = repository.settleTimer()
                 if (outcome != null) {
                     if (state.soundEnabled) {
-                        Speaker.speak(context, "Ekransız molan tamamlandı. Harika gidiyorsun!")
+                        Speaker.speak(context, "Ekransız süre tamamlandı. Çocuğunuzla güzel bir zaman geçirdiniz.")
                     }
-                    celebrationTitle = "Mola tamamlandı! 🎉"
-                    celebrationBody = outcomeMessage(outcome)
+                    infoTitle = "Ekransız süre tamamlandı"
+                    infoBody = "${outcome.minutes} dakikalık ekransız süre kaydedildi.\n\n" +
+                        "Birlikte geçirdiğiniz zaman için teşekkürler."
                 }
                 break
             }
@@ -102,15 +99,14 @@ fun AppRoot(repository: AppRepository) {
     val openActivity: (String) -> Unit = { activityId = it }
 
     BackHandler(
-        enabled = showSettings || showParent || showGate || showProfiles ||
-            activityId != null || celebrationTitle != null
+        enabled = showSettings || showGate || showProfiles ||
+            activityId != null || infoTitle != null
     ) {
         when {
-            celebrationTitle != null -> celebrationTitle = null
+            infoTitle != null -> infoTitle = null
             activityId != null -> activityId = null
             showProfiles -> showProfiles = false
             showGate -> showGate = false
-            showParent -> showParent = false
             showSettings -> showSettings = false
         }
     }
@@ -119,7 +115,7 @@ fun AppRoot(repository: AppRepository) {
         snackbarHost = { SnackbarHost(snackbarHost) },
         containerColor = MaterialTheme.colorScheme.background,
         bottomBar = {
-            if (!showSettings && !showParent) {
+            if (!showSettings) {
                 NavigationBar {
                     Tab.entries.forEach { item ->
                         NavigationBarItem(
@@ -139,74 +135,43 @@ fun AppRoot(repository: AppRepository) {
                 .fillMaxSize()
         ) {
             AppHeader(
-                title = when {
-                    showParent -> "Ebeveyn alanı"
-                    showSettings -> "Ayarlar"
-                    else -> tab.label
-                },
+                title = if (showSettings) "Ayarlar" else tab.label,
                 subtitle = when {
-                    showParent -> "Yetişkin onayı ve yedekleme"
-                    showSettings -> "Görünüm, deneyim ve kaşifler"
-                    tab == Tab.HOME -> "Bugün de ekransız bir gün 🌿"
-                    tab == Tab.MISSIONS -> "${Content.activities.size} görev seni bekliyor"
-                    tab == Tab.JOURNEY -> "Seviye ${Progression.levelFor(Progression.totalXp(state.activeProfile)).name}"
-                    tab == Tab.REWARDS -> "Başarımlar ve çıkartmalar"
-                    else -> "Ailenle paylaş"
+                    showSettings -> "Tercihler, güvenlik ve yedekleme"
+                    tab == Tab.PANEL -> "Bugünkü ekransız özet"
+                    tab == Tab.ACTIVITIES -> "${Content.activities.size} etkinlik · birlikte yapın"
+                    tab == Tab.REPORT -> "Ekransız zaman ve etkinlik geçmişi"
+                    tab == Tab.GUIDE -> "Ekran süresi için pratik öneriler"
+                    else -> "Gözlemlerinizi kaydedin"
                 },
-                showBack = showSettings || showParent,
-                onBack = {
-                    if (showParent) showParent = false else showSettings = false
-                },
-                showSettings = !showSettings && !showParent,
+                showBack = showSettings,
+                onBack = { showSettings = false },
+                showSettings = !showSettings,
                 onSettings = {
-                    showSettings = true
-                    showParent = false
+                    if (repository.hasPin()) {
+                        showGate = true
+                    } else {
+                        showSettings = true
+                    }
                 }
             )
 
             Box(modifier = Modifier.weight(1f)) {
-                when {
-                    showParent -> ParentPanel(
-                        state = state,
-                        onApprove = { task: PendingTask ->
-                            val result = repository.approve(task)
-                            if (result == null) {
-                                notify("Görev onaylanamadı.")
-                            } else {
-                                notify(result.message)
-                                result.newBadge?.let { badge ->
-                                    celebrationTitle = "Yeni başarım! ${badge.emoji}"
-                                    celebrationBody = "${badge.name}\n\n${badge.description}"
-                                }
-                            }
-                        },
-                        onReject = { task: PendingTask ->
-                            if (repository.reject(task)) {
-                                notify("Görev reddedildi.")
-                            } else {
-                                notify("Görev bulunamadı.")
-                            }
-                        },
-                        onSetPin = { pin -> repository.setPin(pin) },
-                        onClearPin = { repository.clearPin() },
-                        onExport = { repository.exportJson() },
-                        onImport = { raw -> repository.importJson(raw) },
-                        onMessage = notify
-                    )
-
-                    showSettings -> SettingsScreen(
+                if (showSettings) {
+                    SettingsScreen(
                         state = state,
                         onTheme = { repository.setTheme(it) },
                         onFont = { repository.setFontSize(it) },
                         onSound = { repository.setSoundEnabled(it) },
                         onContrast = { repository.setHighContrast(it) },
-                        onApproval = { repository.setRequireApproval(it) },
                         onGoal = { repository.setGoalMinutes(it) },
                         onRoutine = { id, enabled -> repository.setRoutine(id, enabled) },
                         onOpenProfiles = { showProfiles = true },
-                        onOpenParent = {
-                            if (repository.hasPin()) showGate = true else showParent = true
-                        },
+                        onSetPin = { pin -> repository.setPin(pin) },
+                        onClearPin = { repository.clearPin() },
+                        onExport = { repository.exportJson() },
+                        onImport = { raw -> repository.importJson(raw) },
+                        onMessage = notify,
                         alarmSettingsAvailable = alarmSettingsIntent != null,
                         onAlarmSettings = {
                             alarmSettingsIntent?.let { intent ->
@@ -218,36 +183,36 @@ fun AppRoot(repository: AppRepository) {
                             }
                         }
                     )
-
-                    else -> when (tab) {
-                        Tab.HOME -> HomeScreen(
+                } else {
+                    when (tab) {
+                        Tab.PANEL -> PanelScreen(
                             state = state,
                             remainingMillis = remaining,
                             onStartTimer = { minutes ->
                                 if (!repository.startTimer(minutes)) {
-                                    notify("Süren mola bitmeden yenisini başlatamazsın.")
+                                    notify("Süren bir ekransız zaman varken yenisi başlatılamaz.")
                                 }
                             },
                             onCancelTimer = {
                                 repository.cancelTimer()
-                                notify("Mola iptal edildi. XP verilmedi.")
+                                notify("Ekransız süre iptal edildi.")
                             },
                             onOpenActivity = openActivity,
-                            onOpenMissions = { tabName = Tab.MISSIONS.name },
+                            onOpenActivities = { tabName = Tab.ACTIVITIES.name },
                             onOpenProfiles = { showProfiles = true },
                             onRoutine = { id, enabled -> repository.setRoutine(id, enabled) }
                         )
 
-                        Tab.MISSIONS -> MissionsScreen(
+                        Tab.ACTIVITIES -> ActivitiesScreen(
                             state = state,
                             onOpenActivity = openActivity
                         )
 
-                        Tab.JOURNEY -> JourneyScreen(state)
+                        Tab.REPORT -> ReportScreen(state)
 
-                        Tab.REWARDS -> RewardsScreen(state)
+                        Tab.GUIDE -> GuideScreen()
 
-                        Tab.BOARD -> BoardScreen(
+                        Tab.NOTES -> NotesScreen(
                             state = state,
                             onPost = { text ->
                                 val ok = repository.addPost(text)
@@ -256,7 +221,7 @@ fun AppRoot(repository: AppRepository) {
                             },
                             onDelete = { id ->
                                 val ok = repository.deletePost(id)
-                                if (!ok) notify("Bu notu silme yetkin yok.")
+                                if (!ok) notify("Bu notu silme yetkiniz yok.")
                                 ok
                             }
                         )
@@ -271,19 +236,14 @@ fun AppRoot(repository: AppRepository) {
         ActivityDetailDialog(
             item = activity,
             status = Progression.status(state.activeProfile, activity.id),
-            requireApproval = state.requireApproval,
             onDismiss = { activityId = null },
             onComplete = {
                 val result = repository.completeActivity(activity.id)
                 activityId = null
                 if (result == null) {
-                    notify("Bu görev zaten tamamlanmış.")
+                    notify("Bu etkinlik bugün zaten işaretlenmiş.")
                 } else {
                     notify(result.message)
-                    result.newBadge?.let { badge ->
-                        celebrationTitle = "Yeni başarım! ${badge.emoji}"
-                        celebrationBody = "${badge.name}\n\n${badge.description}"
-                    }
                 }
             }
         )
@@ -301,13 +261,13 @@ fun AppRoot(repository: AppRepository) {
             onColor = { repository.setAvatarColor(it) },
             onAddProfile = {
                 val id = repository.addProfile()
-                if (id == null) notify("En fazla ${com.minikkasif.app.data.Rules.MAX_PROFILES} kaşif eklenebilir.")
+                if (id == null) notify("En fazla ${com.minikkasif.app.data.Rules.MAX_PROFILES} çocuk profili eklenebilir.")
             },
             onSwitchProfile = { id ->
                 if (repository.switchProfile(id)) {
-                    notify("Kaşif değiştirildi.")
+                    notify("Çocuk profili değiştirildi.")
                 } else {
-                    notify("Mola sürerken kaşif değiştirilemez.")
+                    notify("Süre devam ederken profil değiştirilemez.")
                 }
             }
         )
@@ -315,15 +275,15 @@ fun AppRoot(repository: AppRepository) {
 
     if (showGate) {
         PinDialog(
-            title = "Ebeveyn doğrulaması",
-            description = "Ebeveyn alanını açmak için PIN gir.",
+            title = "Ebeveyn kilidi",
+            description = "Ayarları açmak için PIN'inizi girin.",
             confirmLabel = "Aç",
             errorText = "PIN hatalı.",
             onDismiss = { showGate = false },
             onSubmit = { pin ->
                 if (repository.verifyPin(pin)) {
                     showGate = false
-                    showParent = true
+                    showSettings = true
                     true
                 } else {
                     false
@@ -332,11 +292,11 @@ fun AppRoot(repository: AppRepository) {
         )
     }
 
-    celebrationTitle?.let { title ->
-        CelebrationDialog(
+    infoTitle?.let { title ->
+        InfoDialog(
             title = title,
-            body = celebrationBody,
-            onDismiss = { celebrationTitle = null }
+            body = infoBody,
+            onDismiss = { infoTitle = null }
         )
     }
 }
@@ -381,25 +341,4 @@ private fun AppHeader(
             }
         }
     }
-}
-
-private fun outcomeMessage(outcome: TimerOutcome): String {
-    val parts = mutableListOf<String>()
-    parts += "⏱️ ${outcome.minutes} dakika tamamlandı · +${outcome.xp} XP"
-
-    if (outcome.newStickers.isNotEmpty()) {
-        val names = outcome.newStickers.mapNotNull { id ->
-            Content.stickers.firstOrNull { it.id == id }?.let { "${it.emoji} ${it.name}" }
-        }
-        if (names.isNotEmpty()) {
-            parts += "Yeni çıkartma: ${names.joinToString(", ")}"
-        }
-    }
-
-    if (outcome.newBadges.isNotEmpty()) {
-        val names = outcome.newBadges.joinToString(", ") { "${it.emoji} ${it.name}" }
-        parts += "Yeni başarım: $names"
-    }
-
-    return parts.joinToString("\n\n")
 }

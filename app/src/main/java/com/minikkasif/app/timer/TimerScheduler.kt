@@ -45,10 +45,10 @@ object TimerScheduler {
 
         val channel = NotificationChannel(
             CHANNEL_ID,
-            "Ekransız mola",
+            "Ekransız süre",
             NotificationManager.IMPORTANCE_HIGH
         ).apply {
-            description = "Ekransız mola süresi bitince haber verir."
+            description = "Ekransız süre bitince haber verir."
             enableVibration(true)
             vibrationPattern = longArrayOf(0, 250, 150, 250)
             setSound(
@@ -103,14 +103,14 @@ object TimerScheduler {
         if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return
 
         val body = if (minutes > 0) {
-            "$minutes dakika ekransız zaman tamamlandı. Harika!"
+            "$minutes dakikalık ekransız süre tamamlandı. Birlikte geçirdiğiniz zaman için teşekkürler."
         } else {
-            "Ekransız molan tamamlandı. Harika!"
+            "Ekransız süre tamamlandı."
         }
 
         val builder = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_timer)
-            .setContentTitle("Ekransız mola bitti! ⏰")
+            .setContentTitle("Ekransız süre tamamlandı ⏰")
             .setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))
             .setContentIntent(openAppIntent(context))
@@ -125,7 +125,7 @@ object TimerScheduler {
             )
             .addAction(
                 R.drawable.ic_timer,
-                "Tamam",
+                "Kapat",
                 actionIntent(context, ACTION_DISMISS, REQUEST_DISMISS)
             )
 

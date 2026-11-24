@@ -1,42 +1,64 @@
-# Ekransız Çocuk — Kotlin / Jetpack Compose
+# Ekransız Çocuk — Ebeveyn Paneli
 
-HTML + WebView sürümünün native Kotlin karşılığı. Aynı ürün fikri korunuyor:
-çocuğu ekrandan uzaklaştıran kısa görevler, ekransız mola sayacı, XP / seviye /
-rozet / çıkartma ilerlemesi, aile panosu ve ana ekran widget'ı.
+Çocukların ekran süresini azaltmak isteyen **ebeveynler** için tasarlanmış,
+tamamen çevrimdışı bir Android uygulaması. Çocuğa değil, çocuğun ekran
+alışkanlığını yöneten yetişkine hitap eder: birlikte yapılacak etkinlikler,
+ekransız süre takibi, haftalık rapor, yaşa göre rehber ve gözlem notları.
 
 - Paket: `com.minikkasif.app`
-- Sürüm: 2.0-kotlin (versionCode 8)
+- Sürüm: **3.0-ebeveyn** (versionCode 9)
 - minSdk 23 · targetSdk 34 · compileSdk 35
-- Kotlin 2.0.20 · Compose BOM 2024.09.03 · AGP 8.5.2 · Gradle 8.7
-- İnternet izni yok, reklam yok, analitik yok. Tüm veri cihazda.
+- Kotlin 2.0.20 · Jetpack Compose Material3
+- **İnternet izni yok**, reklam yok, analitik yok. Tüm veri cihazda kalır.
+
+## Ne işe yarar?
+
+| Sekme | Ebeveyne sağladığı |
+|---|---|
+| **Panel** | Seçili çocuğun günlük özeti, ekransız süre başlatma, günün etkinlik önerileri, aile kuralları, günün ipucu |
+| **Etkinlikler** | 8 ekransız etkinlik; kategori ve yaş filtresi, malzemeler, adımlar, kazanım ve güvenlik notu |
+| **Rapor** | Son 7/30 gün; toplam ekransız süre, etkinlik sayısı, aktif gün, günlük dağılım, raporu paylaşma |
+| **Rehber** | Yaşa göre genel ekran çerçevesi ve 6 kısa ebeveyn makalesi (kapatma geçişi, planlama, birlikte izleme, aile sözleşmesi) |
+| **Notlar** | Çocuğunuzun ekran alışkanlıklarına dair gözlem günlüğü |
+| **Ayarlar** | Çocuk profilleri, 6 tema, yazı boyutu, kontrast, günlük hedef, aile kuralları, bildirimler, PIN kilidi, yedekleme |
+
+Ekransız süre bitince uygulama içinde bilgi penceresi ve isteğe bağlı Türkçe
+sesli bildirim; arka plandaysa "5 dk daha / Kapat" aksiyonlu bildirim gelir.
+Ana ekran widget'ı bugünkü süreyi ve hedefi gösterir, dokununca 10 dakikalık
+süre başlatır.
+
+## Ebeveyn odağında alınan kararlar
+
+- **Oyunlaştırma arayüzden kaldırıldı.** XP, seviye, rozet, çıkartma ve
+  "kaşif" dili artık gösterilmiyor. Bu alanlar yalnızca eski yedeklerle veri
+  uyumluluğu için içeride tutuluyor.
+- **Onay akışı kaldırıldı.** Uygulamayı zaten ebeveyn kullandığı için
+  "görevi onaya gönder / onayla" adımı yok; etkinlik doğrudan kaydedilir.
+- **PIN artık ayarları korur.** Eski sürümdeki ayrı "ebeveyn alanı" yerine,
+  PIN etkinse dişli simgesine basıldığında PIN sorulur.
+- **Dil yetişkinlere hitap eder.** "Çocuğunuzla birlikte...", "Kazanım:",
+  "Güvenlik notu", "Gözlem notu" gibi ifadeler kullanılır.
+- **Rehber içeriği bilgilendiricidir.** Tıbbi tavsiye değildir; metinlerde
+  uzmana danışma notu bulunur.
 
 ## Nasıl derlenir
 
-1. Android Studio (Ladybug veya daha yeni) ile bu klasörü aç.
-2. Studio `local.properties` içine `sdk.dir` satırını kendi SDK yolunla ekler.
-3. İlk açılışta Gradle bağımlılıkları indirir (internet gerekir).
-4. `Run ▶` ile emülatör/cihaza kur veya `Build > Build APK(s)`.
+Android Studio (Ladybug veya daha yeni) ile klasörü açıp `Run ▶` demek yeterli.
 
 Komut satırı:
 
 ```powershell
-# Android Studio'nun gömülü JDK 17'si ile:
 $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
 .\gradlew.bat assembleDebug
 ```
 
-> **Durum: derlendi.** JDK 17 (Temurin) + Android SDK 35 ile
-> `assembleDebug` başarıyla tamamlandı (36 görev, hata yok; yalnızca iki
-> `statusBarColor` deprecation uyarısı).
->
-> APK: `app/build/outputs/apk/debug/app-debug.apk` (~9,4 MB)
->
-> Cihaz/emülatör bağlı olmadığı için kurulum ve canlı test yapılmadı.
+> **Durum: derlendi.** JDK 17 (Temurin) + Android SDK 35 ile `assembleDebug`
+> başarıyla tamamlandı. APK: `app/build/outputs/apk/debug/app-debug.apk`.
 >
 > **Önemli — Türkçe karakterli yol:** Proje yolu `Varsayılan Proje` gibi
-> non-ASCII karakter içeriyorsa komut satırındaki Gradle wrapper Java
-> classpath'ini bulamaz (`ClassNotFoundException: GradleWrapperMain`).
-> Çözüm: ASCII bir junction üzerinden derleyin:
+> non-ASCII karakter içeriyorsa komut satırı Gradle'ı
+> `ClassNotFoundException: GradleWrapperMain` ile durur. ASCII bir junction
+> üzerinden derleyin:
 >
 > ```powershell
 > New-Item -ItemType Junction -Path C:\ekbuild `
@@ -45,106 +67,76 @@ $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
 > .\gradlew.bat assembleDebug
 > ```
 >
-> Çıktı yine gerçek proje klasörüne yazılır. Android Studio bu sorundan
-> genellikle etkilenmez; komut satırı için geçerlidir.
+> Çıktı gerçek proje klasörüne yazılır. Android Studio bu sorundan etkilenmez.
 
-## Ekranlar
+## Kurulum
 
-| Sekme | İçerik |
-|---|---|
-| Ana | Kaşif kartı, seviye çubuğu, hafta şeridi, mola sayacı, günün 2 görevi, aile rutinleri |
-| Görev | 8 aktivite, kategori filtresi, durum (açık / onay bekliyor / tamam) |
-| Yolculuk | 5 seviye, keşif yarışı eşikleri, son 7 gün raporu, istatistikler |
-| Ödüller | 13 başarım, 4 çıkartma |
-| Pano | Aile notları (silme yalnızca kendi notunda) |
-| Ayarlar | 6 tema, yazı boyutu, yüksek kontrast, ses, ebeveyn onayı, hedef, rutinler, profiller |
-| Ebeveyn alanı | PIN kapısı, görev onay/red, PIN belirleme/kaldırma, yedek dışa/içe aktarma |
-
-Mola bitince uygulama içinde kutlama diyaloğu + isteğe bağlı Türkçe TTS;
-arka plandaysa bildirim (5 dk daha / Tamam aksiyonlarıyla).
+APK'yı telefona kopyalayıp açın; gerekirse "bilinmeyen kaynaklara izin ver"
+deyin. GitHub sürümleri: `ege-kilavuz/ekransiz-cocuk` (özel depo).
 
 ## Mimari
 
 ```
 data/
-  Models.kt        AppState, Profile, DayData, TimerState, Badge...
-  Content.kt       Rules + 8 aktivite, seviye, rozet, çıkartma, rutin, avatar
-  DateUtils.kt     Calendar tabanlı gün anahtarları, biçimlendirme
-  Progression.kt   XP, seviye, seri, rozet/çıkartma, haftalık rapor (saf Kotlin)
+  Models.kt        AppState, Profile, DayData, TimerState, GuideArticle...
+  Content.kt       ebeveyn içerikleri: etkinlikler, rehber, rutinler, ipuçları
+  DateUtils.kt     takvim tabanlı gün anahtarları ve biçimlendirme
+  Progression.kt   süre, seri, rapor hesapları (saf Kotlin)
   PinHasher.kt     rastgele tuz + SHA-256
   StateCodec.kt    JSON kalıcılık + eski HTML yedeği okuyucu
   Backup.kt        dışa/içe aktarma zarfı (PIN'siz)
-  AppRepository.kt TEK doğruluk kaynağı: StateFlow<AppState> + tüm mutasyonlar
+  AppRepository.kt TEK doğruluk kaynağı: StateFlow<AppState>
 timer/
   TimerScheduler.kt  AlarmManager, kanal, bildirim
-  TimerReceiver.kt   alarm / hızlı başlat / uzat / kapat (dışa kapalı)
-  BootReceiver.kt    açılışta krediyi işle + alarmı yeniden kur
+  TimerReceiver.kt   alarm / hızlı başlat / uzat / kapat
+  BootReceiver.kt    açılışta süreyi işle + alarmı yeniden kur
 widget/
   WidgetUpdater.kt   RemoteViews, doğrudan repository durumundan
   ScreenFreeWidget.kt
 ui/
-  Theme.kt        6 palet, yüksek kontrast, yazı ölçeği, sistem çubukları
-  Components.kt   kart, görev satırı, seviye, rozet, rapor, tema seçici
-  Screens.kt      tüm ekranlar ve diyaloglar
-  AppRoot.kt      iskelet, alt menü, sayaç, PIN kapısı, kutlamalar
+  Theme.kt        6 palet, yüksek kontrast, yazı ölçeği
+  Components.kt   kart, etkinlik satırı, rapor satırı, rehber kartı, tema seçici
+  Screens.kt      Panel, Etkinlikler, Rapor, Rehber, Notlar, Ayarlar + diyaloglar
+  AppRoot.kt      iskelet, alt menü, sayaç, PIN kapısı
 speech/Speaker.kt Türkçe TTS (yoksa İngilizce)
 MainActivity.kt   Compose host, bildirim izni, onResume telafisi
 ```
 
 ### Tek doğruluk kaynağı
 
-HTML sürümünde `localStorage` (WebView) ile `SharedPreferences` (widget) iki ayrı
-gerçek tutuyordu. Burada her şey `AppRepository.state` üzerinden akıyor:
+Tüm ekranlar ve widget aynı `AppRepository.state` akışını okur. Süre kredisi
+tek bir `settleTimer()` fonksiyonunda işlenir; UI, alarm, boot ve `onResume`
+aynı yolu kullanır. Fonksiyon idempotenttir: ikinci çağrı `null` döner, süre
+iki kez sayılmaz.
 
-- Compose ekranları `collectAsState()` ile okur.
-- Widget her güncellemede `AppRepository` anlık durumunu okur; kendi sayacı yok.
-- Sayaç kredisi tek bir `settleTimer()` fonksiyonunda işlenir.
+### Gizlilik
 
-`settleTimer()` idempotenttir: timer'ı `null` yapar, tekrar çağrılırsa `null`
-döner. UI, alarm alıcısı, boot alıcısı ve `onResume` aynı yolu kullanır.
-Süre bitmişse XP/dakika/rozet hiçbir yolda kaybolmaz.
+- `INTERNET` izni yok; ağ erişimi teknik olarak mümkün değil.
+- `allowBackup="false"` — Android bulut yedeği kapalı.
+- Veriler yalnızca yerel `SharedPreferences` içinde.
+- Yedek metni PIN içermez; içe aktarımda mevcut PIN korunur.
+- İzinler: `POST_NOTIFICATIONS`, `VIBRATE`, `SCHEDULE_EXACT_ALARM`,
+  `RECEIVE_BOOT_COMPLETED`.
 
-## HTML sürümünden geçiş
+## Eski sürümden geçiş
 
-Ebeveyn alanı → Yedekleme → **İçe aktar**:
+Ayarlar → Yedekleme → **İçe aktar** ile:
 
-- Yeni JSON yedeği (`{"data": {...}}`) okunur.
-- Eski HTML dökümünün yedeği de kısmen okunur: `profiles`, `days`,
-  `timerDays`, `timerEnd`, `timerMinutes`, `done`, `board`.
-- Eski `days` kayıtları dizi (`["color", ...]`) veya nesne
-  (`{a: [...], m: 30, s: 2, x: 15}`) biçiminde olabilir.
-- İçe aktarımda **mevcut PIN korunur**, yedekte PIN yoktur.
-- Süren mola iptal edilir; eski timer yeni veriye sarkmaz.
+- 2.x JSON yedeği doğrudan okunur.
+- Eski HTML dökümünün yedeği de kısmen okunur (`profiles`, `days`,
+  `timerDays`, `timerEnd`, `timerMinutes`, `done`, `board`).
+- Süren sayaç iptal edilir; eski timer yeni veriye sarkmaz.
 
-## HTML sürümüne göre düzeltilenler
+## Kapsam dışı
 
-1. **Timer XP kaybı** — arka planda süre bitince `finishTimer` çağrılmıyordu.
-   Artık alarm ve `onResume` aynı idempotent `settleTimer()`'ı çağırır.
-2. **Widget çift durumu** — widget kendi `WidgetStats`'ını tutmuyor; repository
-   okuyor. Gece yarısı rollover hatası ortadan kalktı.
-3. **`tick` sızıntısı** — Compose `LaunchedEffect(timer.endAt)` ile tek sayaç;
-   timer bitince etki kapanır.
-4. **İsim sıfırlanması** — isim `Profile` içinde kalıcı; `remember` anahtarı
-   profil kimliği.
-5. **Sabit 30 dk hedef** — hedef 15/30/45 seçilebilir; widget ve ayarlar aynı
-   `goalMinutes` değerini kullanır.
-6. **Düz metin PIN** — rastgele tuz + SHA-256; doğrulama sabit zamanlı.
-7. **Google Fonts / çevrimiçi kaynak** — hiç yok; sistem fontu ve yerel varlıklar.
-8. **`USE_EXACT_ALARM`** — yalnızca `SCHEDULE_EXACT_ALARM`; izin yoksa
-   `setAndAllowWhileIdle`'a düşer, ayarlarda izin bağlantısı gösterilir.
-9. **İnternet izni** — kaldırıldı.
-10. **Bozuk yedek koruması** — tüm alanlar sınırlandırılır, geçersiz kayıt atlanır.
-
-## Bilinçli olarak kapsam dışı
-
-- Dosya seçici ile `.json` yazma/okuma (şimdilik panoya kopyala + paylaş).
-- Adaptive icon / Play Store görselleri (vektör `ic_launcher` var, çalışır).
-- Birim testleri (saf Kotlin katmanı test edilebilir yapıda bırakıldı).
-- Gece modu otomatik zamanlaması, bildirim susturma saatleri.
+- Dosya seçici ile `.json` yazma/okuma (pano + paylaşım var).
+- Adaptive icon / Play Store görselleri.
+- Birim testleri (saf Kotlin katmanı test edilebilir yapıda).
+- Otomatik gece modu, bildirim susturma saatleri.
 
 ## Yeni özellik eklerken
 
 1. Veriyi `Models.kt` içine ekle, `StateCodec` encode/decode çiftini güncelle.
 2. Mutasyonu `AppRepository` içinde yaz; UI'da doğrudan state değiştirme.
-3. Sayaç/rozet hesabını `Progression` içinde saf fonksiyon olarak tut.
+3. Süre/seri/rapor hesabını `Progression` içinde saf fonksiyon olarak tut.
 4. Widget'a yansıyacaksa `WidgetUpdater` içinde oku; ayrı sayaç açma.

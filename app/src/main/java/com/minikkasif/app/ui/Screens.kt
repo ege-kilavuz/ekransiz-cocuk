@@ -41,12 +41,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.minikkasif.app.data.ActivityItem
@@ -55,33 +53,32 @@ import com.minikkasif.app.data.Category
 import com.minikkasif.app.data.Content
 import com.minikkasif.app.data.DateUtils
 import com.minikkasif.app.data.MissionStatus
-import com.minikkasif.app.data.PendingTask
 import com.minikkasif.app.data.Progression
 import com.minikkasif.app.data.Rules
 import com.minikkasif.app.data.ThemeId
 
-// ==================================================================== ANA EKRAN
+// ==================================================================== PANEL
 
 @Composable
-fun HomeScreen(
+fun PanelScreen(
     state: AppState,
     remainingMillis: Long,
     onStartTimer: (Int) -> Unit,
     onCancelTimer: () -> Unit,
     onOpenActivity: (String) -> Unit,
-    onOpenMissions: () -> Unit,
+    onOpenActivities: () -> Unit,
     onOpenProfiles: () -> Unit,
     onRoutine: (String, Boolean) -> Unit
 ) {
     val profile = state.activeProfile
     val today = DateUtils.todayKey()
     val day = Progression.today(profile, today)
-    val xp = Progression.totalXp(profile)
-    val level = Progression.levelFor(xp)
-    val next = Progression.nextLevel(xp)
     val streak = Progression.streak(profile, today)
     val timer = state.timer
     val timerRunning = timer != null && timer.endAt > System.currentTimeMillis()
+    val goal = state.goalMinutes.coerceAtLeast(1)
+    val percent = ((day.timerMinutes * 100) / goal).coerceIn(0, 100)
+    val left = (goal - day.timerMinutes).coerceAtLeast(0)
 
     Column(
         modifier = Modifier
@@ -96,27 +93,38 @@ fun HomeScreen(
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
                     Text(
-                        if (profile.name.isBlank()) "Merhaba, Kaşif!" else "Merhaba, ${profile.name}!",
+                        "Bugünkü özet",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Text(
+                        profile.name.ifBlank { "Çocuğunuz" },
                         fontWeight = FontWeight.ExtraBold,
                         fontSize = 17.sp
                     )
                     Text(
-                        "${level.emoji} ${level.name} · $xp XP",
+                        "${DateUtils.weekdayLabel(today)} · ${DateUtils.shortDate(today)}",
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold
+                        fontSize = 10.sp
                     )
                 }
                 TextButton(onClick = onOpenProfiles) {
                     Text("Değiştir", fontSize = 10.sp, fontWeight = FontWeight.Bold)
                 }
             }
+            Spacer(Modifier.height(12.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                StatPill("${day.timerMinutes}", "dk ekransız", Modifier.weight(1f))
+                StatPill("${day.activities.size}", "etkinlik", Modifier.weight(1f))
+                StatPill("%$percent", "hedef", Modifier.weight(1f))
+            }
             Spacer(Modifier.height(10.dp))
-            ThinProgress(Progression.levelProgress(xp))
+            ThinProgress(if (goal <= 0) 0f else day.timerMinutes.toFloat() / goal)
             Spacer(Modifier.height(5.dp))
             Text(
-                next?.let { "Sonraki: ${it.name} · ${(it.xp - xp).coerceAtLeast(0)} XP kaldı" }
-                    ?: "En yüksek seviyedesin! 🏆",
+                if (left == 0) "Günlük hedef tamamlandı 🎯"
+                else "Günlük hedefe $left dk kaldı",
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontSize = 10.sp
             )
@@ -125,18 +133,14 @@ fun HomeScreen(
         AppCard {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
+                    Text("Bu hafta", fontWeight = FontWeight.Bold, fontSize = 13.sp)
                     Text(
-                        "Bu hafta",
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 13.sp
-                    )
-                    Text(
-                        "$streak günlük seri · bugün ${day.timerMinutes} dk",
+                        "$streak gün üst üste · bugün ${day.timerMinutes} dk",
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontSize = 10.sp
                     )
                 }
-                TagChip("🔥 $streak", gold = streak > 0)
+                TagChip("📅 $streak gün", gold = streak > 0)
             }
             Spacer(Modifier.height(10.dp))
             WeekStrip(
@@ -147,7 +151,7 @@ fun HomeScreen(
         }
 
         AppCard {
-            SectionHeader(title = "Ekransız mola")
+            SectionHeader(title = "Ekransız süre")
             if (timerRunning) {
                 Spacer(Modifier.height(6.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -168,7 +172,7 @@ fun HomeScreen(
                             fontWeight = FontWeight.ExtraBold
                         )
                         Text(
-                            "${timer?.minutes ?: 0} dakikalık mola sürüyor",
+                            "${timer?.minutes ?: 0} dakikalık süre devam ediyor",
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontSize = 10.sp
                         )
@@ -179,7 +183,7 @@ fun HomeScreen(
                 }
             } else {
                 Text(
-                    "Kısa bir ekransız mola seç. Süre bitince bildirimle haber veririz.",
+                    "Çocuğunuzun ekransız geçireceği süreyi başlatın. Süre bitince bildirim gelir.",
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 11.sp
                 )
@@ -195,42 +199,40 @@ fun HomeScreen(
                     }
                 }
                 TextButton(onClick = { onStartTimer(10) }) {
-                    Text("10 dk hızlı başlat", fontSize = 10.sp)
+                    Text("10 dakika hızlı başlat", fontSize = 10.sp)
                 }
             }
             Spacer(Modifier.height(10.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    "Günlük hedef ${state.goalMinutes} dk · ${day.timerMinutes} dk tamam",
+                    "Bugünkü hedef $goal dk · ${day.timerMinutes} dk tamamlandı",
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 10.sp,
                     modifier = Modifier.weight(1f)
                 )
                 Text(
-                    if (day.timerMinutes >= state.goalMinutes) "Hedef tamam 🌟" else "Devam! 🌿",
+                    if (left == 0) "Hedef tamam" else "$left dk kaldı",
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary
                 )
             }
             Spacer(Modifier.height(4.dp))
-            ThinProgress(
-                if (state.goalMinutes <= 0) 0f else day.timerMinutes.toFloat() / state.goalMinutes
-            )
+            ThinProgress(if (goal <= 0) 0f else day.timerMinutes.toFloat() / goal)
         }
 
         AppCard {
             SectionHeader(
-                title = "Günün görevleri",
+                title = "Bugün için öneriler",
                 actionLabel = "Tümü",
-                onAction = onOpenMissions
+                onAction = onOpenActivities
             )
-            val missions = Progression.dailyMissions(today)
-            if (missions.isEmpty()) {
-                EmptyState("Bugün için görev bulunamadı.")
+            val suggestions = Progression.dailyMissions(today)
+            if (suggestions.isEmpty()) {
+                EmptyState("Bugün için öneri bulunamadı.")
             } else {
-                missions.forEach { item ->
-                    MissionRow(
+                suggestions.forEach { item ->
+                    ActivityRow(
                         item = item,
                         status = Progression.status(profile, item.id, today),
                         onClick = { onOpenActivity(item.id) }
@@ -241,19 +243,22 @@ fun HomeScreen(
         }
 
         AppCard {
-            SectionHeader("Aile rutinleri")
+            SectionHeader("Aile kuralları")
             Content.routines.forEach { routine ->
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(vertical = 2.dp),
+                        .padding(vertical = 3.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(
-                        routine.label,
-                        fontSize = 11.sp,
-                        modifier = Modifier.weight(1f)
-                    )
+                    Column(Modifier.weight(1f)) {
+                        Text(routine.label, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        Text(
+                            routine.description,
+                            fontSize = 9.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                     Switch(
                         checked = state.routines[routine.id] == true,
                         onCheckedChange = { onRoutine(routine.id, it) }
@@ -262,21 +267,40 @@ fun HomeScreen(
             }
         }
 
+        AppCard(containerColor = MaterialTheme.colorScheme.secondaryContainer) {
+            Text(
+                "Günün ipucu 💡",
+                fontWeight = FontWeight.Bold,
+                fontSize = 12.sp,
+                color = MaterialTheme.colorScheme.onSecondaryContainer
+            )
+            Spacer(Modifier.height(5.dp))
+            Text(
+                Content.tipForDay(today),
+                fontSize = 11.sp,
+                color = MaterialTheme.colorScheme.onSecondaryContainer
+            )
+        }
+
         Spacer(Modifier.height(16.dp))
     }
 }
 
-// ==================================================================== GÖREVLER
+// ==================================================================== ETKİNLİKLER
 
 @Composable
-fun MissionsScreen(
+fun ActivitiesScreen(
     state: AppState,
     onOpenActivity: (String) -> Unit
 ) {
-    var filter by remember { mutableStateOf<Category?>(null) }
+    var category by remember { mutableStateOf<Category?>(null) }
+    var minAge by remember { mutableStateOf(0) }
     val profile = state.activeProfile
     val today = DateUtils.todayKey()
-    val activities = Content.activities.filter { filter == null || it.category == filter }
+    val activities = Content.activities.filter { item ->
+        (category == null || item.category == category) &&
+            (minAge == 0 || item.minAge <= minAge)
+    }
 
     Column(
         modifier = Modifier
@@ -286,12 +310,12 @@ fun MissionsScreen(
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         Text(
-            "Ekransız keşifler",
+            "Etkinlik kütüphanesi",
             fontSize = 20.sp,
             fontWeight = FontWeight.ExtraBold
         )
         Text(
-            "${Content.activities.size} görev · her biri 8-25 dakika",
+            "${Content.activities.size} etkinlik · birlikte yapabileceğiniz ekransız fikirler",
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             fontSize = 11.sp
         )
@@ -301,33 +325,48 @@ fun MissionsScreen(
                 .horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            ChoiceChip("Tümü", filter == null) { filter = null }
-            Category.entries.forEach { category ->
-                ChoiceChip(category.label, filter == category) { filter = category }
+            ChoiceChip("Tümü", category == null) { category = null }
+            Category.entries.forEach { item ->
+                ChoiceChip(item.label, category == item) { category = item }
             }
         }
-        activities.forEach { item ->
-            MissionRow(
-                item = item,
-                status = Progression.status(profile, item.id, today),
-                onClick = { onOpenActivity(item.id) }
-            )
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            ChoiceChip("Tüm yaşlar", minAge == 0) { minAge = 0 }
+            ChoiceChip("4 yaş ve üzeri", minAge == 4) { minAge = 4 }
+            ChoiceChip("5 yaş ve üzeri", minAge == 5) { minAge = 5 }
+        }
+        if (activities.isEmpty()) {
+            EmptyState("Bu filtreye uygun etkinlik yok.")
+        } else {
+            activities.forEach { item ->
+                ActivityRow(
+                    item = item,
+                    status = Progression.status(profile, item.id, today),
+                    onClick = { onOpenActivity(item.id) }
+                )
+            }
         }
         Spacer(Modifier.height(16.dp))
     }
 }
 
-// ==================================================================== YOLCULUK
+// ==================================================================== RAPOR
 
 @Composable
-fun JourneyScreen(state: AppState) {
+fun ReportScreen(state: AppState) {
+    val context = LocalContext.current
+    var range by rememberSaveable { mutableStateOf(7) }
     val profile = state.activeProfile
-    val today = DateUtils.todayKey()
-    val xp = Progression.totalXp(profile)
-    val levelIndex = Progression.levelIndex(xp)
-    val totalMinutes = Progression.totalTimerMinutes(profile)
-    val streak = Progression.streak(profile, today)
-    val nextMark = Progression.nextRaceMark(totalMinutes)
+    val report = Progression.report(profile, range)
+    val totalMinutes = report.sumOf { it.minutes }
+    val totalActivities = report.sumOf { it.activityCount }
+    val activeDays = report.count { it.minutes > 0 || it.activityCount > 0 }
+    val average = if (range > 0) totalMinutes / range else 0
 
     Column(
         modifier = Modifier
@@ -336,123 +375,121 @@ fun JourneyScreen(state: AppState) {
             .padding(horizontal = 16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        Text("Yolculuk", fontSize = 20.sp, fontWeight = FontWeight.ExtraBold)
+        Text("İlerleme raporu", fontSize = 20.sp, fontWeight = FontWeight.ExtraBold)
         Text(
-            "Her ekransız dakika seni bir adım ileri taşır.",
+            "Ekransız süreler ve birlikte yapılan etkinlikler",
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             fontSize = 11.sp
         )
 
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            StatPill("$xp", "XP", Modifier.weight(1f))
-            StatPill("$streak", "gün seri", Modifier.weight(1f))
-            StatPill("$totalMinutes", "dk toplam", Modifier.weight(1f))
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            ChoiceChip("Son 7 gün", range == 7) { range = 7 }
+            ChoiceChip("Son 30 gün", range == 30) { range = 30 }
         }
 
         AppCard {
-            SectionHeader("Keşif yarışı")
-            Text(
-                if (nextMark == null) {
-                    "Tüm eşikleri aştın! 🏆"
-                } else {
-                    "$totalMinutes / $nextMark dk · ${nextMark - totalMinutes} dk kaldı"
-                },
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                fontSize = 11.sp
-            )
+            SectionHeader("Özet")
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                StatPill("$totalMinutes", "dk ekransız", Modifier.weight(1f))
+                StatPill("$totalActivities", "etkinlik", Modifier.weight(1f))
+                StatPill("$activeDays", "aktif gün", Modifier.weight(1f))
+            }
             Spacer(Modifier.height(8.dp))
-            ThinProgress(Progression.raceProgress(totalMinutes))
-            Spacer(Modifier.height(6.dp))
-            Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
-                Rules.raceMarks.forEach { mark ->
-                    Text(
-                        "$mark",
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontSize = 8.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-            }
-        }
-
-        Content.levels.forEachIndexed { index, level ->
-            LevelCard(
-                level = level,
-                index = index,
-                currentIndex = levelIndex,
-                xp = xp,
-                progress = when {
-                    index < levelIndex -> 1f
-                    index == levelIndex -> Progression.levelProgress(xp)
-                    else -> 0f
-                }
+            Text(
+                "Günlük ortalama $average dk · ${report.size} günlük dönem",
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = 10.sp
             )
         }
 
         AppCard {
-            SectionHeader("Son 7 gün")
-            Progression.report(profile, 7).forEach { ReportRow(it) }
-        }
-
-        Spacer(Modifier.height(16.dp))
-    }
-}
-
-// ==================================================================== ÖDÜLLER
-
-@Composable
-fun RewardsScreen(state: AppState) {
-    val profile = state.activeProfile
-    val today = DateUtils.todayKey()
-    val xp = Progression.totalXp(profile)
-    val unlocked = Content.badges.count { Progression.isBadgeUnlocked(profile, it, today) }
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-        Text("Ödüller", fontSize = 20.sp, fontWeight = FontWeight.ExtraBold)
-        Text(
-            "$unlocked / ${Content.badges.size} başarım · $xp XP",
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            fontSize = 11.sp
-        )
-
-        Content.badges.chunked(2).forEach { row ->
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            SectionHeader("Günlük dağılım")
+            report.forEach { ReportRow(it) }
+            Spacer(Modifier.height(8.dp))
+            OutlinedButton(
+                onClick = {
+                    val text = buildString {
+                        appendLine("Ekransız Çocuk · ${if (range == 7) "Son 7 gün" else "Son 30 gün"}")
+                        appendLine("Toplam ekransız süre: $totalMinutes dk")
+                        appendLine("Toplam etkinlik: $totalActivities")
+                        appendLine("Aktif gün: $activeDays")
+                        appendLine("Günlük ortalama: $average dk")
+                        if (profile.name.isNotBlank()) appendLine("Çocuk: ${profile.name}")
+                    }
+                    shareText(context, text.trim())
+                },
                 modifier = Modifier.fillMaxWidth()
             ) {
-                row.forEach { badge ->
-                    BadgeCard(
-                        badge = badge,
-                        value = Progression.badgeValue(profile, badge, today),
-                        modifier = Modifier.weight(1f)
-                    )
-                }
-                if (row.size == 1) Spacer(Modifier.weight(1f))
+                Text("Raporu paylaş", fontSize = 11.sp)
             }
         }
 
         AppCard {
-            SectionHeader("Çıkartmalar")
-            Content.stickers.forEach { sticker ->
-                StickerCard(sticker = sticker, earned = sticker.id in profile.stickers)
-                Spacer(Modifier.height(6.dp))
-            }
+            SectionHeader("Not")
+            Text(
+                "Bu rapor yalnızca bu cihazda tutulur. Veriler hiçbir sunucuya gönderilmez.",
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = 10.sp
+            )
         }
 
         Spacer(Modifier.height(16.dp))
     }
 }
 
-// ==================================================================== PANO
+// ==================================================================== REHBER
 
 @Composable
-fun BoardScreen(
+fun GuideScreen() {
+    var expanded by rememberSaveable { mutableStateOf("") }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        Text("Ebeveyn rehberi", fontSize = 20.sp, fontWeight = FontWeight.ExtraBold)
+        Text(
+            "Ekran süresi ve birlikte zaman için pratik öneriler",
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            fontSize = 11.sp
+        )
+
+        AppCard {
+            SectionHeader("Genel çerçeve")
+            Content.screenTimeRows.forEach { (age, text) ->
+                Row(modifier = Modifier.padding(vertical = 3.dp)) {
+                    TagChip(age, gold = true)
+                    Spacer(Modifier.width(8.dp))
+                    Text(text, fontSize = 10.sp, modifier = Modifier.weight(1f))
+                }
+            }
+            Spacer(Modifier.height(6.dp))
+            Text(
+                "Bu bilgiler genel bilgilendirme amaçlıdır; çocuğunuzun ihtiyaçları için uzmana danışabilirsiniz.",
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = 9.sp
+            )
+        }
+
+        Content.guides.forEach { article ->
+            GuideCard(
+                article = article,
+                expanded = expanded == article.id,
+                onToggle = { expanded = if (expanded == article.id) "" else article.id }
+            )
+        }
+
+        Spacer(Modifier.height(16.dp))
+    }
+}
+
+// ==================================================================== NOTLAR
+
+@Composable
+fun NotesScreen(
     state: AppState,
     onPost: (String) -> Boolean,
     onDelete: (String) -> Boolean
@@ -467,9 +504,9 @@ fun BoardScreen(
             .padding(horizontal = 16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        Text("Aile panosu", fontSize = 20.sp, fontWeight = FontWeight.ExtraBold)
+        Text("Gözlem notları", fontSize = 20.sp, fontWeight = FontWeight.ExtraBold)
         Text(
-            "Bugünkü ekransız anını paylaş. 💬",
+            "Çocuğunuzun ekran alışkanlıkları ve deneyimleriniz",
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             fontSize = 11.sp
         )
@@ -481,8 +518,8 @@ fun BoardScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 80.dp),
-                label = { Text("Bir not yaz…") },
-                placeholder = { Text("Örn. Bahçede 3 farklı kuş sesi duyduk!") }
+                label = { Text("Gözlem notu") },
+                placeholder = { Text("Örn. Bu hafta akşam yemeğinde telefonları sepete koyduk; akşamlar daha sakin geçti.") }
             )
             Spacer(Modifier.height(8.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -496,7 +533,7 @@ fun BoardScreen(
                     onClick = { if (onPost(text)) text = "" },
                     enabled = text.isNotBlank()
                 ) {
-                    Text("Paylaş", fontSize = 11.sp)
+                    Text("Kaydet", fontSize = 11.sp)
                 }
             }
         }
@@ -504,7 +541,7 @@ fun BoardScreen(
         if (posts.isEmpty()) {
             AppCard {
                 Text(
-                    "Henüz not yok. İlk notu sen yaz! 🌱",
+                    "Henüz not yok. İlk gözleminizi ekleyin.",
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 11.sp
                 )
@@ -534,14 +571,24 @@ fun SettingsScreen(
     onFont: (Int) -> Unit,
     onSound: (Boolean) -> Unit,
     onContrast: (Boolean) -> Unit,
-    onApproval: (Boolean) -> Unit,
     onGoal: (Int) -> Unit,
     onRoutine: (String, Boolean) -> Unit,
     onOpenProfiles: () -> Unit,
-    onOpenParent: () -> Unit,
+    onSetPin: (String) -> Boolean,
+    onClearPin: () -> Unit,
+    onExport: () -> String,
+    onImport: (String) -> Boolean,
+    onMessage: (String) -> Unit,
     alarmSettingsAvailable: Boolean,
     onAlarmSettings: () -> Unit
 ) {
+    var showPinDialog by remember { mutableStateOf(false) }
+    var showBackup by remember { mutableStateOf(false) }
+    var backupImportMode by remember { mutableStateOf(false) }
+    var backupText by remember { mutableStateOf("") }
+
+    val hasPin = !state.pinHash.isNullOrBlank() && !state.pinSalt.isNullOrBlank()
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -550,12 +597,21 @@ fun SettingsScreen(
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         AppCard {
-            SectionHeader("Görünüm")
+            SectionHeader("Çocuk profilleri")
             Text(
-                "Tema",
-                fontWeight = FontWeight.Bold,
-                fontSize = 11.sp
+                "${state.profiles.size} / ${Rules.MAX_PROFILES} profil · ${state.activeProfile.name.ifBlank { "İsimsiz" }} seçili",
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = 10.sp
             )
+            Spacer(Modifier.height(8.dp))
+            Button(onClick = onOpenProfiles, modifier = Modifier.fillMaxWidth()) {
+                Text("Profilleri yönet", fontSize = 11.sp)
+            }
+        }
+
+        AppCard {
+            SectionHeader("Görünüm")
+            Text("Tema", fontWeight = FontWeight.Bold, fontSize = 11.sp)
             Spacer(Modifier.height(6.dp))
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 ThemeId.entries.forEach { theme ->
@@ -587,24 +643,11 @@ fun SettingsScreen(
         }
 
         AppCard {
-            SectionHeader("Deneyim")
-            ToggleRow(
-                label = "Sesli geri bildirim",
-                description = "Mola bitince sesli kutlama yapar.",
-                checked = state.soundEnabled,
-                onChange = onSound
-            )
-            ToggleRow(
-                label = "Ebeveyn onayı",
-                description = "Görevler ebeveyn onayıyla XP kazanır.",
-                checked = state.requireApproval,
-                onChange = onApproval
-            )
-            Spacer(Modifier.height(8.dp))
+            SectionHeader("Ekransız hedef")
             Text(
-                "Günlük hedef",
-                fontWeight = FontWeight.Bold,
-                fontSize = 11.sp
+                "Günlük ekransız süre hedefi",
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = 10.sp
             )
             Spacer(Modifier.height(6.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -619,11 +662,11 @@ fun SettingsScreen(
         }
 
         AppCard {
-            SectionHeader("Aile rutinleri")
+            SectionHeader("Aile kuralları")
             Content.routines.forEach { routine ->
                 ToggleRow(
                     label = routine.label,
-                    description = null,
+                    description = routine.description,
                     checked = state.routines[routine.id] == true,
                     onChange = { onRoutine(routine.id, it) }
                 )
@@ -631,36 +674,17 @@ fun SettingsScreen(
         }
 
         AppCard {
-            SectionHeader("Kaşifler")
-            Text(
-                "${state.profiles.size} / ${Rules.MAX_PROFILES} profil",
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                fontSize = 10.sp
+            SectionHeader("Bildirimler")
+            ToggleRow(
+                label = "Sesli bildirim",
+                description = "Süre bitince sesli geri bildirim verir.",
+                checked = state.soundEnabled,
+                onChange = onSound
             )
-            Spacer(Modifier.height(8.dp))
-            Button(onClick = onOpenProfiles, modifier = Modifier.fillMaxWidth()) {
-                Text("Profilleri yönet", fontSize = 11.sp)
-            }
-        }
-
-        AppCard {
-            SectionHeader("Ebeveyn alanı")
-            Text(
-                "Onaylar, PIN ve yedekleme burada.",
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                fontSize = 10.sp
-            )
-            Spacer(Modifier.height(8.dp))
-            Button(onClick = onOpenParent, modifier = Modifier.fillMaxWidth()) {
-                Text("🔒 Ebeveyn alanını aç", fontSize = 11.sp)
-            }
-        }
-
-        if (alarmSettingsAvailable) {
-            AppCard {
-                SectionHeader("Bildirimler")
+            if (alarmSettingsAvailable) {
+                Spacer(Modifier.height(8.dp))
                 Text(
-                    "Molaların tam zamanında bitmesi için tam alarm iznini açabilirsin.",
+                    "Sürenin tam zamanında bitmesi için tam alarm iznini açabilirsiniz.",
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 10.sp
                 )
@@ -672,114 +696,12 @@ fun SettingsScreen(
         }
 
         AppCard {
-            SectionHeader("Hakkında")
-            Text(
-                "Ekransız Çocuk · 2.0 (Kotlin)\nİnternet izni yok, reklam yok, veri cihazda kalır.",
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                fontSize = 10.sp
-            )
-        }
-
-        Spacer(Modifier.height(16.dp))
-    }
-}
-
-// ==================================================================== EBEVEYN
-
-@Composable
-fun ParentPanel(
-    state: AppState,
-    onApprove: (PendingTask) -> Unit,
-    onReject: (PendingTask) -> Unit,
-    onSetPin: (String) -> Boolean,
-    onClearPin: () -> Unit,
-    onExport: () -> String,
-    onImport: (String) -> Boolean,
-    onMessage: (String) -> Unit
-) {
-    var showPinDialog by remember { mutableStateOf(false) }
-    var showBackup by remember { mutableStateOf(false) }
-    var backupImportMode by remember { mutableStateOf(false) }
-    var backupText by remember { mutableStateOf("") }
-
-    val profile = state.activeProfile
-    val today = DateUtils.todayKey()
-    val pending = Progression.pendingToday(profile, today)
-    val hasPin = !state.pinHash.isNullOrBlank() && !state.pinSalt.isNullOrBlank()
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-        Text("Ebeveyn alanı", fontSize = 20.sp, fontWeight = FontWeight.ExtraBold)
-        Text(
-            "Sadece yetişkinler için. Onaylar ve yedekleme burada.",
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            fontSize = 11.sp
-        )
-
-        AppCard {
-            SectionHeader("Bekleyen görevler")
-            if (pending.isEmpty()) {
-                Text(
-                    "Onay bekleyen görev yok. ✓",
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontSize = 11.sp
-                )
-            } else {
-                pending.forEach { task ->
-                    val item = Content.activity(task.activityId)
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 5.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(item?.emoji ?: "❓", fontSize = 22.sp)
-                        Spacer(Modifier.width(8.dp))
-                        Column(Modifier.weight(1f)) {
-                            Text(
-                                item?.name ?: task.activityId,
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 12.sp
-                            )
-                            Text(
-                                DateUtils.timeAgo(task.at),
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                fontSize = 9.sp
-                            )
-                        }
-                        TextButton(onClick = { onReject(task) }) {
-                            Text("Reddet", fontSize = 10.sp)
-                        }
-                        Button(onClick = { onApprove(task) }) {
-                            Text("Onayla", fontSize = 10.sp)
-                        }
-                    }
-                }
-            }
-        }
-
-        AppCard {
-            SectionHeader("Bugünün özeti")
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                val day = Progression.today(profile, today)
-                StatPill("${day.activities.size}", "görev", Modifier.weight(1f))
-                StatPill("${day.timerMinutes}", "dk mola", Modifier.weight(1f))
-                StatPill("${Progression.totalXp(profile)}", "XP", Modifier.weight(1f))
-            }
-        }
-
-        AppCard {
-            SectionHeader("Ebeveyn PIN'i")
+            SectionHeader("Güvenlik")
             Text(
                 if (hasPin) {
-                    "PIN etkin. Ebeveyn alanı PIN ile açılır."
+                    "PIN etkin. Ayarlar açılırken PIN sorulur."
                 } else {
-                    "PIN yok. İstersen 1-4 haneli bir PIN belirle."
+                    "PIN yok. Ayarları korumak için 1-4 haneli bir PIN belirleyin."
                 },
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontSize = 10.sp
@@ -839,10 +761,11 @@ fun ParentPanel(
         }
 
         AppCard {
-            SectionHeader("Cihaz bilgisi")
+            SectionHeader("Hakkında")
             Text(
-                "Sürüm 2.0 (Kotlin) · paket com.minikkasif.app\n" +
-                    "Depolama: yerel SharedPreferences · ağ erişimi yok.",
+                "Ekransız Çocuk · Ebeveyn Paneli\n" +
+                    "Sürüm 3.0 · paket com.minikkasif.app\n" +
+                    "İnternet izni yok, reklam yok, veri cihazda kalır.",
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontSize = 10.sp
             )
@@ -854,9 +777,9 @@ fun ParentPanel(
     if (showPinDialog) {
         PinDialog(
             title = if (hasPin) "PIN'i değiştir" else "PIN belirle",
-            description = "1-4 haneli bir PIN gir. Bu PIN yalnızca bu cihazda saklanır.",
+            description = "1-4 haneli bir PIN girin. Bu PIN yalnızca bu cihazda saklanır.",
             confirmLabel = "Kaydet",
-            errorText = "1-4 haneli bir PIN gir.",
+            errorText = "1-4 haneli bir PIN girin.",
             onDismiss = { showPinDialog = false },
             onSubmit = { pin ->
                 val ok = onSetPin(pin)
@@ -883,7 +806,6 @@ fun ParentPanel(
 fun ActivityDetailDialog(
     item: ActivityItem,
     status: MissionStatus,
-    requireApproval: Boolean,
     onDismiss: () -> Unit,
     onComplete: () -> Unit
 ) {
@@ -906,14 +828,30 @@ fun ActivityDetailDialog(
                     TagChip(item.category.label)
                     TagChip(item.time)
                     TagChip(item.age)
-                    TagChip("+${item.xp} XP", gold = true)
                 }
                 Spacer(Modifier.height(10.dp))
                 Text(item.desc, fontSize = 12.sp)
+                Spacer(Modifier.height(10.dp))
+                Surface(
+                    shape = RoundedCornerShape(10.dp),
+                    color = MaterialTheme.colorScheme.primaryContainer,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        "Kazanım: ${item.benefit}",
+                        modifier = Modifier.padding(9.dp),
+                        fontSize = 10.sp,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
+                }
                 Spacer(Modifier.height(12.dp))
                 Text("Malzemeler", fontWeight = FontWeight.Bold, fontSize = 12.sp)
                 item.materials.forEach { material ->
-                    Text("· $material", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(
+                        "· $material",
+                        fontSize = 11.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                 }
                 Spacer(Modifier.height(10.dp))
                 Text("Adımlar", fontWeight = FontWeight.Bold, fontSize = 12.sp)
@@ -935,10 +873,10 @@ fun ActivityDetailDialog(
                         color = MaterialTheme.colorScheme.onSecondaryContainer
                     )
                 }
-                if (status == MissionStatus.PENDING) {
+                if (status == MissionStatus.DONE) {
                     Spacer(Modifier.height(10.dp))
                     Text(
-                        "⏳ Bu görev ebeveyn onayı bekliyor.",
+                        "Bu etkinlik bugün için kaydedildi. ✓",
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold
                     )
@@ -948,10 +886,7 @@ fun ActivityDetailDialog(
         confirmButton = {
             when (status) {
                 MissionStatus.OPEN -> Button(onClick = onComplete) {
-                    Text(
-                        if (requireApproval) "Onaya gönder" else "Tamamladım · +${item.xp} XP",
-                        fontSize = 11.sp
-                    )
+                    Text("Yapıldı olarak işaretle", fontSize = 11.sp)
                 }
 
                 MissionStatus.PENDING -> TextButton(onClick = onDismiss) {
@@ -959,7 +894,7 @@ fun ActivityDetailDialog(
                 }
 
                 MissionStatus.DONE -> TextButton(onClick = onDismiss) {
-                    Text("Tamamlandı ✓", fontSize = 11.sp)
+                    Text("Bugün yapıldı ✓", fontSize = 11.sp)
                 }
             }
         },
@@ -984,7 +919,7 @@ fun ProfileDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Kaşif profili", fontSize = 17.sp, fontWeight = FontWeight.Bold) },
+        title = { Text("Çocuk profili", fontSize = 17.sp, fontWeight = FontWeight.Bold) },
         text = {
             Column(
                 modifier = Modifier
@@ -994,7 +929,7 @@ fun ProfileDialog(
                 OutlinedTextField(
                     value = name,
                     onValueChange = { if (it.length <= Rules.MAX_NAME) name = it },
-                    label = { Text("İsim") },
+                    label = { Text("Çocuğun adı") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -1064,7 +999,7 @@ fun ProfileDialog(
                     }
                 }
                 Spacer(Modifier.height(12.dp))
-                Text("Kaşifler", fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                Text("Çocuklar", fontWeight = FontWeight.Bold, fontSize = 12.sp)
                 state.profiles.values.forEach { item ->
                     Row(
                         modifier = Modifier
@@ -1076,18 +1011,18 @@ fun ProfileDialog(
                         Spacer(Modifier.width(8.dp))
                         Column(Modifier.weight(1f)) {
                             Text(
-                                item.name.ifBlank { "İsimsiz kaşif" },
+                                item.name.ifBlank { "İsimsiz profil" },
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 12.sp
                             )
                             Text(
-                                if (item.id == state.activeProfileId) "Aktif profil" else "Geçiş yap",
+                                if (item.id == state.activeProfileId) "Seçili profil" else "Geçiş yap",
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 fontSize = 9.sp
                             )
                         }
                         if (item.id == state.activeProfileId) {
-                            TagChip("AKTİF", gold = true)
+                            TagChip("SEÇİLİ", gold = true)
                         } else {
                             TextButton(onClick = { onSwitchProfile(item.id) }) {
                                 Text("Seç", fontSize = 10.sp)
@@ -1098,7 +1033,7 @@ fun ProfileDialog(
                 if (state.profiles.size < Rules.MAX_PROFILES) {
                     Spacer(Modifier.height(6.dp))
                     OutlinedButton(onClick = onAddProfile, modifier = Modifier.fillMaxWidth()) {
-                        Text("+ Yeni kaşif", fontSize = 11.sp)
+                        Text("+ Yeni çocuk ekle", fontSize = 11.sp)
                     }
                 }
             }
@@ -1189,9 +1124,9 @@ fun BackupDialog(
             Column {
                 Text(
                     if (importMode) {
-                        "Yedek metnini buraya yapıştır. Eski HTML yedeği de okunur; mevcut PIN korunur."
+                        "Yedek metnini buraya yapıştırın. Eski HTML yedeği de okunur; mevcut PIN korunur."
                     } else {
-                        "Bu metni kopyala veya paylaş. Yedekte PIN bulunmaz."
+                        "Bu metni kopyalayın veya paylaşın. Yedekte PIN bulunmaz."
                     },
                     fontSize = 10.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -1231,7 +1166,7 @@ fun BackupDialog(
                         onMessage("Yedek içe aktarıldı. ✓")
                         onDismiss()
                     } else {
-                        onMessage("Yedek okunamadı. Metni kontrol et.")
+                        onMessage("Yedek okunamadı. Metni kontrol edin.")
                     }
                 } else {
                     clipboard.setText(AnnotatedString(text))
@@ -1248,7 +1183,7 @@ fun BackupDialog(
 }
 
 @Composable
-fun CelebrationDialog(
+fun InfoDialog(
     title: String,
     body: String,
     onDismiss: () -> Unit
@@ -1258,7 +1193,7 @@ fun CelebrationDialog(
         title = { Text(title, fontSize = 17.sp, fontWeight = FontWeight.Bold) },
         text = { Text(body, fontSize = 12.sp) },
         confirmButton = {
-            Button(onClick = onDismiss) { Text("Harika!", fontSize = 11.sp) }
+            Button(onClick = onDismiss) { Text("Tamam", fontSize = 11.sp) }
         }
     )
 }
@@ -1329,7 +1264,7 @@ private fun shareText(context: Context, text: String) {
         putExtra(Intent.EXTRA_TEXT, text)
     }
     context.startActivity(
-        Intent.createChooser(intent, "Yedeği paylaş")
+        Intent.createChooser(intent, "Raporu paylaş")
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     )
 }

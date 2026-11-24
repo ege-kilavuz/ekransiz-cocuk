@@ -12,8 +12,8 @@ android {
         applicationId = "com.minikkasif.app"
         minSdk = 23
         targetSdk = 34
-        versionCode = 8
-        versionName = "2.0-kotlin"
+        versionCode = 9
+        versionName = "3.0-ebeveyn"
     }
 
     buildTypes {

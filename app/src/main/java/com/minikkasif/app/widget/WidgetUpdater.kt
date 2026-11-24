@@ -52,7 +52,6 @@ object WidgetUpdater {
             0
         }
         val done = minutes >= goal
-        val xp = Progression.totalXp(profile)
         val streak = Progression.streak(profile, today)
         val left = state.timer?.endAt?.minus(System.currentTimeMillis()) ?: 0L
         val name = profile.name
@@ -66,29 +65,29 @@ object WidgetUpdater {
             if (name.isBlank()) {
                 "${theme.emoji} Ekransız Çocuk"
             } else {
-                "${theme.emoji} Merhaba, $name"
+                "${theme.emoji} $name · bugün"
             }
         )
         views.setTextViewText(R.id.widget_avatar, avatar)
-        views.setTextViewText(R.id.widget_xp, "⭐ $xp XP")
+        views.setTextViewText(R.id.widget_xp, "✅ ${day.activities.size} etkinlik")
         views.setTextViewText(R.id.widget_minutes, minutes.toString())
         views.setTextViewText(R.id.widget_goal, "$minutes/$goal dk")
-        views.setTextViewText(R.id.widget_streak, "🔥 $streak gün seri")
+        views.setTextViewText(R.id.widget_streak, "📅 $streak gün")
         views.setTextViewText(
             R.id.widget_caption,
             if (left > 0) {
-                "Mola sürüyor · ${maxOf(1, Math.round(left / 60_000f))} dk kaldı"
+                "Süre devam ediyor · ${maxOf(1, Math.round(left / 60_000f))} dk kaldı"
             } else {
-                "bugün ekransız zaman"
+                "bugün ekransız süre"
             }
         )
         views.setTextViewText(
             R.id.widget_message,
             when {
-                done -> "Hedef tamam! 🌟"
-                minutes <= 0 -> "Bugün bir mola ver! 🌱"
-                minutes < goal -> "Harika gidiyorsun! 🌿"
-                else -> "Hedef tamam! 🎉"
+                done -> "Hedef tamam 🎯"
+                minutes <= 0 -> "Bugün henüz süre yok"
+                minutes < goal -> "Hedefe ${goal - minutes} dk kaldı"
+                else -> "Hedef tamam 🎉"
             }
         )
         views.setProgressBar(R.id.widget_progress, 100, percent, false)
