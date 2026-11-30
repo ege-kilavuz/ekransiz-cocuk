@@ -1,142 +1,116 @@
-# Ekransız Çocuk — Ebeveyn Paneli
+# 🌱 EkransızÇocuk — Android (Kotlin + Jetpack Compose)
 
-Çocukların ekran süresini azaltmak isteyen **ebeveynler** için tasarlanmış,
-tamamen çevrimdışı bir Android uygulaması. Çocuğa değil, çocuğun ekran
-alışkanlığını yöneten yetişkine hitap eder: birlikte yapılacak etkinlikler,
-ekransız süre takibi, haftalık rapor, yaşa göre rehber ve gözlem notları.
+6 ay – 6 yaş çocuğu olan ebeveynler için **ekransız etkinlik rehberi**.
+Başlangıçtaki tek dosyalık HTML prototipi, tamamen Kotlin ve Jetpack Compose ile
+yeniden yazıldı; üstüne etkinlik keşfi, sayaç, ebeveyn alanı ve karne geliştirmeleri eklendi.
 
-- Paket: `com.minikkasif.app`
-- Sürüm: **3.0-ebeveyn** (versionCode 9)
-- minSdk 23 · targetSdk 34 · compileSdk 35
-- Kotlin 2.0.20 · Jetpack Compose Material3
-- **İnternet izni yok**, reklam yok, analitik yok. Tüm veri cihazda kalır.
+> KVKK anonim mod: isim, fotoğraf, konum veya hesap istenmez. Tüm veriler yalnızca
+> cihazdaki `SharedPreferences` alanında tutulur, sunucuya hiçbir şey gönderilmez.
 
-## Ne işe yarar?
+---
 
-| Sekme | Ebeveyne sağladığı |
-|---|---|
-| **Panel** | Seçili çocuğun günlük özeti, ekransız süre başlatma, günün etkinlik önerileri, aile kuralları, günün ipucu |
-| **Etkinlikler** | 8 ekransız etkinlik; kategori ve yaş filtresi, malzemeler, adımlar, kazanım ve güvenlik notu |
-| **Rapor** | Son 7/30 gün; toplam ekransız süre, etkinlik sayısı, aktif gün, günlük dağılım, raporu paylaşma |
-| **Rehber** | Yaşa göre genel ekran çerçevesi ve 6 kısa ebeveyn makalesi (kapatma geçişi, planlama, birlikte izleme, aile sözleşmesi) |
-| **Notlar** | Çocuğunuzun ekran alışkanlıklarına dair gözlem günlüğü |
-| **Ayarlar** | Çocuk profilleri, 6 tema, yazı boyutu, kontrast, günlük hedef, aile kuralları, bildirimler, PIN kilidi, yedekleme |
-
-Ekransız süre bitince uygulama içinde bilgi penceresi ve isteğe bağlı Türkçe
-sesli bildirim; arka plandaysa "5 dk daha / Kapat" aksiyonlu bildirim gelir.
-Ana ekran widget'ı bugünkü süreyi ve hedefi gösterir, dokununca 10 dakikalık
-süre başlatır.
-
-## Ebeveyn odağında alınan kararlar
-
-- **Oyunlaştırma arayüzden kaldırıldı.** XP, seviye, rozet, çıkartma ve
-  "kaşif" dili artık gösterilmiyor. Bu alanlar yalnızca eski yedeklerle veri
-  uyumluluğu için içeride tutuluyor.
-- **Onay akışı kaldırıldı.** Uygulamayı zaten ebeveyn kullandığı için
-  "görevi onaya gönder / onayla" adımı yok; etkinlik doğrudan kaydedilir.
-- **PIN artık ayarları korur.** Eski sürümdeki ayrı "ebeveyn alanı" yerine,
-  PIN etkinse dişli simgesine basıldığında PIN sorulur.
-- **Dil yetişkinlere hitap eder.** "Çocuğunuzla birlikte...", "Kazanım:",
-  "Güvenlik notu", "Gözlem notu" gibi ifadeler kullanılır.
-- **Rehber içeriği bilgilendiricidir.** Tıbbi tavsiye değildir; metinlerde
-  uzmana danışma notu bulunur.
-
-## Nasıl derlenir
-
-Android Studio (Ladybug veya daha yeni) ile klasörü açıp `Run ▶` demek yeterli.
-
-Komut satırı:
+## 1. Projeyi çalıştırma
 
 ```powershell
-$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
-.\gradlew.bat assembleDebug
+# Android Studio ile: File > Open > ekransizcocuk klasörü
+# veya komut satırından:
+$env:JAVA_HOME = "C:\path\to\jdk-21"
+.\gradlew.bat :app:assembleDebug
 ```
 
-> **Durum: derlendi.** JDK 17 (Temurin) + Android SDK 35 ile `assembleDebug`
-> başarıyla tamamlandı. APK: `app/build/outputs/apk/debug/app-debug.apk`.
->
-> **Önemli — Türkçe karakterli yol:** Proje yolu `Varsayılan Proje` gibi
-> non-ASCII karakter içeriyorsa komut satırı Gradle'ı
-> `ClassNotFoundException: GradleWrapperMain` ile durur. ASCII bir junction
-> üzerinden derleyin:
->
-> ```powershell
-> New-Item -ItemType Junction -Path C:\ekbuild `
->   -Target "C:\Users\Ege\Documents\Varsayılan Proje\ekransiz-cocuk-kotlin"
-> cd C:\ekbuild
-> .\gradlew.bat assembleDebug
-> ```
->
-> Çıktı gerçek proje klasörüne yazılır. Android Studio bu sorundan etkilenmez.
+APK: `app/build/outputs/apk/debug/app-debug.apk`
 
-## Kurulum
+**Önemli:** Bu proje **JDK 17–21** ile derlenir. Makinedeki JDK 25 ile Gradle'ın
+Kotlin betik derleyicisi hata veriyor (`java.lang.IllegalArgumentException: 25.0.4`),
+bu yüzden derleme JDK 21 ile yapıldı. Android Studio kendi JBR'sini kullandığı için
+genellikle sorun çıkmaz.
 
-APK'yı telefona kopyalayıp açın; gerekirse "bilinmeyen kaynaklara izin ver"
-deyin. GitHub sürümleri: `ege-kilavuz/ekransiz-cocuk` (özel depo).
+Testler:
 
-## Mimari
-
-```
-data/
-  Models.kt        AppState, Profile, DayData, TimerState, GuideArticle...
-  Content.kt       ebeveyn içerikleri: etkinlikler, rehber, rutinler, ipuçları
-  DateUtils.kt     takvim tabanlı gün anahtarları ve biçimlendirme
-  Progression.kt   süre, seri, rapor hesapları (saf Kotlin)
-  PinHasher.kt     rastgele tuz + SHA-256
-  StateCodec.kt    JSON kalıcılık + eski HTML yedeği okuyucu
-  Backup.kt        dışa/içe aktarma zarfı (PIN'siz)
-  AppRepository.kt TEK doğruluk kaynağı: StateFlow<AppState>
-timer/
-  TimerScheduler.kt  AlarmManager, kanal, bildirim
-  TimerReceiver.kt   alarm / hızlı başlat / uzat / kapat
-  BootReceiver.kt    açılışta süreyi işle + alarmı yeniden kur
-widget/
-  WidgetUpdater.kt   RemoteViews, doğrudan repository durumundan
-  ScreenFreeWidget.kt
-ui/
-  Theme.kt        6 palet, yüksek kontrast, yazı ölçeği
-  Components.kt   kart, etkinlik satırı, rapor satırı, rehber kartı, tema seçici
-  Screens.kt      Panel, Etkinlikler, Rapor, Rehber, Notlar, Ayarlar + diyaloglar
-  AppRoot.kt      iskelet, alt menü, sayaç, PIN kapısı
-speech/Speaker.kt Türkçe TTS (yoksa İngilizce)
-MainActivity.kt   Compose host, bildirim izni, onResume telafisi
+```powershell
+.\gradlew.bat :app:testDebugUnitTest
 ```
 
-### Tek doğruluk kaynağı
+19 birim testi (filtreler, güvenlik kuralı, günlük kaydı, seri/streak, CSV, geri navigasyon) geçiyor.
 
-Tüm ekranlar ve widget aynı `AppRepository.state` akışını okur. Süre kredisi
-tek bir `settleTimer()` fonksiyonunda işlenir; UI, alarm, boot ve `onResume`
-aynı yolu kullanır. Fonksiyon idempotenttir: ikinci çağrı `null` döner, süre
-iki kez sayılmaz.
+---
 
-### Gizlilik
+## 2. Ekranlar
 
-- `INTERNET` izni yok; ağ erişimi teknik olarak mümkün değil.
-- `allowBackup="false"` — Android bulut yedeği kapalı.
-- Veriler yalnızca yerel `SharedPreferences` içinde.
-- Yedek metni PIN içermez; içe aktarımda mevcut PIN korunur.
-- İzinler: `POST_NOTIFICATIONS`, `VIBRATE`, `SCHEDULE_EXACT_ALARM`,
-  `RECEIVE_BOOT_COMPLETED`.
+| Sekme | Ne yapar |
+|---|---|
+| 🏠 **Ana ekran** | Yaş grubu + ruh hali seçimi, regülasyon modu, oyun listesi, sürpriz oyun, **günün etkinliği**, favoriler |
+| 🎯 **Etkinlikler** (yeni) | Arama, 3 hızlı filtre, gelişim alanı + ruh hali filtresi, 4 sıralama modu, günün etkinliği |
+| 🧺 **Malzemeler** | "Evde ne var?" tersine filtre, "bir malzeme eksik" önerileri |
+| ⏱️ **Kurtarıcı** | Mutfak / ev işi / yol / yorgunluk oyunları, 60 sn nefes molası, güvenli keşif listesi, oyuncak rotasyonu, krizsiz kapatma rehberi |
+| 📊 **Karne** | Haftalık halka, süre/puan/seri kartları, gelişim dağılımı, rozetler, son etkinlikler, CSV dışa aktarma |
+| Etkinlik detayı | Malzemeler, kazanımlar, kök değer, adım adım yönergeler (tiklenebilir), güvenlik notu, iletişim ipucu, **yaşa göre odaklanma sayacı**, WhatsApp'ta eşe gönder |
+| Etkinlik günlüğü | Ruh hali + tasarruf edilen dakika + etkileşim gözlemleri → +30 puan |
 
-## Eski sürümden geçiş
+---
 
-Ayarlar → Yedekleme → **İçe aktar** ile:
+## 3. Etkinlikler bölümüne eklenen geliştirmeler
 
-- 2.x JSON yedeği doğrudan okunur.
-- Eski HTML dökümünün yedeği de kısmen okunur (`profiles`, `days`,
-  `timerDays`, `timerEnd`, `timerMinutes`, `done`, `board`).
-- Süren sayaç iptal edilir; eski timer yeni veriye sarkmaz.
+- **Metin araması**: başlık, kazanım, kök değer ve malzeme adı üzerinden (Türkçe küçük/büyük harf uyumlu).
+- **Hızlı filtreler**: Tümü / ⭐ Favoriler / 🆕 Bugün oynanmadı.
+- **Ruh hali filtresi**: etkinlik listesinde de çalışır (ana ekrandan bağımsız).
+- **Sıralama**: Akıllı sıra (ruh hali + oynanma + hazırlık), en kısa hazırlık, en çok oynanan, A-Z.
+- **Günün etkinliği**: gün numarasına göre deterministik seçim, gün içinde sabit kalır.
+- **"Bugün ✓" ve "🔁 n" etiketleri**: kart üzerinde oynanma geçmişi.
+- **Favori butonu** artık kart üzerinde tek dokunuşla.
+- **Yaşa göre odaklanma sayacı**: 6-12 ay 4 dk, 13-24 ay 5 dk, 2-3 yaş 7 dk, 4-5 yaş 12 dk, 6 yaş 18 dk. Süre dolunca "mola verin" uyarısı.
+- **Adım ilerleme çubuğu** ve adım tikleri (önce prototipte vardı, artık kalıcı durumla uyumlu).
+- **14 yeni etkinlik** eklendi (toplam 59): battaniye salıncağı, sabun köpüğü, el feneri gölge avı, ipe boncuk dizme, yumuşak topla duvara atma, blok kulesi, tülbent dansı, doğa hazinesi, denge taklidi, duygu maskesi, buz küpü renk avı, mutfak orkestrası, çamaşır sepeti eşleştirme, sırt üstü hikâye.
+- **8 yeni malzeme**: battaniye, tülbent, sabun köpüğü, ip, top, blok, el feneri, doğal malzeme.
+- **3,17 cm boğulma kuralı** tek yerde: `Activity.isSafeFor()` + `Material.smallPart`.
 
-## Kapsam dışı
+---
 
-- Dosya seçici ile `.json` yazma/okuma (pano + paylaşım var).
-- Adaptive icon / Play Store görselleri.
-- Birim testleri (saf Kotlin katmanı test edilebilir yapıda).
-- Otomatik gece modu, bildirim susturma saatleri.
+## 4. Mimari
 
-## Yeni özellik eklerken
+```
+app/src/main/java/com/ekransizcocuk/
+├── MainActivity.kt              # Compose girişi + ViewModel fabrikası
+├── data/
+│   ├── Models.kt                # Domain, Mood, Material, Context, AgeGroup, Activity, LogEntry, UserState
+│   ├── ActivityCatalog.kt       # 59 etkinlik (elle düzenlenebilir liste)
+│   └── UserRepository.kt        # UserStateStore arayüzü + SharedPreferences (JSON) uygulaması
+└── ui/
+    ├── App.kt                   # iskelet: başlık, ekran geçişleri (AnimatedContent), alt bar, toast
+    ├── AppViewModel.kt          # tüm durum + filtreleme + sayaç + karne hesapları
+    ├── components/Components.kt # ActivityCard, MoodPicker, AgePicker, HeroCard, PrimaryButton...
+    ├── theme/Theme.kt           # açık/koyu palet (HTML'deki renklerin Compose karşılığı)
+    └── screens/                 # Home, Activities, Materials, Daily, Stats, Detail, Journal
+```
 
-1. Veriyi `Models.kt` içine ekle, `StateCodec` encode/decode çiftini güncelle.
-2. Mutasyonu `AppRepository` içinde yaz; UI'da doğrudan state değiştirme.
-3. Süre/seri/rapor hesabını `Progression` içinde saf fonksiyon olarak tut.
-4. Widget'a yansıyacaksa `WidgetUpdater` içinde oku; ayrı sayaç açma.
+- **Tek yönlü durum akışı**: `AppViewModel` içindeki `mutableStateOf` alanları; ekranlar
+  yalnızca olay gönderir (`vm.toggleMood(...)`), durumu okur.
+- **Kalıcılık**: her değişiklikte `UserRepository.save()`; JSON şeması sürümlenmiş anahtar
+  (`user_state_v1`) ile tutulur.
+- **Tema**: HTML prototipindeki teal/indigo/amber paleti, `ExtraColors` composition local'i ile
+  gelişim alanı renklerine kadar taşındı. Koyu mod sistem ayarından gelir.
+
+---
+
+## 5. İçerik ekleme
+
+`data/ActivityCatalog.kt` içindeki listeye yeni blok eklemek yeterli:
+
+```kotlin
+Activity(
+    id = "n15",                     // benzersiz
+    title = "Yeni oyun",
+    ages = listOf(2, 3),            // 0..4 = AgeGroup sırası
+    moods = listOf(Mood.HIRCIN),
+    context = null,                 // Context.MUTFAK vb. sadece kurtarıcı oyunlarında
+    domain = Domain.BIL,
+    materials = listOf(Material.KAP, Material.SU),
+    prepMinutes = 1,
+    gains = listOf("Neden-sonuç", "Odaklanma"),
+    value = "Merak",
+    steps = listOf("Birinci adım", "İkinci adım"),
+    tip = "Ebeveyne süreç odaklı iletişim ipucu."
+)
+```
+
+Testler yeni içeriği otomatik doğrular (benzersiz id, boş adım/ipucu yok, geçerli yaş indeksi).
