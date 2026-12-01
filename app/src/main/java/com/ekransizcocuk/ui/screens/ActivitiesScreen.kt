@@ -296,44 +296,86 @@ fun ActivitiesScreen(vm: AppViewModel) {
 private fun ExternalCatalogCard(vm: AppViewModel) {
     val extra = LocalExtraColors.current
     val hasExternal = vm.externalActivityCount > 0
+    val syncing = vm.syncState == com.ekransizcocuk.ui.SyncState.SYNCING
+    val failed = vm.syncState == com.ekransizcocuk.ui.SyncState.FAILED
+    val offline = vm.syncState == com.ekransizcocuk.ui.SyncState.OFFLINE
+
+    val bg = when {
+        failed -> MaterialTheme.colorScheme.error.copy(alpha = 0.10f)
+        else -> extra.indigoBg
+    }
+    val fg = when {
+        failed -> MaterialTheme.colorScheme.error
+        else -> extra.indigo
+    }
+
     Surface(
-        onClick = { vm.go(com.ekransizcocuk.ui.Screen.CATALOG) },
         shape = RoundedCornerShape(20.dp),
-        color = extra.indigoBg,
+        color = bg,
         modifier = Modifier.fillMaxWidth()
     ) {
         Row(
-            modifier = Modifier.padding(16.dp),
+            modifier = Modifier.padding(14.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text("📡", fontSize = 28.sp)
-            Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = when {
+                    syncing -> "⏳"
+                    failed -> "⚠️"
+                    offline -> "📴"
+                    else -> "📡"
+                },
+                fontSize = 26.sp
+            )
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .clickable { vm.go(com.ekransizcocuk.ui.Screen.CATALOG) }
+            ) {
                 Text(
-                    text = if (hasExternal) "Dış katalog bağlı" else "Dış katalogdan etkinlik ekle",
+                    text = when {
+                        syncing -> "Yeni etkinlikler getiriliyor…"
+                        failed -> "Katalog güncellenemedi"
+                        offline -> "Çevrimdışı katalog kullanılıyor"
+                        hasExternal -> "Bulut kataloğu bağlı"
+                        else -> "Bulut kataloğu hazırlanıyor"
+                    },
                     style = MaterialTheme.typography.titleSmall,
-                    color = extra.indigo
+                    color = fg
                 )
                 Text(
-                    text = if (hasExternal) {
-                        buildString {
-                            append("${vm.externalActivityCount} dış etkinlik")
-                            vm.externalSource?.let { source ->
-                                append(" · ${source.take(38)}")
-                            }
+                    text = buildString {
+                        if (hasExternal) append("${vm.externalActivityCount} bulut etkinliği")
+                        else append("Etkinlikler internetten otomatik gelir")
+                        vm.syncedAgoLabel()?.let {
+                            if (hasExternal) append(" · güncellendi $it")
                         }
-                    } else {
-                        "JSON/CSV bağlantısı, dosya veya pano ile yeni etkinlikler ekleyin."
                     },
                     style = MaterialTheme.typography.bodySmall,
-                    color = extra.indigo.copy(alpha = 0.85f)
+                    color = fg.copy(alpha = 0.85f)
                 )
             }
-            Text(
-                text = "›",
-                fontSize = 22.sp,
-                color = extra.indigo
-            )
+            if (syncing) {
+                androidx.compose.material3.CircularProgressIndicator(
+                    modifier = Modifier.size(20.dp),
+                    strokeWidth = 2.dp,
+                    color = fg
+                )
+            } else {
+                Surface(
+                    onClick = vm::refreshCatalog,
+                    shape = RoundedCornerShape(12.dp),
+                    color = fg.copy(alpha = 0.14f)
+                ) {
+                    Text(
+                        text = "⟳ Güncelle",
+                        modifier = Modifier.padding(horizontal = 11.dp, vertical = 7.dp),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = fg
+                    )
+                }
+            }
         }
     }
 }

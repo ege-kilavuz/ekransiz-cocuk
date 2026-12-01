@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -38,6 +39,9 @@ import com.ekransizcocuk.ui.screens.StatsScreen
 @Composable
 fun App(vm: AppViewModel) {
     BackHandler(enabled = vm.canGoBack()) { vm.back() }
+
+    // Açılışta ve uygulama öne geldiğinde bulut kataloğunu kendiliğinden tazele.
+    LaunchedEffect(Unit) { vm.maybeAutoSync() }
 
     Surface(
         modifier = Modifier.fillMaxSize(),

@@ -60,7 +60,10 @@ class UserRepository(context: Context) : UserStateStore {
                 lastRotationDay = if (json.has("lastRotationDay")) json.optInt("lastRotationDay") else null,
                 externalCatalogRaw = json.optString("externalCatalogRaw").takeIf { it.isNotBlank() },
                 externalSourceLabel = json.optString("externalSourceLabel").takeIf { it.isNotBlank() },
-                externalSyncedAt = if (json.has("externalSyncedAt")) json.optLong("externalSyncedAt") else null
+                externalSourceUrl = json.optString("externalSourceUrl").takeIf { it.isNotBlank() },
+                externalSyncedAt = if (json.has("externalSyncedAt")) json.optLong("externalSyncedAt") else null,
+                autoSyncAt = if (json.has("autoSyncAt")) json.optLong("autoSyncAt") else null,
+                remoteRev = if (json.has("remoteRev")) json.optInt("remoteRev") else null
             )
         }.getOrDefault(UserState())
     }
@@ -73,7 +76,10 @@ class UserRepository(context: Context) : UserStateStore {
             state.lastRotationDay?.let { put("lastRotationDay", it) }
             state.externalCatalogRaw?.let { put("externalCatalogRaw", it) }
             state.externalSourceLabel?.let { put("externalSourceLabel", it) }
+            state.externalSourceUrl?.let { put("externalSourceUrl", it) }
             state.externalSyncedAt?.let { put("externalSyncedAt", it) }
+            state.autoSyncAt?.let { put("autoSyncAt", it) }
+            state.remoteRev?.let { put("remoteRev", it) }
 
             val logs = JSONArray()
             state.logs.forEach { e ->

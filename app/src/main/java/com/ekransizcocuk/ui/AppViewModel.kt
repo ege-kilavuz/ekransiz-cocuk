@@ -14,6 +14,7 @@ import com.ekransizcocuk.data.AgeGroup
 import com.ekransizcocuk.data.Catalog
 import com.ekransizcocuk.data.CatalogImport
 import com.ekransizcocuk.data.Context
+import com.ekransizcocuk.data.DefaultCatalogSources
 import com.ekransizcocuk.data.Domain
 import com.ekransizcocuk.data.ImportIssue
 import com.ekransizcocuk.data.ImportResult
@@ -62,6 +63,8 @@ val BottomTabs = listOf(
     BottomTab(Screen.STATS, "📊", "Karne")
 )
 
+enum class SyncState { IDLE, SYNCING, OK, FAILED, OFFLINE }
+
 /** Dış katalogdan çözülen etkinlikler ve son içe aktarma raporu. */
 data class ExternalCatalogState(
     val activities: List<Activity> = emptyList(),
@@ -93,7 +96,13 @@ data class StatsSnapshot(
     val catalogSize: Int = 0
 )
 
-class AppViewModel(private val repository: UserStateStore) : ViewModel() {
+class AppViewModel(
+    private val repository: UserStateStore,
+    /** Uygulama açılışında gömülü kaynaktan katalog çekilsin mi? Testlerde false. */
+    private val autoSync: Boolean = false,
+    /** Ağ çağrısı; testlerde sahte uygulama verilebilir. */
+    private val fetch: suspend (String) -> RemoteFetch = { url -> RemoteCatalogClient.fetch(url) }
+) : ViewModel() {
 
     var user by mutableStateOf(repository.load())
         private set
@@ -169,6 +178,21 @@ class AppViewModel(private val repository: UserStateStore) : ViewModel() {
     var importMessage by mutableStateOf<String?>(null)
         private set
 
+    /** Otomatik güncelleme durumu (kullanıcıya sade bir gösterge olarak yansır). */
+    var syncState by mutableStateOf(SyncState.IDLE)
+        private set
+    var syncError by mutableStateOf<String?>(null)
+        private set
+    /** Son güncellemede eklenen/güncellenen etkinlik sayısı. */
+    var lastAddedCount by mutableIntStateOf(0)
+        private set
+
+    private val cloudCatalog: Boolean
+        get() {
+            val stored = user.externalSourceUrl
+            return stored == null || stored in DefaultCatalogSources.urls
+        }
+
     init {
         reloadExternalCatalog()
     }
@@ -198,6 +222,10 @@ class AppViewModel(private val repository: UserStateStore) : ViewModel() {
     val hiddenActivityCount: Int get() = external.hiddenIds.size
     val externalSource: String? get() = user.externalSourceLabel
     val externalSyncedAt: Long? get() = user.externalSyncedAt
+
+    /** Kaynak gömülü bulut kataloğu mu, kullanıcı kendi kaynağını mı seçti? */
+    val usingCloudCatalog: Boolean get() = cloudCatalog
+    val cloudSourceLabel: String get() = DefaultCatalogSources.DISPLAY_LABEL
 
     fun findActivity(id: String?): Activity? = registry.find(id)
 
@@ -492,17 +520,102 @@ class AppViewModel(private val repository: UserStateStore) : ViewModel() {
         user = user.copy(
             externalCatalogRaw = null,
             externalSourceLabel = null,
-            externalSyncedAt = null
+            externalSourceUrl = null,
+            externalSyncedAt = null,
+            remoteRev = null
         )
         persist()
         sourceUrl = ""
         importError = null
         importMessage = "Dış katalog kaldırıldı; yerleşik katalog kullanılıyor."
         lastIssues = emptyList()
+        lastAddedCount = 0
+        syncState = SyncState.IDLE
         reloadExternalCatalog()
     }
 
-    private fun applyImport(result: ImportResult, raw: String, label: String) {
+    // ---------------------------------------------------------------- otomatik güncelleme
+
+    /**
+     * Bulut kataloğunu gerekiyorsa kendiliğinden günceller.
+     * Kullanıcı elle bir kaynak seçtiyse ona dokunmaz; 6 saatten sık çalışmaz.
+     */
+    fun maybeAutoSync() {
+        if (!autoSync) return
+        if (!cloudCatalog) return
+        if (syncState == SyncState.SYNCING) return
+        val now = System.currentTimeMillis()
+        val last = user.autoSyncAt
+        if (last != null && now - last < DefaultCatalogSources.AUTO_SYNC_INTERVAL_MS) return
+        syncFromCloud(silent = true)
+    }
+
+    /** “Şimdi güncelle” düğmesi. */
+    fun refreshCatalog() {
+        syncFromCloud(silent = false)
+    }
+
+    private fun syncFromCloud(silent: Boolean) {
+        if (syncState == SyncState.SYNCING) return
+        syncState = SyncState.SYNCING
+        syncError = null
+        if (!silent) {
+            importError = null
+            importMessage = null
+        }
+
+        viewModelScope.launch {
+            var failure: String? = null
+
+            for (source in DefaultCatalogSources.sources) {
+                when (val result = fetch(source.url)) {
+                    is RemoteFetch.Success -> {
+                        val parsed = CatalogImport.decode(result.text)
+                        if (!parsed.ok) {
+                            failure = parsed.issues.firstOrNull { it.fatal }?.let {
+                                "${it.location}: ${it.message}"
+                            } ?: "Katalog doğrulanamadı."
+                            continue
+                        }
+                        val isNew = parsed.rev == null || parsed.rev != user.remoteRev
+                        val before = external.activities.map { it.id }.toSet()
+                        applyImport(parsed, result.text, source.label, source.url)
+                        lastAddedCount = if (isNew) {
+                            parsed.activities.count { it.id !in before }
+                        } else {
+                            0
+                        }
+                        syncState = SyncState.OK
+                        syncError = null
+                        if (!silent) {
+                            importMessage = parsed.summary
+                            if (lastAddedCount > 0) {
+                                showToast("$lastAddedCount yeni etkinlik eklendi 📡")
+                            }
+                        }
+                        return@launch
+                    }
+
+                    is RemoteFetch.Failure -> {
+                        failure = result.message
+                    }
+                }
+            }
+
+            syncError = failure
+            syncState = if (external.activities.isNotEmpty()) SyncState.OFFLINE else SyncState.FAILED
+            if (!silent) {
+                importError = "Katalog güncellenemedi. ${failure ?: ""}".trim()
+            }
+        }
+    }
+
+    private fun applyImport(
+        result: ImportResult,
+        raw: String,
+        label: String,
+        url: String? = null
+    ) {
         lastIssues = result.issues
         if (!result.ok) {
             importError = buildString {
@@ -514,10 +627,14 @@ class AppViewModel(private val repository: UserStateStore) : ViewModel() {
             return
         }
 
+        val now = System.currentTimeMillis()
         user = user.copy(
             externalCatalogRaw = raw,
             externalSourceLabel = label,
-            externalSyncedAt = System.currentTimeMillis()
+            externalSourceUrl = url,
+            externalSyncedAt = now,
+            autoSyncAt = now,
+            remoteRev = result.rev
         )
         persist()
         reloadExternalCatalog()
@@ -532,6 +649,20 @@ class AppViewModel(private val repository: UserStateStore) : ViewModel() {
         val millis = user.externalSyncedAt ?: return null
         return SimpleDateFormat("d MMMM yyyy · HH:mm", Locale("tr", "TR"))
             .format(Date(millis))
+    }
+
+    /** “3 saat önce” gibi kısa, insan dilinde güncelleme zamanı. */
+    fun syncedAgoLabel(): String? {
+        val millis = user.externalSyncedAt ?: return null
+        val diff = System.currentTimeMillis() - millis
+        if (diff < 0) return "az önce"
+        val minutes = diff / 60_000
+        return when {
+            minutes < 2 -> "az önce"
+            minutes < 60 -> "$minutes dakika önce"
+            minutes < 1_440 -> "${minutes / 60} saat önce"
+            else -> "${minutes / 1_440} gün önce"
+        }
     }
 
     // ---------------------------------------------------------------- detay & sayaç

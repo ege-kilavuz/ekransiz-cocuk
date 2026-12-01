@@ -33,7 +33,10 @@ private fun EkransizCocukApp() {
         factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T =
-                AppViewModel(UserRepository(context.applicationContext)) as T
+                AppViewModel(
+                    repository = UserRepository(context.applicationContext),
+                    autoSync = true
+                ) as T
         }
     )
     App(vm)

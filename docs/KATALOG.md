@@ -1,22 +1,35 @@
 # Dış Katalog Rehberi
 
-Etkinlikleri uygulamanın içine gömmek yerine, dışarıda tuttuğunuz bir JSON/CSV
-dosyasından yükleyebilirsiniz. Dosyayı güncellediğinizde uygulamada
-**Etkinlikler → Dış katalog → Bağlan ve getir** dediğinizde yeni liste gelir.
+Etkinliklerin bir kısmı uygulamaya gömülü değil, **uzak bir JSON dosyasından** gelir.
+Uygulama açılışta dosyayı kendisi indirir ve etkinlikleri menüye yerleştirir;
+kullanıcı hiçbir adres girmez.
 
-Bu rehberdeki örnek dosya: [`catalog/ornek-katalog.json`](../catalog/ornek-katalog.json)
+Bu rehberdeki örnek dosyalar:
+[`catalog/uzak-katalog.json`](../catalog/uzak-katalog.json) (yayındaki katalog) ·
+[`catalog/ornek-katalog.json`](../catalog/ornek-katalog.json) (4 kayıtlık mini örnek)
 
 ---
 
 ## 1. Hızlı başlangıç
 
-1. Uygulamada **Etkinlikler → 📡 Dış katalog → “Şablonu kopyala”** deyin.
+**Kullanıcı için:** hiçbir şey yapmanız gerekmez. Uygulama açılınca bulut kataloğunu
+kendisi indirir, yeni etkinlikleri listeye ekler. Etkinlikler ekranındaki “⟳ Güncelle”
+düğmesi yalnızca elle tazelemek isteyenler içindir.
+
+**Katalog yayınlayan ekip için:** uygulamaya gömülü adres `data/DefaultCatalogSources.kt`
+içinde tanımlıdır (GitHub Gist → `raw` bağlantısı + CDN yedeği). İçeriği güncellemek için
+yalnızca yayındaki JSON dosyasını düzenlemek yeterlidir; uygulama güncellemesi gerekmez.
+
+Dosyayı kendiniz yayınlamak isterseniz aşağıdaki adımlar geçerlidir:
+
+1. Uygulamada **Etkinlikler → Katalog → İleri düzey → “📋 Şablon”** ile başlangıç JSON'unu alın.
 2. Kopyaladığınız metni bir `.json` dosyasına yapıştırıp düzenleyin.
 3. Dosyayı herkese açık bir adrese koyun (aşağıya bakın).
-4. Adresi uygulamaya yapıştırıp **Bağlan ve getir** deyin.
+4. Adresi uygulamaya yapıştırıp **Bağlan ve getir** deyin (yalnızca “İleri düzey” bölümünde).
 
-İnternet ve sunucu olmadan denemek için **“Örnek kataloğu dene”** düğmesi,
-uygulamanın içindeki 4 örnek etkinliği yükler.
+Uygulamanın varsayılan olarak kullandığı yayın: **GitHub Gist**.
+Gist'i güncellediğinizde `raw` bağlantısı her zaman en son sürümü verir; uygulama 6 saat
+içinde (ya da “⟳ Güncelle” ile hemen) yeni içeriği alır.
 
 ---
 
@@ -112,14 +125,26 @@ okuyabilir. Seçenekler:
 ## 5. Cihazda saklama ve gizlilik
 
 - İçe aktarılan katalog, ham hâliyle **yalnızca cihazda** (SharedPreferences) saklanır.
-- Uygulama sizin adınıza hiçbir sunucuya veri göndermez; yalnızca girdiğiniz adresi indirir.
-- **Dış kataloğu kaldır** dediğinizde içerik silinir; oyun kayıtlarınız ve favorileriniz korunur.
+- Uygulama sizin adınıza hiçbir sunucuya veri göndermez; yalnızca gömülü/verilen adresi indirir.
+- **Varsayılana dön** dediğinizde özel kaynak silinir; oyun kayıtlarınız ve favorileriniz korunur.
 - Kayıtlar yeni katalogda bulunmayan bir etkinliğe aitse, karne ekranında etkinlik adı
   yerine kimliği gösterilir; veri kaybı olmaz.
 
 ---
 
-## 6. İçe aktarma raporu
+## 6. Otomatik güncelleme davranışı
+
+| Durum | Davranış |
+|---|---|
+| İlk açılış | Gömülü birincil adres denenir, olmazsa CDN yedeği |
+| Son güncelleme 6 saatten eski | Arka planda sessizce yenilenir |
+| Ağ hatası | Kayıtlı katalog korunur, kullanıcıya sessiz “çevrimdışı” durumu |
+| Kullanıcı özel adres girdi | Otomatik güncelleme **durur**, yalnızca o kaynak kullanılır |
+| `rev` değişmedi | Liste yeniden yazılmaz; “yeni etkinlik” sayacı 0 kalır |
+
+---
+
+## 7. İçe aktarma raporu
 
 Yükleme sonunda uygulama kaç etkinlik okunduğunu, kaç kaydın gizlendiğini ve varsa
 sorunları gösterir. Örnek mesajlar:

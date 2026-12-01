@@ -9,10 +9,8 @@ import android.provider.OpenableColumns
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -23,7 +21,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -48,8 +45,9 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ekransizcocuk.data.Catalog
+import com.ekransizcocuk.data.DefaultCatalogSources
 import com.ekransizcocuk.ui.AppViewModel
-import com.ekransizcocuk.ui.components.ActivityArt
+import com.ekransizcocuk.ui.SyncState
 import com.ekransizcocuk.ui.components.ActivityCard
 import com.ekransizcocuk.ui.components.ContentPadding
 import com.ekransizcocuk.ui.components.EmptyCard
@@ -59,11 +57,19 @@ import com.ekransizcocuk.ui.components.SectionTitle
 import com.ekransizcocuk.ui.components.Tag
 import com.ekransizcocuk.ui.theme.LocalExtraColors
 
+/**
+ * Katalog ekranı.
+ *
+ * Varsayılan akış: hiçbir ayar gerekmez. Uygulama gömülü bulut adresinden etkinlikleri
+ * kendiliğinden getirir; bu ekran yalnızca durumu gösterir ve “Şimdi güncelle” sunar.
+ * Kendi JSON kaynağını yayınlamak isteyenler için ileri düzey bölüm katlanmış durumdadır.
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun CatalogSourceScreen(vm: AppViewModel) {
     val extra = LocalExtraColors.current
     val context = LocalContext.current
+    var showAdvanced by remember { mutableStateOf(!vm.usingCloudCatalog) }
     var showHelp by remember { mutableStateOf(false) }
     var showAllIssues by remember { mutableStateOf(false) }
 
@@ -72,18 +78,14 @@ fun CatalogSourceScreen(vm: AppViewModel) {
         val text = runCatching {
             context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
         }.getOrNull()
-        if (text.isNullOrBlank()) {
-            vm.importFromText("", name)
-        } else {
-            vm.importFromText(text, name)
-        }
+        vm.importFromText(text.orEmpty(), name)
     }
 
     val filePicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
-    ) { uri: Uri? ->
-        if (uri != null) importTextFile(uri)
-    }
+    ) { uri: Uri? -> if (uri != null) importTextFile(uri) }
+
+    val syncing = vm.syncState == SyncState.SYNCING
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -108,198 +110,84 @@ fun CatalogSourceScreen(vm: AppViewModel) {
         }
 
         item {
+            Text(text = "Etkinlik kataloğu", style = MaterialTheme.typography.headlineSmall)
             Text(
-                text = "📡 Dış katalog",
-                style = MaterialTheme.typography.headlineSmall
-            )
-            Text(
-                text = "Etkinlikleri uygulamanın içine gömmeden, dışarıdaki bir JSON/CSV " +
-                    "kaynağından ekleyin. Kaynağı güncellediğinizde uygulama yeni listeyi alır.",
+                text = "Yeni etkinlikler internetten kendiliğinden gelir. " +
+                    "Hiçbir ayar yapmanız gerekmez; yalnızca internet bağlantısı yeterli.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
 
+        // Durum kartı
         item {
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(14.dp))
             Surface(
-                shape = RoundedCornerShape(20.dp),
-                color = MaterialTheme.colorScheme.surface
+                shape = RoundedCornerShape(24.dp),
+                color = when (vm.syncState) {
+                    SyncState.FAILED -> MaterialTheme.colorScheme.error.copy(alpha = 0.10f)
+                    else -> extra.indigoBg
+                },
+                modifier = Modifier.fillMaxWidth()
             ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(16.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    CatalogStat("Yerleşik", Catalog.activities.size.toString(), Modifier.weight(1f))
-                    CatalogStat("Dış kaynak", vm.externalActivityCount.toString(), Modifier.weight(1f))
-                    CatalogStat("Toplam", vm.allActivities.size.toString(), Modifier.weight(1f))
-                    if (vm.hiddenActivityCount > 0) {
-                        CatalogStat("Gizli", vm.hiddenActivityCount.toString(), Modifier.weight(1f))
-                    }
-                }
-            }
-        }
-
-        item {
-            SectionTitle("1 · Adresten getir")
-            OutlinedTextField(
-                value = vm.sourceUrl,
-                onValueChange = vm::updateSourceUrl,
-                modifier = Modifier.fillMaxWidth(),
-                placeholder = { Text("https://…/activities.json") },
-                leadingIcon = { Text("🔗") },
-                singleLine = true,
-                shape = RoundedCornerShape(16.dp),
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Uri,
-                    imeAction = ImeAction.Go
-                ),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = MaterialTheme.colorScheme.primary,
-                    unfocusedBorderColor = MaterialTheme.colorScheme.outline,
-                    focusedContainerColor = MaterialTheme.colorScheme.surface,
-                    unfocusedContainerColor = MaterialTheme.colorScheme.surface
-                )
-            )
-            Spacer(Modifier.height(8.dp))
-            PrimaryButton(
-                text = if (vm.importBusy) "İndiriliyor…" else "🌐 Bağlan ve getir",
-                onClick = vm::syncFromUrl,
-                enabled = !vm.importBusy
-            )
-            Text(
-                text = "Herkese açık bir bağlantı olmalı. GitHub “blob” bağlantıları otomatik " +
-                    "olarak “raw” adresine çevrilir. Kimlik doğrulama gerektiren adresler desteklenmez.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = 6.dp)
-            )
-        }
-
-        item {
-            SectionTitle("2 · Dosya, pano veya örnek")
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                MiniAction("📄 Dosyadan içe aktar") {
-                    runCatching { filePicker.launch(arrayOf("application/json", "text/csv", "text/plain", "*/*")) }
-                }
-                MiniAction("📋 Panodan yapıştır") {
-                    val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                    val text = clipboard.primaryClip
-                        ?.takeIf { it.itemCount > 0 }
-                        ?.getItemAt(0)
-                        ?.coerceToText(context)
-                        ?.toString()
-                    if (text.isNullOrBlank()) {
-                        vm.importFromText("", "Pano")
-                    } else {
-                        vm.importFromText(text, "Pano")
-                    }
-                }
-                MiniAction("🧪 Örnek kataloğu dene") { vm.importSample() }
-                MiniAction("📋 Şablonu kopyala") {
-                    val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                    clipboard.setPrimaryClip(
-                        ClipData.newPlainText("EkransızÇocuk katalog şablonu", vm.catalogTemplateText())
-                    )
-                    vm.showToast("Katalog şablonu panoya kopyalandı")
-                }
-                MiniAction("📤 Şablonu paylaş") {
-                    val intent = Intent(Intent.ACTION_SEND).apply {
-                        type = "text/plain"
-                        putExtra(Intent.EXTRA_TEXT, vm.catalogTemplateText())
-                    }
-                    runCatching { context.startActivity(Intent.createChooser(intent, "Katalog şablonunu paylaş")) }
-                }
-            }
-        }
-
-        if (vm.importBusy) {
-            item {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 14.dp),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(18.dp),
-                        strokeWidth = 2.dp
-                    )
-                    Text(
-                        text = "Katalog indiriliyor ve doğrulanıyor…",
-                        style = MaterialTheme.typography.bodySmall
-                    )
-                }
-            }
-        }
-
-        vm.importError?.let { error ->
-            item {
-                Spacer(Modifier.height(12.dp))
-                InfoCard(
-                    title = "İçe aktarma başarısız",
-                    body = error,
-                    bg = MaterialTheme.colorScheme.error.copy(alpha = 0.12f),
-                    fg = MaterialTheme.colorScheme.error,
-                    emoji = "⚠️"
-                )
-            }
-        }
-
-        vm.importMessage?.let { message ->
-            item {
-                Spacer(Modifier.height(12.dp))
-                InfoCard(
-                    title = "Katalog güncellendi",
-                    body = message,
-                    bg = extra.successBg,
-                    fg = MaterialTheme.colorScheme.primary,
-                    emoji = "✅"
-                )
-            }
-        }
-
-        // Kaynak bilgisi
-        if (vm.externalActivityCount > 0) {
-            item {
-                SectionTitle("3 · Aktif kaynak")
-                Surface(
-                    shape = RoundedCornerShape(20.dp),
-                    color = MaterialTheme.colorScheme.surface
-                ) {
-                    Column(modifier = Modifier.padding(16.dp)) {
+                Column(modifier = Modifier.padding(18.dp)) {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
                         Text(
-                            text = vm.externalSource ?: "Bilinmeyen kaynak",
-                            style = MaterialTheme.typography.titleSmall
-                        )
-                        Text(
-                            text = buildString {
-                                append("${vm.externalActivityCount} dış etkinlik")
-                                vm.syncedAtLabel()?.let { append(" · $it") }
-                                if (vm.external.hiddenIds.isNotEmpty()) {
-                                    append(" · ${vm.external.hiddenIds.size} gizli kayıt")
-                                }
+                            text = when (vm.syncState) {
+                                SyncState.SYNCING -> "⏳"
+                                SyncState.OK -> "✅"
+                                SyncState.OFFLINE -> "📴"
+                                SyncState.FAILED -> "⚠️"
+                                SyncState.IDLE -> "📡"
                             },
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            fontSize = 30.sp
                         )
-                        Spacer(Modifier.height(10.dp))
-                        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Tag(
-                                text = "📦 ${vm.external.format.uppercase()}",
-                                bg = extra.indigoBg,
-                                fg = extra.indigo
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = when (vm.syncState) {
+                                    SyncState.SYNCING -> "Güncelleniyor…"
+                                    SyncState.OK -> "Katalog güncel"
+                                    SyncState.OFFLINE -> "Çevrimdışı — kayıtlı katalog kullanılıyor"
+                                    SyncState.FAILED -> "Kataloğa ulaşılamadı"
+                                    SyncState.IDLE -> "Bulut kataloğu"
+                                },
+                                style = MaterialTheme.typography.titleMedium
                             )
-                            Tag(
-                                text = "🌱 ${vm.allActivities.size} etkinlik kullanımda",
-                                bg = MaterialTheme.colorScheme.primaryContainer,
-                                fg = MaterialTheme.colorScheme.onPrimaryContainer
+                            Text(
+                                text = buildString {
+                                    append("${vm.externalActivityCount} bulut + ")
+                                    append("${Catalog.activities.size} yerleşik = ")
+                                    append("${vm.allActivities.size} etkinlik")
+                                    vm.syncedAgoLabel()?.let { append("\nSon güncelleme: $it") }
+                                },
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+
+                    Spacer(Modifier.height(14.dp))
+                    PrimaryButton(
+                        text = if (syncing) "Getiriliyor…" else "⟳ Şimdi güncelle",
+                        onClick = vm::refreshCatalog,
+                        enabled = !syncing
+                    )
+                    if (syncing) {
+                        Spacer(Modifier.height(8.dp))
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(14.dp),
+                                strokeWidth = 2.dp
+                            )
+                            Text(
+                                text = "Etkinlikler indiriliyor…",
+                                style = MaterialTheme.typography.bodySmall
                             )
                         }
                     }
@@ -307,12 +195,78 @@ fun CatalogSourceScreen(vm: AppViewModel) {
             }
         }
 
-        // Sorunlar
+        // Hata / bilgi
+        vm.syncError?.let { error ->
+            if (vm.syncState == SyncState.FAILED) {
+                item {
+                    Spacer(Modifier.height(10.dp))
+                    InfoCard(
+                        title = "Bağlantı kurulamadı",
+                        body = "$error\n\nKayıtlı etkinlikler çalışmaya devam ediyor. " +
+                            "İnternet bağlantınızı kontrol edip “Şimdi güncelle”yi deneyin.",
+                        bg = MaterialTheme.colorScheme.error.copy(alpha = 0.10f),
+                        fg = MaterialTheme.colorScheme.error,
+                        emoji = "⚠️"
+                    )
+                }
+            }
+        }
+
+        // Yeni gelen etkinlikler
+        val externalActivities = vm.allActivities.filter {
+            it.origin == com.ekransizcocuk.data.ActivityOrigin.EXTERNAL
+        }
+        if (externalActivities.isNotEmpty()) {
+            item {
+                SectionTitle(
+                    text = "Buluttan gelen etkinlikler",
+                    trailing = "${externalActivities.size} kayıt"
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Tag(
+                        text = "Kendiliğinden eklendi",
+                        bg = MaterialTheme.colorScheme.primaryContainer,
+                        fg = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
+                    vm.syncedAgoLabel()?.let {
+                        Tag(
+                            text = "🕒 $it",
+                            bg = MaterialTheme.colorScheme.surfaceVariant,
+                            fg = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            }
+            items(externalActivities.take(10), key = { "ext-${it.id}" }) { activity ->
+                Column(modifier = Modifier.padding(top = 8.dp)) {
+                    ActivityCard(
+                        activity = activity,
+                        isFavorite = activity.id in vm.user.favorites,
+                        playCount = vm.playCount(activity.id),
+                        playedToday = vm.playedToday(activity.id),
+                        onOpen = { vm.openActivity(activity.id) },
+                        onFavorite = { vm.toggleFavorite(activity.id) }
+                    )
+                }
+            }
+            if (externalActivities.size > 10) {
+                item {
+                    Text(
+                        text = "Tümü etkinlik listesinde görünür (+${externalActivities.size - 10})",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(top = 8.dp)
+                    )
+                }
+            }
+        }
+
+        // İçe aktarma raporu
         if (vm.lastIssues.isNotEmpty()) {
             item {
-                SectionTitle("İçe aktarma raporu", trailing = "${vm.lastIssues.size} not")
+                SectionTitle("Katalog notları", trailing = "${vm.lastIssues.size}")
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    val visible = if (showAllIssues) vm.lastIssues else vm.lastIssues.take(5)
+                    val visible = if (showAllIssues) vm.lastIssues else vm.lastIssues.take(4)
                     visible.forEach { issue ->
                         Surface(
                             shape = RoundedCornerShape(12.dp),
@@ -328,9 +282,9 @@ fun CatalogSourceScreen(vm: AppViewModel) {
                             )
                         }
                     }
-                    if (vm.lastIssues.size > 5) {
+                    if (vm.lastIssues.size > 4) {
                         Text(
-                            text = if (showAllIssues) "Daha az göster" else "Tümünü göster (${vm.lastIssues.size})",
+                            text = if (showAllIssues) "Daha az göster" else "Tümünü göster",
                             modifier = Modifier
                                 .clickable { showAllIssues = !showAllIssues }
                                 .padding(vertical = 8.dp),
@@ -342,36 +296,15 @@ fun CatalogSourceScreen(vm: AppViewModel) {
             }
         }
 
-        // Önizleme
-        val externalActivities = vm.allActivities.filter {
-            it.origin == com.ekransizcocuk.data.ActivityOrigin.EXTERNAL
-        }
-        if (externalActivities.isNotEmpty()) {
-            item {
-                SectionTitle("Gelen etkinlikler", trailing = "${externalActivities.size} kayıt")
-            }
-            items(externalActivities.take(8), key = { "ext-${it.id}" }) { activity ->
-                Column(modifier = Modifier.padding(top = 8.dp)) {
-                    ActivityCard(
-                        activity = activity,
-                        isFavorite = activity.id in vm.user.favorites,
-                        playCount = vm.playCount(activity.id),
-                        playedToday = vm.playedToday(activity.id),
-                        onOpen = { vm.openActivity(activity.id) },
-                        onFavorite = { vm.toggleFavorite(activity.id) }
-                    )
-                }
-            }
-        }
-
+        // İleri düzey
         item {
-            SectionTitle("Şema ve yayınlama")
+            Spacer(Modifier.height(18.dp))
             Surface(
                 shape = RoundedCornerShape(20.dp),
                 color = MaterialTheme.colorScheme.surface,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable { showHelp = !showHelp }
+                    .clickable { showAdvanced = !showAdvanced }
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Row(
@@ -379,74 +312,124 @@ fun CatalogSourceScreen(vm: AppViewModel) {
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("Nasıl kendi kataloğumu yayınlarım?", style = MaterialTheme.typography.titleSmall)
-                        Text(if (showHelp) "⌃" else "⌄", fontSize = 18.sp)
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "İleri düzey: kendi kaynağını kullan",
+                                style = MaterialTheme.typography.titleSmall
+                            )
+                            Text(
+                                text = if (vm.usingCloudCatalog) {
+                                    "Varsayılan bulut kataloğu kullanılıyor."
+                                } else {
+                                    "Özel kaynak: ${vm.externalSource ?: "—"}"
+                                },
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Text(if (showAdvanced) "⌃" else "⌄", fontSize = 18.sp)
                     }
-                    AnimatedVisibility(visible = showHelp) {
-                        Column(modifier = Modifier.padding(top = 10.dp)) {
-                            HelpStep(
-                                "1",
-                                "“Şablonu kopyala” ile başlangıç JSON'unu alın; etkinlikleri düzenleyin."
+
+                    AnimatedVisibility(visible = showAdvanced) {
+                        Column(modifier = Modifier.padding(top = 12.dp)) {
+                            Text(
+                                text = "Kendi JSON/CSV dosyanızı yayınlayıp adresini girin. " +
+                                    "Bir adres girdiğinizde otomatik güncelleme durur, " +
+                                    "sizin kaynağınız kullanılır.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
-                            HelpStep(
-                                "2",
-                                "Dosyayı herkese açık bir yere koyun: GitHub Gist (raw), " +
-                                    "GitHub deposunda public dosya, Supabase/Firebase Storage, " +
-                                    "kendi sunucunuz veya bir Apps Script web uygulaması."
-                            )
-                            HelpStep(
-                                "3",
-                                "Bağlantıyı yukarıdaki alana yapıştırıp “Bağlan ve getir” deyin. " +
-                                    "Liste cihaza kaydedilir, çevrimdışı da açılır."
-                            )
-                            HelpStep(
-                                "4",
-                                "Bir etkinliği kaldırmak için JSON'daki “hiddenIds” listesine " +
-                                    "kimliğini ekleyin. Aynı kimlikle kayıt gönderirseniz yerleşik " +
-                                    "etkinliği günceller."
+                            Spacer(Modifier.height(10.dp))
+                            OutlinedTextField(
+                                value = vm.sourceUrl,
+                                onValueChange = vm::updateSourceUrl,
+                                modifier = Modifier.fillMaxWidth(),
+                                placeholder = { Text("https://…/activities.json") },
+                                leadingIcon = { Text("🔗") },
+                                singleLine = true,
+                                shape = RoundedCornerShape(16.dp),
+                                keyboardOptions = KeyboardOptions(
+                                    keyboardType = KeyboardType.Uri,
+                                    imeAction = ImeAction.Go
+                                ),
+                                colors = OutlinedTextFieldDefaults.colors(
+                                    focusedBorderColor = MaterialTheme.colorScheme.primary,
+                                    unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+                                    focusedContainerColor = MaterialTheme.colorScheme.surface,
+                                    unfocusedContainerColor = MaterialTheme.colorScheme.surface
+                                )
                             )
                             Spacer(Modifier.height(8.dp))
-                            Text(
-                                text = "Örnek kayıt",
-                                style = MaterialTheme.typography.labelMedium
+                            PrimaryButton(
+                                text = "🌐 Bağlan ve getir",
+                                onClick = vm::syncFromUrl,
+                                enabled = !vm.importBusy
                             )
-                            Surface(
-                                shape = RoundedCornerShape(12.dp),
-                                color = MaterialTheme.colorScheme.surfaceVariant
+                            Spacer(Modifier.height(10.dp))
+                            FlowRow(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
-                                Text(
-                                    text = """
-{
-  "version": 1,
-  "activities": [{
-    "id": "ext-1",
-    "title": "Kâğıt köprü",
-    "ages": [2, 3],
-    "moods": ["enerjik"],
-    "domain": "motor",
-    "materials": ["kagit", "bant"],
-    "prepMinutes": 2,
-    "gains": ["Denge", "Hayal gücü"],
-    "value": "Sabır",
-    "steps": ["İki sandalyeyi aralıklı koyun.", "Kâğıtları bantla köprü yapın."],
-    "tip": "Düştüğünde “Yeniden deneyelim” deyin."
-  }]
-}
-                                    """.trimIndent(),
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(12.dp),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    fontFamily = FontFamily.Monospace,
-                                    fontSize = 11.sp
+                                MiniAction("📄 Dosya") {
+                                    runCatching {
+                                        filePicker.launch(
+                                            arrayOf("application/json", "text/csv", "text/plain", "*/*")
+                                        )
+                                    }
+                                }
+                                MiniAction("📋 Pano") {
+                                    val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE)
+                                        as ClipboardManager
+                                    val text = clipboard.primaryClip
+                                        ?.takeIf { it.itemCount > 0 }
+                                        ?.getItemAt(0)
+                                        ?.coerceToText(context)
+                                        ?.toString()
+                                    vm.importFromText(text.orEmpty(), "Pano")
+                                }
+                                MiniAction("🧪 Örnek") { vm.importSample() }
+                                MiniAction("📋 Şablon") {
+                                    val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE)
+                                        as ClipboardManager
+                                    clipboard.setPrimaryClip(
+                                        ClipData.newPlainText(
+                                            "EkransızÇocuk katalog şablonu",
+                                            vm.catalogTemplateText()
+                                        )
+                                    )
+                                    vm.showToast("Şablon panoya kopyalandı")
+                                }
+                                if (!vm.usingCloudCatalog) {
+                                    MiniAction("☁️ Varsayılana dön") { vm.clearExternalCatalog() }
+                                }
+                            }
+
+                            vm.importError?.let { error ->
+                                Spacer(Modifier.height(10.dp))
+                                InfoCard(
+                                    title = "İçe aktarma başarısız",
+                                    body = error,
+                                    bg = MaterialTheme.colorScheme.error.copy(alpha = 0.10f),
+                                    fg = MaterialTheme.colorScheme.error,
+                                    emoji = "⚠️"
                                 )
                             }
-                            Spacer(Modifier.height(8.dp))
+                            vm.importMessage?.let { message ->
+                                Spacer(Modifier.height(10.dp))
+                                InfoCard(
+                                    title = "Katalog güncellendi",
+                                    body = message,
+                                    bg = extra.successBg,
+                                    fg = MaterialTheme.colorScheme.primary,
+                                    emoji = "✅"
+                                )
+                            }
+
+                            Spacer(Modifier.height(10.dp))
                             Text(
-                                text = "Yaş: 0=6-12 ay, 1=13-24 ay, 2=2-3 yaş, 3=4-5 yaş, 4=6 yaş. " +
-                                    "Gelişim: motor | dil | bil. Ruh hali: enerjik | hircin | sikilmis. " +
-                                    "Durum: mutfak | ev | yol | yorgun. Listeler “|” ile ayrılabilir.",
-                                style = MaterialTheme.typography.bodySmall,
+                                text = "Şema rehberi: docs/KATALOG.md · " +
+                                    "Örnek: catalog/uzak-katalog.json",
+                                style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
@@ -455,28 +438,45 @@ fun CatalogSourceScreen(vm: AppViewModel) {
             }
         }
 
-        if (vm.externalActivityCount > 0) {
-            item {
-                SectionTitle("Kaldır")
-                Surface(
-                    shape = RoundedCornerShape(18.dp),
-                    color = MaterialTheme.colorScheme.error.copy(alpha = 0.08f),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable { vm.clearExternalCatalog() }
-                ) {
-                    Column(modifier = Modifier.padding(16.dp)) {
-                        Text(
-                            text = "Dış kataloğu kaldır",
-                            style = MaterialTheme.typography.titleSmall,
-                            color = MaterialTheme.colorScheme.error
-                        )
-                        Text(
-                            text = "Yalnızca dış kaynaktan gelen etkinlikler silinir; " +
-                                "kayıtlarınız ve favorileriniz korunur.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
+        // Teknik bilgi (katlanır)
+        item {
+            Spacer(Modifier.height(10.dp))
+            Surface(
+                shape = RoundedCornerShape(16.dp),
+                color = MaterialTheme.colorScheme.surfaceVariant,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { showHelp = !showHelp }
+            ) {
+                Column(modifier = Modifier.padding(14.dp)) {
+                    Text(
+                        text = if (showHelp) "Teknik ayrıntıyı gizle" else "Katalog nereden geliyor?",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    AnimatedVisibility(visible = showHelp) {
+                        Column(modifier = Modifier.padding(top = 8.dp)) {
+                            Text(
+                                text = "Uygulama, gömülü adresten (GitHub'da barındırılan " +
+                                    "JSON dosyası) etkinlikleri 6 saatte bir kendiliğinden " +
+                                    "getirir. İçerik cihaza kaydedilir; internet yoksa son " +
+                                    "kayıtlı liste kullanılır. Toplanan kişisel veri yoktur.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            Spacer(Modifier.height(8.dp))
+                            Text(
+                                text = "Kaynak adresi",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            Text(
+                                text = DefaultCatalogSources.PRIMARY_URL,
+                                style = MaterialTheme.typography.bodySmall,
+                                fontFamily = FontFamily.Monospace,
+                                fontSize = 10.sp
+                            )
+                        }
                     }
                 }
             }
@@ -486,8 +486,8 @@ fun CatalogSourceScreen(vm: AppViewModel) {
             item {
                 Spacer(Modifier.height(12.dp))
                 EmptyCard(
-                    "Henüz dış katalog eklenmedi. “Örnek kataloğu dene” ile nasıl çalıştığını " +
-                        "hemen görebilirsiniz."
+                    "Bulut kataloğu henüz indirilmedi. İnternet bağlantısı olduğunda " +
+                        "etkinlikler otomatik olarak listeye eklenir."
                 )
             }
         }
@@ -497,28 +497,11 @@ fun CatalogSourceScreen(vm: AppViewModel) {
 }
 
 @Composable
-private fun CatalogStat(label: String, value: String, modifier: Modifier = Modifier) {
-    Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(
-            text = value,
-            style = MaterialTheme.typography.headlineSmall,
-            color = MaterialTheme.colorScheme.primary
-        )
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-    }
-}
-
-@Composable
 private fun MiniAction(text: String, onClick: () -> Unit) {
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(14.dp),
-        color = MaterialTheme.colorScheme.surface,
-        shadowElevation = 1.dp
+        color = MaterialTheme.colorScheme.surfaceVariant
     ) {
         Text(
             text = text,
@@ -533,18 +516,3 @@ private fun Context.displayName(uri: Uri): String? = runCatching {
         if (cursor.moveToFirst()) cursor.getString(0) else null
     }
 }.getOrNull()
-
-@Composable
-private fun HelpStep(step: String, text: String) {
-    Row(
-        modifier = Modifier.padding(vertical = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        Text(
-            text = step,
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.primary
-        )
-        Text(text = text, style = MaterialTheme.typography.bodySmall)
-    }
-}

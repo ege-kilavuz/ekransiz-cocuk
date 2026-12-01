@@ -243,4 +243,21 @@ class CatalogImportTest {
         assertTrue(result.issues.joinToString(), result.ok)
         assertEquals(4, result.activities.size)
     }
+
+    @Test
+    fun `remote catalog published to the cloud parses`() {
+        val file = listOf(
+            java.io.File("catalog/uzak-katalog.json"),
+            java.io.File("../catalog/uzak-katalog.json")
+        ).firstOrNull { it.exists() }
+
+        org.junit.Assume.assumeTrue("Uzak katalog dosyası bulunamadı", file != null)
+        val result = CatalogImport.decode(file!!.readText())
+
+        assertTrue(result.issues.joinToString(), result.ok)
+        assertTrue("En az 20 etkinlik beklenir", result.activities.size >= 20)
+        assertEquals(1, result.rev)
+        assertTrue(result.activities.any { it.context != null })
+        assertTrue(result.activities.all { it.visualKey != null })
+    }
 }

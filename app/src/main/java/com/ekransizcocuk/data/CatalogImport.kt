@@ -21,7 +21,9 @@ data class ImportResult(
     val hiddenIds: Set<String>,
     val issues: List<ImportIssue>,
     val version: Int = SCHEMA_VERSION,
-    val format: String = "json"
+    val format: String = "json",
+    /** Dosyadaki "rev" alanı (varsa). Aynı rev tekrar uygulanmaz. */
+    val rev: Int? = null
 ) {
     val ok: Boolean get() = activities.isNotEmpty() && issues.none { it.fatal }
 
@@ -90,11 +92,13 @@ object CatalogImport {
         val array: JsonArray
         var version = ImportResult.SCHEMA_VERSION
         var hidden = emptySet<String>()
+        var rev: Int? = null
 
         when (root) {
             is JsonArray -> array = root
             is JsonObject -> {
                 version = root.intOrNull("version") ?: root.intOrNull("surum") ?: ImportResult.SCHEMA_VERSION
+                rev = root.intOrNull("rev") ?: root.intOrNull("revision")
                 array = (root.find("activities") ?: root.find("etkinlikler") ?: root.find("items")) as? JsonArray
                     ?: return ImportResult(
                         emptyList(), emptySet(),
@@ -104,7 +108,7 @@ object CatalogImport {
                                 "“activities” dizisi bulunamadı. Beklenen: {\"activities\":[ ... ]}",
                                 fatal = true
                             )
-                        )
+                        ), rev = rev
                     )
                 hidden = (root.find("hiddenIds") ?: root.find("gizli")).readStrings().map { it.trim() }.toSet()
             }
@@ -117,7 +121,8 @@ object CatalogImport {
         if (array.isEmpty()) {
             return ImportResult(
                 emptyList(), hidden,
-                listOf(ImportIssue("json", "“activities” dizisi boş.", fatal = true)), version
+                listOf(ImportIssue("json", "“activities” dizisi boş.", fatal = true)), version,
+                rev = rev
             )
         }
 
@@ -139,7 +144,7 @@ object CatalogImport {
             parsed += activity
         }
 
-        return ImportResult(parsed, hidden, issues, version)
+        return ImportResult(parsed, hidden, issues, version, rev = rev)
     }
 
     private fun parseActivity(obj: JsonObject, index: Int): Pair<Activity?, List<ImportIssue>> {

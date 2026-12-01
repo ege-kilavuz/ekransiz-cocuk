@@ -31,7 +31,7 @@ Testler:
 .\gradlew.bat :app:testDebugUnitTest
 ```
 
-33 birim testi (filtreler, güvenlik kuralı, günlük kaydı, seri/streak, CSV, geri navigasyon, dış katalog ayrıştırma/doğrulama) geçiyor.
+45 birim testi (filtreler, güvenlik kuralı, günlük kaydı, seri/streak, CSV, geri navigasyon, katalog ayrıştırma/doğrulama, otomatik senkron ve yedek kaynak) geçiyor.
 
 ---
 
@@ -46,7 +46,7 @@ Testler:
 | 📊 **Karne** | Haftalık halka, süre/puan/seri kartları, **radar grafiği**, **oyun takvimi ısı haritası**, **günlük süre sütunları**, rozetler, CSV dışa aktarma |
 | Etkinlik detayı | Malzemeler, kazanımlar, kök değer, adım adım yönergeler (tiklenebilir), güvenlik notu, iletişim ipucu, **yaşa göre odaklanma sayacı**, WhatsApp'ta eşe gönder |
 | Etkinlik günlüğü | Ruh hali + tasarruf edilen dakika + etkileşim gözlemleri → +30 puan |
-| 📡 **Dış katalog** (yeni) | URL'den senkron, dosya/pano içe aktarma, örnek katalog, şema yardımı, hata raporu |
+| 📡 **Katalog** | Bulut kataloğu durumu + elle güncelle; ileri düzeyde URL/dosya/pano/şablon |
 
 ---
 
@@ -67,29 +67,29 @@ Testler:
 
 ---
 
-## 4. Dış katalogdan etkinlik ekleme
+## 4. Dış katalog: etkinlikler uzaktan, kullanıcı hiçbir şey yapmadan
 
-Etkinlikleri uygulamaya gömmeden, dışarıdaki bir JSON/CSV kaynağından yönetebilirsiniz.
-**Etkinlikler → 📡 Dış katalog** ekranı:
+Etkinliklerin bir kısmı uygulamaya gömülü değil, **uzak bir JSON dosyasından** gelir.
+Kullanıcı ne adres girer, ne dosya seçer: uygulama açılışta kataloğu kendisi indirir ve
+etkinlikleri menüye yerleştirir.
 
-- **URL'den senkron:** herkese açık bir adres (GitHub Gist raw, GitHub raw, Supabase/Firebase
-  Storage, kendi sunucunuz, Apps Script) girilir; içerik indirilir, doğrulanır, cihaza kaydedilir.
-- **Dosyadan içe aktarma:** sistem dosya seçicisi (JSON veya CSV).
-- **Panodan yapıştır:** kopyaladığınız katalog metni doğrudan uygulanır.
-- **Örnek katalog:** internet olmadan 4 örnek etkinlikle akışı denemek için.
-- **Şablonu kopyala/paylaş:** düzenleyip yeniden yayınlayabileceğiniz başlangıç JSON'u.
-- **Doğrulama ve rapor:** eksik başlık, tanınmayan malzeme, tekrar eden kimlik gibi sorunlar
-  satır numarasıyla gösterilir; hatalı kayıtlar atlanır, geçerli olanlar uygulanır.
+- **Gömülü adres** (`data/DefaultCatalogSources.kt`): GitHub'da barındırılan herkese açık bir
+  JSON dosyası; ikinci bir CDN adresi yedek olarak sırayla denenir.
+- **Otomatik güncelleme:** açılışta ve 6 saatte bir; ayrıca elle “⟳ Güncelle”.
+- **Akıllı birleştirme:** aynı `id` yerleşik etkinliği günceller, `hiddenIds` gizler,
+  6-24 ay için küçük parçalı oyunlar gizlenir.
+- **Çevrimdışı:** son indirilen liste cihazda saklanır; internet yoksa o kullanılır ve
+  kullanıcıya sessizce “çevrimdışı katalog” durumu gösterilir.
+- **Kullanıcıya görünen:** Etkinlikler ekranında tek satır durum kartı
+  (“📡 Bulut kataloğu bağlı · 23 bulut etkinliği · güncellendi 2 saat önce”) + güncelle düğmesi.
 
-Birleştirme kuralları:
+Katalog içeriği yalnızca yayındaki dosya değiştirilerek güncellenir; uygulama güncellemesi
+gerekmez. Yerel kaynak: [`catalog/uzak-katalog.json`](catalog/uzak-katalog.json) ·
+yayın kopyası: GitHub Gist (`raw` bağlantısı her zaman en son sürümü verir).
 
-- Dış kayıt, **aynı `id`** ile gelirse yerleşik etkinliği günceller.
-- `hiddenIds` listesiyle istenmeyen kayıtlar gizlenir (silinmez).
-- 6-24 ay için küçük parçalı (mandal/bakliyat) etkinlikler dış kaynakta da gizlenir.
-- Katalog ham hâliyle yalnızca cihazda saklanır; çevrimdışı çalışır.
-
-Ayrıntılı şema, CSV örneği ve yayınlama seçenekleri: **[docs/KATALOG.md](docs/KATALOG.md)** ·
-örnek dosya: [`catalog/ornek-katalog.json`](catalog/ornek-katalog.json)
+Kendi kaynağını yayınlamak isteyenler için “İleri düzey” bölümü: URL, dosya, pano, örnek
+katalog, şablon. Bir adres girildiğinde otomatik güncelleme durur ve o kaynak kullanılır.
+Şema ve yayınlama seçenekleri: **[docs/KATALOG.md](docs/KATALOG.md)**.
 
 ---
 
@@ -118,6 +118,7 @@ app/src/main/java/com/ekransizcocuk/
 │   ├── Models.kt                # Domain, Mood, Material, Context, AgeGroup, Activity, LogEntry, UserState
 │   ├── ActivityCatalog.kt       # 59 yerleşik etkinlik
 │   ├── ActivityRegistry.kt      # yerleşik + dış katalog birleştirme (override/hide)
+│   ├── DefaultCatalogSources.kt # gömülü katalog adresleri (birincil + CDN yedeği)
 │   ├── CatalogImport.kt         # JSON/CSV ayrıştırma, doğrulama, şablon üretimi
 │   ├── RemoteCatalogClient.kt   # URL'den indirme (15 sn zaman aşımı, 2 MB sınır)
 │   └── UserRepository.kt        # UserStateStore + SharedPreferences (JSON) — dış katalog dahil

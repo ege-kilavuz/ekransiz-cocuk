@@ -12,8 +12,8 @@ android {
         applicationId = "com.ekransizcocuk"
         minSdk = 24
         targetSdk = 35
-        versionCode = 2
-        versionName = "4.1"
+        versionCode = 3
+        versionName = "4.2"
     }
 
     buildTypes {

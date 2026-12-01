@@ -157,8 +157,14 @@ data class UserState(
     val externalCatalogRaw: String? = null,
     /** Dış kataloğun kaynağı: URL, dosya adı veya "Pano". */
     val externalSourceLabel: String? = null,
+    /** Kaynağın tam adresi (otomatik güncelleme için). */
+    val externalSourceUrl: String? = null,
     /** Dış kataloğun içe aktarıldığı an (epoch ms). */
-    val externalSyncedAt: Long? = null
+    val externalSyncedAt: Long? = null,
+    /** Son otomatik/elle güncelleme denemesi (epoch ms). */
+    val autoSyncAt: Long? = null,
+    /** Uygulanan kataloğun "rev" değeri. */
+    val remoteRev: Int? = null
 )
 
 /** Güvenli keşif alanı kontrol listesi (Modül 2.3). */

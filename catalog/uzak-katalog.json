@@ -1,0 +1,695 @@
+{
+  "version": 1,
+  "rev": 1,
+  "updated": "2026-12-01",
+  "notes": "EkransızÇocuk uzak katalog. Uygulama bu dosyayı açılışta kendiliğinden getirir. Yaş: 0=6-12 Ay, 1=13-24 Ay, 2=2-3 Yaş, 3=4-5 Yaş, 4=6 Yaş. Gelişim: motor|dil|bil. Ruh hali: enerjik|hircin|sikilmis. Durum: mutfak|ev|yol|yorgun.",
+  "activities": [
+    {
+      "id": "rt-gazete-kale",
+      "title": "Gazete Kâğıdından Dev Kale",
+      "ages": [
+        2,
+        3,
+        4
+      ],
+      "moods": [
+        "enerjik",
+        "sikilmis"
+      ],
+      "domain": "motor",
+      "materials": [
+        "kagit",
+        "bant"
+      ],
+      "prepMinutes": 2,
+      "gains": [
+        "Kaba motor",
+        "Hayal gücü",
+        "İş birliği"
+      ],
+      "value": "Yardımlaşma",
+      "steps": [
+        "Gazete sayfalarını birlikte buruşturup top hâline getirin.",
+        "Topları bantla birleştirerek büyük bir duvar örün.",
+        "Duvara yumuşak bir top atın; yıkılınca birlikte yeniden kurun."
+      ],
+      "tip": "Duvar yıkıldığında “Yeniden kurmak da oyunun parçası” diyerek hayal kırıklığını normalleştirin.",
+      "visual": "paper"
+    },
+    {
+      "id": "rt-kagit-kopru",
+      "title": "Kâğıt Köprüde Oyuncak Geçidi",
+      "ages": [
+        3,
+        4
+      ],
+      "moods": [
+        "enerjik"
+      ],
+      "domain": "motor",
+      "materials": [
+        "kagit",
+        "bant"
+      ],
+      "prepMinutes": 3,
+      "gains": [
+        "Denge",
+        "Planlama",
+        "Sabır"
+      ],
+      "value": "Sabır",
+      "steps": [
+        "İki sandalyeyi bir karış aralıkla karşı karşıya koyun.",
+        "Kâğıtları üst üste katlayıp bantla köprü yapın.",
+        "Oyuncakları köprüden karşıya taşıyın; dayanıp dayanmadığını konuşun."
+      ],
+      "tip": "Köprü çöktüğünde “Neresi zayıf kaldı acaba?” diye sorarak hatayı birlikte inceleyin.",
+      "visual": "paper"
+    },
+    {
+      "id": "rt-hikaye-zari",
+      "title": "Hikâye Zarı: Sıradaki Cümle Sende",
+      "ages": [
+        3,
+        4
+      ],
+      "moods": [
+        "sikilmis"
+      ],
+      "domain": "dil",
+      "materials": [
+        "kagit"
+      ],
+      "prepMinutes": 3,
+      "gains": [
+        "İfade edici dil",
+        "Sıra alma",
+        "Yaratıcılık"
+      ],
+      "value": "Sabır",
+      "steps": [
+        "Küçük kâğıtlara birer karakter çizin: kedi, bulut, çocuk, kapı.",
+        "Kâğıtları katlayıp bir kaba koyun.",
+        "Sırayla bir kâğıt çekip hikâyeye tek cümle ekleyin."
+      ],
+      "tip": "“Senin cümlen hikâyeyi bambaşka yere götürdü” diyerek katkısını somut biçimde adlandırın.",
+      "visual": "talk"
+    },
+    {
+      "id": "rt-mutfak-tarti",
+      "title": "Mutfakta Kaşık Terazisi",
+      "ages": [
+        2,
+        3
+      ],
+      "moods": [
+        "sikilmis"
+      ],
+      "context": "mutfak",
+      "domain": "bil",
+      "materials": [
+        "kasik",
+        "kap",
+        "bakliyat"
+      ],
+      "prepMinutes": 1,
+      "gains": [
+        "Ağır-hafif",
+        "Tahmin",
+        "İnce motor"
+      ],
+      "value": "Merak",
+      "steps": [
+        "İki plastik kap ve bir tahta kaşık hazırlayın.",
+        "Bir kaba nohut, diğerine az miktar koyun; hangisi ağır diye sorun.",
+        "Kaşıkla aktararak ağırlıkları eşitlemeye çalışın."
+      ],
+      "tip": "Tahmini yanlış çıktığında “Tahmin ettin, denedin, öğrendin” diyerek süreci övün.",
+      "visual": "jar"
+    },
+    {
+      "id": "rt-sogan-katman",
+      "title": "Soğan Katmanı Sürprizi",
+      "ages": [
+        2,
+        3,
+        4
+      ],
+      "moods": [
+        "sikilmis"
+      ],
+      "context": "mutfak",
+      "domain": "bil",
+      "materials": [],
+      "prepMinutes": 1,
+      "gains": [
+        "Gözlem",
+        "Neden-sonuç",
+        "İnce motor"
+      ],
+      "value": "Merak",
+      "steps": [
+        "Yemek hazırlarken bir soğanın kuru kabuğunu birlikte soyun.",
+        "Katmanların nasıl inceldiğini parmakla dokunarak inceleyin.",
+        "Kabukları bir kaba toplayıp “hışırtı” sesini dinletin."
+      ],
+      "tip": "“Bak, içi daha parlak” gibi küçük farkları siz adlandırın; gözlem dilini genişletir.",
+      "visual": "nature"
+    },
+    {
+      "id": "rt-camasir-eslestirme",
+      "title": "Çamaşır Sepeti Renk Avı",
+      "ages": [
+        2,
+        3,
+        4
+      ],
+      "moods": [
+        "sikilmis"
+      ],
+      "context": "ev",
+      "domain": "bil",
+      "materials": [],
+      "prepMinutes": 0,
+      "gains": [
+        "Sınıflama",
+        "Dikkat",
+        "Sorumluluk"
+      ],
+      "value": "Yardımlaşma",
+      "steps": [
+        "Temiz çamaşırları sepete koyun, renkleri birlikte adlandırın.",
+        "“Kırmızıları bulalım” diyerek renk avına başlayın.",
+        "Bulunanları birlikte katlayıp yerine yerleştirin."
+      ],
+      "tip": "“Bana yardım ettiğin için işimiz çabuk bitti” diyerek katkısını somutlaştırın.",
+      "visual": "cloth"
+    },
+    {
+      "id": "rt-yol-haritasi",
+      "title": "Camdan Dışarısı: Yol Haritası",
+      "ages": [
+        3,
+        4
+      ],
+      "moods": [
+        "enerjik"
+      ],
+      "context": "yol",
+      "domain": "bil",
+      "materials": [
+        "kagit"
+      ],
+      "prepMinutes": 1,
+      "gains": [
+        "Gözlem",
+        "Yön-duyu",
+        "Kelime dağarcığı"
+      ],
+      "value": "Sabır",
+      "steps": [
+        "Yola çıkmadan kâğıda basit bir yol çizgisi çizin.",
+        "Gördüğünüz kırmızı arabaları çizgiye küçük işaretlerle ekleyin.",
+        "Yolculuk sonunda işaretleri birlikte sayın."
+      ],
+      "tip": "“Ben görmemiştim, sen fark ettin” diyerek dikkatini görünür kılın.",
+      "visual": "paper"
+    },
+    {
+      "id": "rt-plaka-oyunu",
+      "title": "Plaka Harf Avı",
+      "ages": [
+        4
+      ],
+      "moods": [
+        "enerjik"
+      ],
+      "context": "yol",
+      "domain": "dil",
+      "materials": [],
+      "prepMinutes": 0,
+      "gains": [
+        "Harf tanıma",
+        "İşitsel dikkat",
+        "Kelime üretme"
+      ],
+      "value": "Sabır",
+      "steps": [
+        "Bir harf seçin, örneğin “A”.",
+        "Yolda plakasında o harf geçen araçları birlikte arayın.",
+        "Bulunan harfle başlayan bir kelime uydurun: “Araba, ayı, armut…”"
+      ],
+      "tip": "Kelime bulamadığında “Birlikte düşünelim” diyerek ipucu verin; yarışa çevirmeyin.",
+      "visual": "talk"
+    },
+    {
+      "id": "rt-sirt-ustu-hikaye",
+      "title": "Sırt Üstü Hikâye Yolculuğu",
+      "ages": [
+        1,
+        2,
+        3
+      ],
+      "moods": [
+        "hircin"
+      ],
+      "context": "yorgun",
+      "domain": "dil",
+      "materials": [],
+      "prepMinutes": 0,
+      "gains": [
+        "Dil",
+        "Hayal gücü",
+        "Güvenli bağlanma"
+      ],
+      "value": "Sevgi",
+      "steps": [
+        "Sırt üstü uzanın, çocuğu yanınıza alın.",
+        "Kısık sesle “Bir zamanlar küçük bir bulut varmış…” diye başlayın.",
+        "Hikâyeyi çocuğun sırtına yavaş dokunuşlarla canlandırın."
+      ],
+      "tip": "Yorgunken kısa bir sessizlik bile bağ kurar; “Şimdi biraz dinlenelim” demekten çekinmeyin.",
+      "visual": "talk"
+    },
+    {
+      "id": "rt-fener-golge",
+      "title": "El Feneriyle Gölge Hayvanları",
+      "ages": [
+        2,
+        3
+      ],
+      "moods": [
+        "sikilmis",
+        "hircin"
+      ],
+      "domain": "bil",
+      "materials": [
+        "fener"
+      ],
+      "prepMinutes": 0,
+      "gains": [
+        "Neden-sonuç",
+        "Hayal gücü",
+        "Kavram gelişimi"
+      ],
+      "value": "Merak",
+      "steps": [
+        "Odayı hafifçe karartın, feneri boş duvara tutun.",
+        "Elinizle tavşan, kuş gibi gölgeler yapın.",
+        "Feneri çocuğa verip gölgeyi büyütüp küçültmesini isteyin."
+      ],
+      "tip": "“Feneri uzaklaştırınca gölge küçüldü, bunu sen keşfettin” diyerek nedeni adlandırın.",
+      "visual": "light"
+    },
+    {
+      "id": "rt-sabun-kopugu",
+      "title": "Sabun Köpüğü Yakalama",
+      "ages": [
+        1,
+        2
+      ],
+      "moods": [
+        "enerjik"
+      ],
+      "domain": "motor",
+      "materials": [
+        "kopuk"
+      ],
+      "prepMinutes": 1,
+      "gains": [
+        "Göz takibi",
+        "El-göz koordinasyonu",
+        "Nefes kontrolü"
+      ],
+      "value": "Neşe",
+      "steps": [
+        "Köpük çubuğunu çocuğun göz hizasında tutun.",
+        "Yavaşça üfleyip birkaç köpük çıkarın, patlamasını bekleyin.",
+        "“Kaç tane yakalayabilirsin?” diye sayın; sırayla üfleyin."
+      ],
+      "tip": "Köpüğü patlatamadığında “Yine denedin” diyerek çabayı görünür kılın.",
+      "visual": "bubbles"
+    },
+    {
+      "id": "rt-battaniye-salinim",
+      "title": "Battaniye Salıncağında Sallanma",
+      "ages": [
+        0,
+        1
+      ],
+      "moods": [
+        "enerjik",
+        "hircin"
+      ],
+      "domain": "motor",
+      "materials": [
+        "battaniye"
+      ],
+      "prepMinutes": 1,
+      "gains": [
+        "Denge",
+        "Vestibüler uyaran",
+        "Güven"
+      ],
+      "value": "Güvenli bağlanma",
+      "steps": [
+        "Sağlam bir battaniyeyi iki yetişkin kenarlarından tutun.",
+        "Bebeği içine yatırın, alçak ve ritmik hareketlerle sallayın.",
+        "Ritmi yavaşlatarak göz teması kurup ninni mırıldanın."
+      ],
+      "tip": "“Yavaşladık, şimdi daha sakiniz” diyerek beden ritmi ile sakinleşmeyi eşleştirin.",
+      "visual": "cloth"
+    },
+    {
+      "id": "rt-buz-renk",
+      "title": "Buz Küpü ile Renk Avı",
+      "ages": [
+        2,
+        3
+      ],
+      "moods": [
+        "hircin"
+      ],
+      "domain": "motor",
+      "materials": [
+        "su",
+        "kap"
+      ],
+      "prepMinutes": 3,
+      "gains": [
+        "Dokunsal farkındalık",
+        "Sakinleşme",
+        "Renk tanıma"
+      ],
+      "value": "Öz denetim",
+      "steps": [
+        "Renkli suyu buz kalıbında dondurun (en az 3 saat önce).",
+        "Buzları geniş bir kaba koyun, erimelerini izleyin.",
+        "Eriyen renkleri parmakla karıştırıp yeni renkleri adlandırın."
+      ],
+      "tip": "“Buz elini serinletti, nasıl hissettin?” diye sorarak bedensel duyumu sözle eşleştirin.",
+      "visual": "water"
+    },
+    {
+      "id": "rt-mutfak-orkestra",
+      "title": "Mutfakta Ritim Orkestrası",
+      "ages": [
+        2,
+        3,
+        4
+      ],
+      "moods": [
+        "hircin",
+        "enerjik"
+      ],
+      "context": "mutfak",
+      "domain": "dil",
+      "materials": [
+        "kap",
+        "kasik"
+      ],
+      "prepMinutes": 0,
+      "gains": [
+        "Ritim",
+        "Sıra alma",
+        "İşitsel dikkat"
+      ],
+      "value": "Sabır",
+      "steps": [
+        "Farklı büyüklükte plastik kapları sırayla dizin.",
+        "Her kaba kaşıkla vurup sesini dinletin.",
+        "Siz bir ritim çalın, çocuk tekrar etsin; rolleri değiştirin."
+      ],
+      "tip": "Ritmi yavaşlattığınızda “Yavaşlayınca ses de sakinleşti” diyerek fark ettirin.",
+      "visual": "tape"
+    },
+    {
+      "id": "rt-duygu-masasi",
+      "title": "Duygu Maskesi Atölyesi",
+      "ages": [
+        3,
+        4
+      ],
+      "moods": [
+        "hircin",
+        "sikilmis"
+      ],
+      "domain": "dil",
+      "materials": [
+        "kagit"
+      ],
+      "prepMinutes": 4,
+      "gains": [
+        "Duygu adlandırma",
+        "İfade edici dil",
+        "Yaratıcılık"
+      ],
+      "value": "Empati",
+      "steps": [
+        "Kâğıttan bir maske kesin, göz yerlerini açın.",
+        "Mutlu, üzgün, kızgın yüzlerden birini birlikte çizin.",
+        "Maskeyi takıp “Bu kişi ne hissediyor, onu ne rahatlatır?” diye sorun."
+      ],
+      "tip": "“Kızgın maskeyi sen seçtin; bugün sen de böyle hissetmiş olabilir misin?” diye nazikçe bağlantı kurun.",
+      "visual": "paper"
+    },
+    {
+      "id": "rt-blok-kulesi",
+      "title": "Blok Kulesi ve Yıkma Oyunu",
+      "ages": [
+        0,
+        1
+      ],
+      "moods": [
+        "enerjik"
+      ],
+      "domain": "bil",
+      "materials": [
+        "blok"
+      ],
+      "prepMinutes": 0,
+      "gains": [
+        "Neden-sonuç",
+        "Kavrama",
+        "Dikkat"
+      ],
+      "value": "Merak",
+      "steps": [
+        "Üç yumuşak bloğu üst üste dizin.",
+        "Çocuğun dokunup devirmesini bekleyin, birlikte gülün.",
+        "Her turda bir blok daha ekleyerek kuleyi büyütün."
+      ],
+      "tip": "Devirdiğinde “Yıkmak da en az yapmak kadar eğlenceli, hadi yeniden kuralım” deyin.",
+      "visual": "blocks"
+    },
+    {
+      "id": "rt-ipe-boncuk",
+      "title": "İpe Boncuk Dizme",
+      "ages": [
+        3,
+        4
+      ],
+      "moods": [
+        "sikilmis"
+      ],
+      "domain": "motor",
+      "materials": [
+        "ip",
+        "bakliyat"
+      ],
+      "prepMinutes": 2,
+      "gains": [
+        "İnce motor",
+        "Sıralama",
+        "Sabır"
+      ],
+      "value": "Sabır",
+      "steps": [
+        "İpin ucuna düğüm atın, diğer ucunu bantla sabitleyin.",
+        "Nohut ve fasulyeleri renklerine göre ayırın.",
+        "“İki nohut, bir fasulye” gibi bir sıra söyleyip dizmesini isteyin."
+      ],
+      "tip": "Sırayı şaşırdığında “Planını hatırlamaya çalışıyorsun, birlikte bakalım” deyin.",
+      "visual": "string"
+    },
+    {
+      "id": "rt-doga-hazinesi",
+      "title": "Doğa Hazinesi Toplama",
+      "ages": [
+        2,
+        3,
+        4
+      ],
+      "moods": [
+        "sikilmis"
+      ],
+      "context": "yol",
+      "domain": "bil",
+      "materials": [
+        "dogal"
+      ],
+      "prepMinutes": 0,
+      "gains": [
+        "Sınıflama",
+        "Gözlem",
+        "Kelime dağarcığı"
+      ],
+      "value": "Merak",
+      "steps": [
+        "Yürüyüşte “hazine” olarak 3 yaprak ve 2 taş toplayın.",
+        "Topladıklarını büyükten küçüğe sıralayın.",
+        "Her birine bir isim uydurup kısa bir hikâye anlatın."
+      ],
+      "tip": "“Bunu neden seçtin?” diye sorarak gerekçesini dinleyin; ağza götürmemesi için yanında kalın.",
+      "visual": "nature"
+    },
+    {
+      "id": "rt-tulbent-dans",
+      "title": "Tülbentle Rüzgâr Dansı",
+      "ages": [
+        1,
+        2
+      ],
+      "moods": [
+        "enerjik"
+      ],
+      "domain": "motor",
+      "materials": [
+        "tulbent"
+      ],
+      "prepMinutes": 0,
+      "gains": [
+        "Beden farkındalığı",
+        "Denge",
+        "Hayal gücü"
+      ],
+      "value": "Neşe",
+      "steps": [
+        "Hafif bir tülbenti çocuğun eline verin.",
+        "“Rüzgâr” gibi yavaşça dönün, o da taklit etsin.",
+        "Tülbenti yere bırakıp üstünden adım atarak dansı bitirin."
+      ],
+      "tip": "“Benim gibi yavaş döndün, bedenini çok iyi kontrol ediyorsun” diyerek farkındalığı övün.",
+      "visual": "cloth"
+    },
+    {
+      "id": "rt-minder-denge",
+      "title": "Yastık Üstünde Denge ve Taklit",
+      "ages": [
+        2,
+        3
+      ],
+      "moods": [
+        "enerjik"
+      ],
+      "context": "ev",
+      "domain": "motor",
+      "materials": [
+        "minder"
+      ],
+      "prepMinutes": 0,
+      "gains": [
+        "Denge",
+        "Taklit",
+        "Beden farkındalığı"
+      ],
+      "value": "Azim",
+      "steps": [
+        "Bir minderi yere koyun, üstüne çıkmasını isteyin.",
+        "Tek ayak, kollar yukarı, yavaş çömelme gibi pozlar gösterin.",
+        "Sırayla yeni poz uydurun; düşerse mindere yumuşak iniş yapın."
+      ],
+      "tip": "Dengesini kaybettiğinde “Düşmeden önce toparlandın!” diyerek çabasını adlandırın.",
+      "visual": "pillow"
+    },
+    {
+      "id": "rt-kavanoz-kapak",
+      "title": "Kavanoz Kapağı Eşleştirme Atölyesi",
+      "ages": [
+        2,
+        3
+      ],
+      "moods": [
+        "sikilmis"
+      ],
+      "context": "mutfak",
+      "domain": "motor",
+      "materials": [
+        "kavanoz",
+        "kap"
+      ],
+      "prepMinutes": 1,
+      "gains": [
+        "Bilek dönüşü",
+        "El kuvveti",
+        "Odaklanma"
+      ],
+      "value": "Sabır",
+      "steps": [
+        "Boş kavanozları ve kapaklarını karışık verin.",
+        "Kapakla kavanozu eşleştirmesini isteyin.",
+        "Kapağı çevirerek kapatma işini gösterin."
+      ],
+      "tip": "Zorlandığında “Bu zor, ama sen çok uğraşıyorsun” diyerek çabayı görünür kılın.",
+      "visual": "jar"
+    },
+    {
+      "id": "rt-top-duvar",
+      "title": "Yumuşak Topla Duvara Atma",
+      "ages": [
+        2,
+        3,
+        4
+      ],
+      "moods": [
+        "enerjik"
+      ],
+      "domain": "motor",
+      "materials": [
+        "top"
+      ],
+      "prepMinutes": 0,
+      "gains": [
+        "Kaba motor",
+        "Hedef alma",
+        "Öz denetim"
+      ],
+      "value": "Öz denetim",
+      "steps": [
+        "Duvarda kırılmayacak bir nokta belirleyin.",
+        "Topu duvara atıp yakalamayı birlikte gösterin.",
+        "Her turda atış sayısını artırın; son turda yavaşlayıp nefes alın."
+      ],
+      "tip": "“Güçlü atıyorsun, şimdi daha yavaş atalım” diyerek enerjiyi yönlendirmeyi çalışın.",
+      "visual": "ball"
+    },
+    {
+      "id": "rt-ayna-bedeb",
+      "title": "Ayna Başında Beden Parçaları",
+      "ages": [
+        1,
+        2
+      ],
+      "moods": [
+        "sikilmis"
+      ],
+      "domain": "dil",
+      "materials": [
+        "ayna"
+      ],
+      "prepMinutes": 0,
+      "gains": [
+        "Beden bilinci",
+        "Kelime dağarcığı"
+      ],
+      "value": "Öz farkındalık",
+      "steps": [
+        "Aynanın karşısına geçin.",
+        "“Burun nerede?” diyerek parçaları gösterin.",
+        "Sırayı değiştirip çocuğun size sormasını sağlayın."
+      ],
+      "tip": "Doğru gösterdiğinde “Dikkatle baktın, buldun!” diyerek çabaya vurgu yapın.",
+      "visual": "mirror"
+    }
+  ]
+}
