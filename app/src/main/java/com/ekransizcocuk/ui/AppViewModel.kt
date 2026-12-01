@@ -306,6 +306,9 @@ class AppViewModel(
         it.context == null && it.isAgeAppropriate(ageIndex) && it.isSafeFor(ageIndex)
     }
 
+    /** Detayda kullanılacak ruh hali: ana ekranda veya etkinlik filtresinde seçilen. */
+    val activeMood: Mood? get() = mood ?: activityMood
+
     fun randomActivity() {
         val pool = homeActivities().first
         if (pool.isEmpty()) return

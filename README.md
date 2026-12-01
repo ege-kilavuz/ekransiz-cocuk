@@ -31,7 +31,7 @@ Testler:
 .\gradlew.bat :app:testDebugUnitTest
 ```
 
-45 birim testi (filtreler, güvenlik kuralı, günlük kaydı, seri/streak, CSV, geri navigasyon, katalog ayrıştırma/doğrulama, otomatik senkron ve yedek kaynak) geçiyor.
+51 birim testi (filtreler, güvenlik kuralı, günlük kaydı, seri/streak, CSV, geri navigasyon, katalog ayrıştırma/doğrulama, ruh hali notları, otomatik senkron ve yedek kaynak) geçiyor.
 
 ---
 
@@ -85,7 +85,25 @@ etkinlikleri menüye yerleştirir.
 
 Katalog içeriği yalnızca yayındaki dosya değiştirilerek güncellenir; uygulama güncellemesi
 gerekmez. Yerel kaynak: [`catalog/uzak-katalog.json`](catalog/uzak-katalog.json) ·
-yayın kopyası: GitHub Gist (`raw` bağlantısı her zaman en son sürümü verir).
+yayın kopyası: iki ayrı GitHub Gist (`raw` bağlantısı her zaman en son sürümü verir).
+İkinci gist yedek: CDN önbelleği eski sürümü tutabildiği için ayrı bir gist kullanılıyor.
+
+### İçerik kapsamı (rev 2 · 60 etkinlik)
+
+Etkinlikler CDC gelişim kilometre taşları (2 ay, 18 ay, 4 yaş, 5 yaş) ve WHO 0-5 yaş
+hareket/ekran kılavuzu esas alınarak seçildi. Her etkinliğin detayında “📚 Dayanak” satırı
+ve **ruh haline özgü yorum** bulunur.
+
+| Yaş | ⚡ Enerjik | 🌊 Hırçın | ☁️ Sıkılmış | Benzersiz toplam |
+|---|---|---|---|---|
+| 6-12 Ay | 9 | 11 | 7 | 23 |
+| 13-24 Ay | 14 | 14 | 12 | 34 |
+| 2-3 Yaş | 15 | 12 | 16 | 36 |
+| 4-5 Yaş | 12 | 12 | 21 | 37 |
+| 6 Yaş | 15 | 10 | 21 | 36 |
+
+Benzersiz toplam 119 etkinlik (59 yerleşik + 60 bulut). Her yaş × ruh hali hücresinde
+en az 7 seçenek var; 6-24 ay için küçük parçalı (mandal/bakliye) etkinlikler otomatik gizlenir.
 
 Kendi kaynağını yayınlamak isteyenler için “İleri düzey” bölümü: URL, dosya, pano, örnek
 katalog, şablon. Bir adres girildiğinde otomatik güncelleme durur ve o kaynak kullanılır.
@@ -100,6 +118,9 @@ katalog, şablon. Bir adres girildiğinde otomatik güncelleme durur ve o kaynak
   Fotoğraf veya internet gerekmez; koyu modda da okunur. `visual` alanıyla dış katalogdan
   sahne seçilebilir.
 - **Galeri görünümü:** etkinlik listesi tek dokunuşla büyük görselli 2 sütunlu ızgaraya döner.
+- **Ruh haline özgü yorum:** her etkinliğin detayında, ana ekranda seçilen ruh haline
+  (enerjik / hırçın / sıkılmış) göre “bu hâle neden uygun, nasıl ayarlanır” notu ve
+  dayanak kaynağı (CDC / WHO) gösterilir.
 - **Karne grafikleri:** haftalık gelişim **radar grafiği** (motor/dil/bilişsel dengesi ve
   “en az çalışılan alan” ipucu), **oyun takvimi ısı haritası** (son 8 hafta) ve
   **günlük ekransız süre** sütun grafiği.

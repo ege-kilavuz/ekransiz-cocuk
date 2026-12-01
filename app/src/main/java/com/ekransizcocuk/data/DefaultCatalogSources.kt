@@ -6,7 +6,7 @@ package com.ekransizcocuk.data
  * Kullanıcı hiçbir adres girmez: uygulama açılışta bu adreslerden birini deneyip
  * etkinlikleri menüye kendiliğinden ekler. Sıra önemlidir; ilk başarılı kaynak kullanılır.
  *
- * Kataloğu güncellemek için yalnızca yayındaki JSON dosyasını değiştirmek yeterlidir
+ * Kataloğu güncellemek için yalnızca yayındaki JSON dosyalarını değiştirmek yeterlidir
  * (GitHub Gist → “raw” bağlantısı her zaman en son sürümü verir).
  */
 object DefaultCatalogSources {
@@ -18,14 +18,18 @@ object DefaultCatalogSources {
         "https://gist.githubusercontent.com/ege-kilavuz/" +
             "caaf289c3153c8e9f7f8398c46ecf832/raw/activities.json"
 
-    /** Yedek kaynak: aynı dosyanın CDN kopyası (raw adresi engelliyse). */
+    /**
+     * Yedek kaynak: aynı içeriğin ikinci gist kopyası.
+     * Ayrı bir gist kullanılıyor çünkü CDN önbelleği eski sürümü uzun süre tutabiliyor;
+     * iki gist raw adresi de her zaman güncel içerik döndürür.
+     */
     const val MIRROR_URL =
-        "https://cdn.statically.io/gist/ege-kilavuz/" +
-            "caaf289c3153c8e9f7f8398c46ecf832/raw/activities.json"
+        "https://gist.githubusercontent.com/ege-kilavuz/" +
+            "5a320b360f42489a5a6fbc5496b72b2a/raw/activities.json"
 
     val sources: List<Source> = listOf(
         Source("Bulut kataloğu", PRIMARY_URL),
-        Source("CDN yedeği", MIRROR_URL)
+        Source("Yedek katalog", MIRROR_URL)
     )
 
     val urls: Set<String> = sources.map { it.url }.toSet()

@@ -106,6 +106,10 @@ data class Activity(
     val tip: String,
     /** Görsel sahnede kullanılacak ipucu (water, blocks, light...). Boşsa malzemeden türetilir. */
     val visualKey: String? = null,
+    /** Ruh haline özgü yorum: bu etkinlik seçili ruh halinde neden işe yarar, nasıl ayarlanır. */
+    val moodNotes: Map<Mood, String> = emptyMap(),
+    /** Dayanak: CDC/WHO gibi kaynak etiketi. */
+    val evidence: String? = null,
     val origin: ActivityOrigin = ActivityOrigin.BUILT_IN
 ) {
     val ageLabel: String
@@ -118,6 +122,9 @@ data class Activity(
         get() = materials.any { it.smallPart }
 
     fun isAgeAppropriate(ageIndex: Int): Boolean = ages.contains(ageIndex)
+
+    /** Verilen ruh hali için özel yorum; yoksa null. */
+    fun moodNote(mood: Mood?): String? = mood?.let { moodNotes[it] }
 
     /** 6-24 ay için küçük parçalı etkinlikler gizlenir (3,17 cm kuralı). */
     fun isSafeFor(ageIndex: Int): Boolean = ageIndex > 1 || !hasSmallPart

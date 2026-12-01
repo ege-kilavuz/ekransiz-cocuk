@@ -229,6 +229,21 @@ object CatalogImport {
 
         val visual = field("visual", "gorsel", "görsel", "scene")?.stringValue()?.trim()?.take(24)
 
+        // Ruh haline özgü yorumlar: {"hircin": "...", "enerjik": "..."}
+        val moodNotes = LinkedHashMap<Mood, String>()
+        (field("moodNotes", "ruhHaliNotlari", "ruh_hali_notlari", "mood_notes") as? JsonObject)
+            ?.forEach { (key, element) ->
+                val mood = resolveMood(key)
+                val note = (element as? JsonPrimitive)?.contentOrNull?.trim().orEmpty()
+                when {
+                    mood == null -> issues += ImportIssue(where, "moodNotes anahtarı tanınmadı: “$key”")
+                    note.isBlank() -> Unit
+                    else -> moodNotes[mood] = note
+                }
+            }
+
+        val evidence = field("evidence", "kaynak", "dayanak")?.stringValue()?.trim()?.take(120)
+
         val activity = Activity(
             id = id,
             title = title.take(120),
@@ -243,6 +258,8 @@ object CatalogImport {
             steps = steps,
             tip = tip,
             visualKey = visual?.takeIf { it.isNotBlank() },
+            moodNotes = moodNotes,
+            evidence = evidence?.takeIf { it.isNotBlank() },
             origin = ActivityOrigin.EXTERNAL
         )
         return activity to issues
@@ -379,7 +396,7 @@ object CatalogImport {
                 ${a.steps.joinToString(",\n                ") { quote(it) }}
               ],
               "tip": ${quote(a.tip)},
-              "visual": ${quote(a.visualKey ?: visualKeyFor(a))}
+              "visual": ${quote(a.visualKey ?: visualKeyFor(a))}${moodNotesJson(a)}${evidenceJson(a)}
             }
             """.trimIndent()
         }
@@ -390,7 +407,7 @@ object CatalogImport {
         return """
         {
           "version": 1,
-          "notes": "EkransızÇocuk dış katalog. Yaş: 0=6-12 Ay, 1=13-24 Ay, 2=2-3 Yaş, 3=4-5 Yaş, 4=6 Yaş. Gelişim: motor|dil|bil. Ruh hali: enerjik|hircin|sikilmis. Durum: mutfak|ev|yol|yorgun.",
+          "notes": "EkransızÇocuk dış katalog. Yaş: 0=6-12 Ay, 1=13-24 Ay, 2=2-3 Yaş, 3=4-5 Yaş, 4=6 Yaş. Gelişim: motor|dil|bil. Ruh hali: enerjik|hircin|sikilmis. Durum: mutfak|ev|yol|yorgun. moodNotes, seçili ruh haline göre yorumu verir.",
           "activities": [
         $body
           ]$hidden
@@ -536,6 +553,17 @@ object CatalogImport {
     private fun moodKey(mood: Mood): String = mood.name.lowercase(Locale.ROOT)
     private fun materialKey(material: Material): String = material.name.lowercase(Locale.ROOT)
     private fun contextKey(context: Context): String = context.name.lowercase(Locale.ROOT)
+
+    private fun moodNotesJson(activity: Activity): String {
+        if (activity.moodNotes.isEmpty()) return ""
+        val entries = activity.moodNotes.entries.joinToString(",\n                ") { (mood, note) ->
+            "${quote(moodKey(mood))}: ${quote(note)}"
+        }
+        return ",\n              \"moodNotes\": {\n                $entries\n              }"
+    }
+
+    private fun evidenceJson(activity: Activity): String =
+        activity.evidence?.let { ",\n              \"evidence\": ${quote(it)}" }.orEmpty()
 
     private fun visualKeyFor(activity: Activity): String = when {
         Material.SU in activity.materials -> "water"

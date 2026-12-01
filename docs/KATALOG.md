@@ -38,12 +38,13 @@ içinde (ya da “⟳ Güncelle” ile hemen) yeni içeriği alır.
 ```json
 {
   "version": 1,
+  "rev": 3,
   "activities": [
     {
       "id": "ext-kagit-kopru",
       "title": "Kâğıt Köprü",
       "ages": [2, 3],
-      "moods": ["enerjik"],
+      "moods": ["enerjik", "sikilmis"],
       "context": "ev",
       "domain": "motor",
       "materials": ["kagit", "bant"],
@@ -56,7 +57,12 @@ içinde (ya da “⟳ Güncelle” ile hemen) yeni içeriği alır.
         "Oyuncakları köprüden geçirin."
       ],
       "tip": "Düştüğünde “Yeniden deneyelim” deyin.",
-      "visual": "paper"
+      "visual": "paper",
+      "moodNotes": {
+        "enerjik": "Ayakta kurulan parkur, enerjik çocuğu oturtmadan meşgul eder.",
+        "sikilmis": "İnşa etme hedefi sıkıntıyı somut bir göreve çevirir."
+      },
+      "evidence": "CDC Milestones 4 yaş"
     }
   ],
   "hiddenIds": ["a5"]
@@ -80,6 +86,8 @@ içinde (ya da “⟳ Güncelle” ile hemen) yeni içeriği alır.
 | `value` | Hayır | Kök değer (Sabır, Empati, Merak…). |
 | `tip` | Hayır | Ebeveyne süreç odaklı iletişim ipucu. |
 | `visual` | Hayır | Çizim sahnesi: `water`, `blocks`, `ball`, `light`, `mirror`, `paper`, `bubbles`, `tape`, `pillow`, `jar`, `peg`, `string`, `cloth`, `nature`, `talk`, `puzzle`, `sprout`. |
+| `moodNotes` | Hayır | Ruh haline özgü yorum: `{"hircin": "Öfke anında…", "enerjik": "…"}`. Uygulama, ana ekranda seçilen ruh haline göre ilgili notu detayda gösterir. |
+| `evidence` | Hayır | Dayanak etiketi (ör. `CDC Milestones 18 ay · WHO 0-5 yaş`). Detayda “📚 Dayanak” satırı olarak görünür. |
 
 ### Kurallar
 

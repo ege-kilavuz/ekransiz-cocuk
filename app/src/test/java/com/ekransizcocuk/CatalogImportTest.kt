@@ -245,6 +245,58 @@ class CatalogImportTest {
     }
 
     @Test
+    fun `mood notes and evidence are parsed`() {
+        val json = """
+            {"activities":[{
+              "id":"ext-mood","title":"Notlu","domain":"dil","ages":[2],
+              "moods":["hircin","enerjik"],
+              "steps":["Bir"],
+              "moodNotes":{"hircin":"Öfke anında nefesi yavaşlatır.","enerjik":"Tempoyu yükseltin."},
+              "evidence":"CDC Milestones 4 yaş"
+            }]}
+        """.trimIndent()
+
+        val result = CatalogImport.decode(json)
+        assertTrue(result.issues.joinToString(), result.ok)
+        val activity = result.activities.single()
+        assertEquals(2, activity.moodNotes.size)
+        assertEquals("Öfke anında nefesi yavaşlatır.", activity.moodNote(Mood.HIRCIN))
+        assertEquals("Tempoyu yükseltin.", activity.moodNote(Mood.ENERJIK))
+        assertNull(activity.moodNote(Mood.SIKILMIS))
+        assertEquals("CDC Milestones 4 yaş", activity.evidence)
+    }
+
+    @Test
+    fun `unknown mood note key warns but activity is kept`() {
+        val json = """
+            {"activities":[{"id":"ext-x","title":"X","domain":"dil","ages":[2],"steps":["a"],
+              "moods":["hircin"],"moodNotes":{"kiskanc":"yok"}}]}
+        """.trimIndent()
+
+        val result = CatalogImport.decode(json)
+        assertTrue(result.ok)
+        assertTrue(result.activities.single().moodNotes.isEmpty())
+        assertTrue(result.issues.any { it.message.contains("tanınmadı") })
+    }
+
+    @Test
+    fun `template round trip keeps mood notes`() {
+        val original = CatalogImport.decode(
+            """
+            {"activities":[{"id":"ext-t","title":"T","domain":"bil","ages":[3],"steps":["a"],
+              "moods":["sikilmis"],"moodNotes":{"sikilmis":"Merak uyandırır."},"evidence":"WHO"}]}
+            """.trimIndent()
+        ).activities
+
+        val text = CatalogImport.template(original)
+        val reparsed = CatalogImport.decode(text)
+
+        assertTrue(reparsed.issues.joinToString(), reparsed.ok)
+        assertEquals("Merak uyandırır.", reparsed.activities.single().moodNote(Mood.SIKILMIS))
+        assertEquals("WHO", reparsed.activities.single().evidence)
+    }
+
+    @Test
     fun `remote catalog published to the cloud parses`() {
         val file = listOf(
             java.io.File("catalog/uzak-katalog.json"),
@@ -255,9 +307,15 @@ class CatalogImportTest {
         val result = CatalogImport.decode(file!!.readText())
 
         assertTrue(result.issues.joinToString(), result.ok)
-        assertTrue("En az 20 etkinlik beklenir", result.activities.size >= 20)
-        assertEquals(1, result.rev)
+        assertTrue("En az 55 etkinlik beklenir", result.activities.size >= 55)
+        assertEquals(2, result.rev)
         assertTrue(result.activities.any { it.context != null })
         assertTrue(result.activities.all { it.visualKey != null })
+        // Ruh haline özgü yorumlar: her etkinlik en az bir moodNote içermeli.
+        assertTrue(
+            "moodNotes eksik: " + result.activities.filter { it.moodNotes.isEmpty() }.map { it.id },
+            result.activities.all { it.moodNotes.isNotEmpty() }
+        )
+        assertTrue(result.activities.all { !it.evidence.isNullOrBlank() })
     }
 }

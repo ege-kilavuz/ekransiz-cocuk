@@ -66,6 +66,9 @@ fun DetailScreen(vm: AppViewModel) {
     val effectiveAge = if (activity.isAgeAppropriate(vm.ageIndex)) vm.ageIndex else activity.ages.first()
     val ageGroup = AgeGroup.entries[effectiveAge]
     val progress = if (totalSteps == 0) 0f else doneSteps.toFloat() / totalSteps
+    // Ana ekranda seçilen ruh hali: detayda o ruh haline özgü yorum gösterilir.
+    val selectedMood = vm.activeMood
+    val moodNote = activity.moodNote(selectedMood)
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -266,6 +269,20 @@ fun DetailScreen(vm: AppViewModel) {
             }
         }
 
+        // Ruh haline özgü yorum: bu etkinlik seçili ruh hâlinde neden işe yarar, nasıl ayarlanır.
+        if (selectedMood != null && moodNote != null) {
+            item {
+                Spacer(Modifier.height(14.dp))
+                InfoCard(
+                    title = "${selectedMood.emoji} ${selectedMood.label} hâline neden uygun?",
+                    body = moodNote,
+                    bg = MaterialTheme.colorScheme.primaryContainer,
+                    fg = MaterialTheme.colorScheme.onPrimaryContainer,
+                    emoji = "🧭"
+                )
+            }
+        }
+
         item {
             Spacer(Modifier.height(14.dp))
             InfoCard(
@@ -275,6 +292,15 @@ fun DetailScreen(vm: AppViewModel) {
                 fg = extra.indigo,
                 emoji = "💬"
             )
+            activity.evidence?.let { evidence ->
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    text = "📚 Dayanak: $evidence",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 4.dp)
+                )
+            }
         }
 
         item {

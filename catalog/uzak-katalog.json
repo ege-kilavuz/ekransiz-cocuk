@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "rev": 1,
+  "rev": 2,
   "updated": "2026-12-01",
-  "notes": "EkransızÇocuk uzak katalog. Uygulama bu dosyayı açılışta kendiliğinden getirir. Yaş: 0=6-12 Ay, 1=13-24 Ay, 2=2-3 Yaş, 3=4-5 Yaş, 4=6 Yaş. Gelişim: motor|dil|bil. Ruh hali: enerjik|hircin|sikilmis. Durum: mutfak|ev|yol|yorgun.",
+  "notes": "EkransızÇocuk uzak katalog. Uygulama bu dosyayı açılışta kendiliğinden getirir. Yaş: 0=6-12 Ay, 1=13-24 Ay, 2=2-3 Yaş, 3=4-5 Yaş, 4=6 Yaş. Gelişim: motor|dil|bil. Ruh hali: enerjik|hircin|sikilmis. Durum: mutfak|ev|yol|yorgun. moodNotes alanı, etkinliğin seçili ruh haline göre yorumunu verir.",
   "activities": [
     {
       "id": "rt-gazete-kale",
@@ -34,7 +34,12 @@
         "Duvara yumuşak bir top atın; yıkılınca birlikte yeniden kurun."
       ],
       "tip": "Duvar yıkıldığında “Yeniden kurmak da oyunun parçası” diyerek hayal kırıklığını normalleştirin.",
-      "visual": "paper"
+      "visual": "paper",
+      "moodNotes": {
+        "enerjik": "Buruşturma ve bantlama büyük kas çalıştırır; enerji yıkıcılığa dönüşmeden boşalır.",
+        "sikilmis": "Kâğıt ve bantla “bir şey inşa etme” hedefi, sıkılan çocuğa somut bir görev verir."
+      },
+      "evidence": "CDC Milestones 18 ay · 4 yaş"
     },
     {
       "id": "rt-kagit-kopru",
@@ -64,7 +69,11 @@
         "Oyuncakları köprüden karşıya taşıyın; dayanıp dayanmadığını konuşun."
       ],
       "tip": "Köprü çöktüğünde “Neresi zayıf kaldı acaba?” diye sorarak hatayı birlikte inceleyin.",
-      "visual": "paper"
+      "visual": "paper",
+      "moodNotes": {
+        "enerjik": "Ayakta kurulan bir parkur olduğu için enerjik çocuğu oturtmadan meşgul eder."
+      },
+      "evidence": "CDC Milestones 4 yaş"
     },
     {
       "id": "rt-hikaye-zari",
@@ -93,7 +102,11 @@
         "Sırayla bir kâğıt çekip hikâyeye tek cümle ekleyin."
       ],
       "tip": "“Senin cümlen hikâyeyi bambaşka yere götürdü” diyerek katkısını somut biçimde adlandırın.",
-      "visual": "talk"
+      "visual": "talk",
+      "moodNotes": {
+        "sikilmis": "Rastgele çekilen kart merak üretir; sıkıntıyı hayal gücüne çevirir."
+      },
+      "evidence": "CDC Milestones 4 yaş"
     },
     {
       "id": "rt-mutfak-tarti",
@@ -125,7 +138,11 @@
         "Kaşıkla aktararak ağırlıkları eşitlemeye çalışın."
       ],
       "tip": "Tahmini yanlış çıktığında “Tahmin ettin, denedin, öğrendin” diyerek süreci övün.",
-      "visual": "jar"
+      "visual": "jar",
+      "moodNotes": {
+        "sikilmis": "Mutfakta beklerken elde olan iki kapla yapılan ölçme, sıkıntıyı tahmine dönüştürür."
+      },
+      "evidence": "CDC Milestones 18 ay · 4 yaş"
     },
     {
       "id": "rt-sogan-katman",
@@ -154,7 +171,11 @@
         "Kabukları bir kaba toplayıp “hışırtı” sesini dinletin."
       ],
       "tip": "“Bak, içi daha parlak” gibi küçük farkları siz adlandırın; gözlem dilini genişletir.",
-      "visual": "nature"
+      "visual": "nature",
+      "moodNotes": {
+        "sikilmis": "Yemek hazırlığı sırasında “keşif” rolü verir; çocuk beklemek yerine inceler."
+      },
+      "evidence": "CDC Milestones 18 ay · 4 yaş"
     },
     {
       "id": "rt-camasir-eslestirme",
@@ -183,7 +204,11 @@
         "Bulunanları birlikte katlayıp yerine yerleştirin."
       ],
       "tip": "“Bana yardım ettiğin için işimiz çabuk bitti” diyerek katkısını somutlaştırın.",
-      "visual": "cloth"
+      "visual": "cloth",
+      "moodNotes": {
+        "sikilmis": "Sınıflama görevi net ve bitirilebilir olduğu için sıkılan çocuğa hızlı başarı verir."
+      },
+      "evidence": "CDC Milestones 18 ay · 4 yaş"
     },
     {
       "id": "rt-yol-haritasi",
@@ -213,7 +238,11 @@
         "Yolculuk sonunda işaretleri birlikte sayın."
       ],
       "tip": "“Ben görmemiştim, sen fark ettin” diyerek dikkatini görünür kılın.",
-      "visual": "paper"
+      "visual": "paper",
+      "moodNotes": {
+        "enerjik": "Yolculukta hareket kısıtı yüksektir; gözle takip edilen bir “görev” enerjiyi yönlendirir."
+      },
+      "evidence": "CDC Milestones 4 yaş"
     },
     {
       "id": "rt-plaka-oyunu",
@@ -240,7 +269,11 @@
         "Bulunan harfle başlayan bir kelime uydurun: “Araba, ayı, armut…”"
       ],
       "tip": "Kelime bulamadığında “Birlikte düşünelim” diyerek ipucu verin; yarışa çevirmeyin.",
-      "visual": "talk"
+      "visual": "talk",
+      "moodNotes": {
+        "enerjik": "Araç içinde fiziksel hareket mümkün değil; zihinsel hız oyunu enerjiyi konuşmaya taşır."
+      },
+      "evidence": "CDC Milestones 5 yaş"
     },
     {
       "id": "rt-sirt-ustu-hikaye",
@@ -269,7 +302,11 @@
         "Hikâyeyi çocuğun sırtına yavaş dokunuşlarla canlandırın."
       ],
       "tip": "Yorgunken kısa bir sessizlik bile bağ kurar; “Şimdi biraz dinlenelim” demekten çekinmeyin.",
-      "visual": "talk"
+      "visual": "talk",
+      "moodNotes": {
+        "hircin": "Yatarak dinlemek, ayakta direnme ve kaçma ihtimalini ortadan kaldırır; temas sürerken çatışma düşer."
+      },
+      "evidence": "CDC Milestones 18 ay"
     },
     {
       "id": "rt-fener-golge",
@@ -299,7 +336,12 @@
         "Feneri çocuğa verip gölgeyi büyütüp küçültmesini isteyin."
       ],
       "tip": "“Feneri uzaklaştırınca gölge küçüldü, bunu sen keşfettin” diyerek nedeni adlandırın.",
-      "visual": "light"
+      "visual": "light",
+      "moodNotes": {
+        "sikilmis": "Karartılmış odada tek uyaran kalması, dağınık dikkati toplar.",
+        "hircin": "Loş ışık ve yavaş hareket, ağlama sonrası “iniş” için uygun bir duyusal geçiş sağlar."
+      },
+      "evidence": "CDC Milestones 18 ay · 4 yaş"
     },
     {
       "id": "rt-sabun-kopugu",
@@ -328,7 +370,11 @@
         "“Kaç tane yakalayabilirsin?” diye sayın; sırayla üfleyin."
       ],
       "tip": "Köpüğü patlatamadığında “Yine denedin” diyerek çabayı görünür kılın.",
-      "visual": "bubbles"
+      "visual": "bubbles",
+      "moodNotes": {
+        "enerjik": "Kovalamaca ve zıplama içerir; enerjiyi dar alanda güvenle boşaltır."
+      },
+      "evidence": "CDC Milestones 18 ay"
     },
     {
       "id": "rt-battaniye-salinim",
@@ -358,7 +404,12 @@
         "Ritmi yavaşlatarak göz teması kurup ninni mırıldanın."
       ],
       "tip": "“Yavaşladık, şimdi daha sakiniz” diyerek beden ritmi ile sakinleşmeyi eşleştirin.",
-      "visual": "cloth"
+      "visual": "cloth",
+      "moodNotes": {
+        "enerjik": "Salınım, hareket ihtiyacını karşılarken bebeği sabit tutar.",
+        "hircin": "Ritmik ve yavaş salınım, ağlayan bebeği sözel uyarana gerek kalmadan sakinleştirir."
+      },
+      "evidence": "CDC Milestones 2 ay"
     },
     {
       "id": "rt-buz-renk",
@@ -388,7 +439,11 @@
         "Eriyen renkleri parmakla karıştırıp yeni renkleri adlandırın."
       ],
       "tip": "“Buz elini serinletti, nasıl hissettin?” diye sorarak bedensel duyumu sözle eşleştirin.",
-      "visual": "water"
+      "visual": "water",
+      "moodNotes": {
+        "hircin": "Soğuk uyaran dikkati bedene çeker; öfke sırasında düşünmeyi yeniden başlatır."
+      },
+      "evidence": "CDC Milestones 18 ay · 4 yaş"
     },
     {
       "id": "rt-mutfak-orkestra",
@@ -421,7 +476,12 @@
         "Siz bir ritim çalın, çocuk tekrar etsin; rolleri değiştirin."
       ],
       "tip": "Ritmi yavaşlattığınızda “Yavaşlayınca ses de sakinleşti” diyerek fark ettirin.",
-      "visual": "tape"
+      "visual": "tape",
+      "moodNotes": {
+        "hircin": "Sıra alma ve ritim, öfke anında kontrol edilebilir bir düzen sunar.",
+        "enerjik": "Vurma ihtiyacını eşyaya zarar vermeden karşılar."
+      },
+      "evidence": "CDC Milestones 18 ay · 4 yaş"
     },
     {
       "id": "rt-duygu-masasi",
@@ -451,7 +511,12 @@
         "Maskeyi takıp “Bu kişi ne hissediyor, onu ne rahatlatır?” diye sorun."
       ],
       "tip": "“Kızgın maskeyi sen seçtin; bugün sen de böyle hissetmiş olabilir misin?” diye nazikçe bağlantı kurun.",
-      "visual": "paper"
+      "visual": "paper",
+      "moodNotes": {
+        "hircin": "Öfkeyi yüz ifadesine çevirmek, duyguyu somutlaştırıp uzaklaşmayı sağlar.",
+        "sikilmis": "Yaratıcı üretim, sıkılan çocuğa süreç boyunca meşguliyet verir."
+      },
+      "evidence": "CDC Milestones 4 yaş"
     },
     {
       "id": "rt-blok-kulesi",
@@ -480,7 +545,11 @@
         "Her turda bir blok daha ekleyerek kuleyi büyütün."
       ],
       "tip": "Devirdiğinde “Yıkmak da en az yapmak kadar eğlenceli, hadi yeniden kuralım” deyin.",
-      "visual": "blocks"
+      "visual": "blocks",
+      "moodNotes": {
+        "enerjik": "Devirme izni, enerjiyi sınırlar içinde boşaltır."
+      },
+      "evidence": "CDC Milestones 2 ay"
     },
     {
       "id": "rt-ipe-boncuk",
@@ -510,7 +579,11 @@
         "“İki nohut, bir fasulye” gibi bir sıra söyleyip dizmesini isteyin."
       ],
       "tip": "Sırayı şaşırdığında “Planını hatırlamaya çalışıyorsun, birlikte bakalım” deyin.",
-      "visual": "string"
+      "visual": "string",
+      "moodNotes": {
+        "sikilmis": "Eller meşgul olduğunda sıkıntı azalır; dizme sırası dikkat süresini uzatır."
+      },
+      "evidence": "CDC Milestones 4 yaş"
     },
     {
       "id": "rt-doga-hazinesi",
@@ -541,7 +614,11 @@
         "Her birine bir isim uydurup kısa bir hikâye anlatın."
       ],
       "tip": "“Bunu neden seçtin?” diye sorarak gerekçesini dinleyin; ağza götürmemesi için yanında kalın.",
-      "visual": "nature"
+      "visual": "nature",
+      "moodNotes": {
+        "sikilmis": "Toplama ve sınıflama görevi, dışarıda sıkılmayı meraka çevirir."
+      },
+      "evidence": "CDC Milestones 18 ay · 4 yaş"
     },
     {
       "id": "rt-tulbent-dans",
@@ -570,7 +647,11 @@
         "Tülbenti yere bırakıp üstünden adım atarak dansı bitirin."
       ],
       "tip": "“Benim gibi yavaş döndün, bedenini çok iyi kontrol ediyorsun” diyerek farkındalığı övün.",
-      "visual": "cloth"
+      "visual": "cloth",
+      "moodNotes": {
+        "enerjik": "Dans, enerjiyi ritimle yönlendirir ve durmayı da çalıştırır."
+      },
+      "evidence": "CDC Milestones 18 ay"
     },
     {
       "id": "rt-minder-denge",
@@ -600,7 +681,11 @@
         "Sırayla yeni poz uydurun; düşerse mindere yumuşak iniş yapın."
       ],
       "tip": "Dengesini kaybettiğinde “Düşmeden önce toparlandın!” diyerek çabasını adlandırın.",
-      "visual": "pillow"
+      "visual": "pillow",
+      "moodNotes": {
+        "enerjik": "Denge pozları güç ve kontrol gerektirir; enerji odaklı harekete dönüşür."
+      },
+      "evidence": "CDC Milestones 18 ay · 4 yaş"
     },
     {
       "id": "rt-kavanoz-kapak",
@@ -631,7 +716,11 @@
         "Kapağı çevirerek kapatma işini gösterin."
       ],
       "tip": "Zorlandığında “Bu zor, ama sen çok uğraşıyorsun” diyerek çabayı görünür kılın.",
-      "visual": "jar"
+      "visual": "jar",
+      "moodNotes": {
+        "sikilmis": "Eşleştirme ve çevirme görevi net bir bitiş noktası verir; sıkılan çocuk tamamlamayı sever."
+      },
+      "evidence": "CDC Milestones 18 ay · 4 yaş"
     },
     {
       "id": "rt-top-duvar",
@@ -661,7 +750,11 @@
         "Her turda atış sayısını artırın; son turda yavaşlayıp nefes alın."
       ],
       "tip": "“Güçlü atıyorsun, şimdi daha yavaş atalım” diyerek enerjiyi yönlendirmeyi çalışın.",
-      "visual": "ball"
+      "visual": "ball",
+      "moodNotes": {
+        "enerjik": "Atma ve yakalama, enerjiyi hedefe yönlendirir; son turda yavaşlama öz denetimi çalıştırır."
+      },
+      "evidence": "CDC Milestones 18 ay · 4 yaş"
     },
     {
       "id": "rt-ayna-bedeb",
@@ -689,7 +782,1212 @@
         "Sırayı değiştirip çocuğun size sormasını sağlayın."
       ],
       "tip": "Doğru gösterdiğinde “Dikkatle baktın, buldun!” diyerek çabaya vurgu yapın.",
-      "visual": "mirror"
+      "visual": "mirror",
+      "moodNotes": {
+        "sikilmis": "Ayna, sıkılan çocuğa kendini keşfetme ve konuşma için hazır bir ortak dikkat alanı verir."
+      },
+      "evidence": "CDC Milestones 18 ay"
+    },
+    {
+      "id": "rt-bacak-bisikleti",
+      "title": "Bacak Bisikleti ve Ayak Alkışı",
+      "ages": [
+        0
+      ],
+      "moods": [
+        "enerjik"
+      ],
+      "domain": "motor",
+      "materials": [
+        "minder"
+      ],
+      "prepMinutes": 0,
+      "gains": [
+        "Kaba motor",
+        "Bacak gücü",
+        "Beden farkındalığı"
+      ],
+      "value": "Neşe",
+      "steps": [
+        "Bebeği sırt üstü yumuşak bir yere yatırın.",
+        "Bacaklarını tutup yavaşça bisiklet çevirir gibi hareket ettirin.",
+        "İki ayağını birbirine değdirip “alkış!” diyerek ritim kurun."
+      ],
+      "tip": "Her harekette “Şimdi sağ bacak, şimdi sol bacak” diyerek beden parçalarını adlandırın; hareketi çocuk başlatınca geri çekilin.",
+      "visual": "sprout",
+      "moodNotes": {
+        "enerjik": "Bebeğin biriken gerginliği bacak hareketiyle boşalır; sırt üstü pozisyonda olduğu için güvenlidir ve kucakta sakinleşmeye geçişi kolaylaştırır."
+      },
+      "evidence": "CDC Milestones 2 ay"
+    },
+    {
+      "id": "rt-kucakta-zip-zip",
+      "title": "Kucakta Zıp Zıp Ritmi",
+      "ages": [
+        0
+      ],
+      "moods": [
+        "enerjik"
+      ],
+      "domain": "motor",
+      "materials": [
+        "minder"
+      ],
+      "prepMinutes": 0,
+      "gains": [
+        "Bacak kuvveti",
+        "Denge",
+        "Ritim"
+      ],
+      "value": "Güvenli bağlanma",
+      "steps": [
+        "Mindere oturun, bebeği kucağınıza yüzünüz size dönük alın.",
+        "Koltuk altlarından destekleyip yavaşça yukarı-aşağı zıplatın.",
+        "Her zıplamada aynı tekerlemeyi söyleyip tempoyu yavaşça düşürün."
+      ],
+      "tip": "“Zıp zıp… şimdi yavaş yavaş” diyerek hızı sesle birlikte azaltın; bebek ritmi bedeninden öğrenir.",
+      "visual": "sprout",
+      "moodNotes": {
+        "enerjik": "Zıplama, 6-12 ayın en güçlü enerji boşaltma yoludur; tempo yavaşlatıldığında aynı oyun sakinleşmeye de hizmet eder."
+      },
+      "evidence": "WHO 0-5 yaş kılavuzu · CDC Milestones 2 ay"
+    },
+    {
+      "id": "rt-derin-basinc-sarilmasi",
+      "title": "Battaniyeye Sarıp Derin Basınç",
+      "ages": [
+        0,
+        1
+      ],
+      "moods": [
+        "hircin",
+        "enerjik"
+      ],
+      "domain": "motor",
+      "materials": [
+        "battaniye"
+      ],
+      "prepMinutes": 1,
+      "gains": [
+        "Duyusal düzenleme",
+        "Beden sınırları",
+        "Güven"
+      ],
+      "value": "Güven",
+      "steps": [
+        "İnce bir battaniyeyi yere serin, bebeği üstüne yatırın.",
+        "Kolları dışarıda kalacak şekilde gevşekçe sarın (sıkı değil).",
+        "Sırtına yavaş ve sabit baskı uygulayıp alçak sesle konuşun."
+      ],
+      "tip": "“Sarıldın, buradasın” gibi kısa ve tekrarlı cümleler kullanın; bebek sıkıldığını gösterirse hemen açın.",
+      "visual": "cloth",
+      "moodNotes": {
+        "hircin": "Derin basınç, ağlama anında sözel uyarandan daha hızlı çalışır: bedene “güvendesin” sinyali verir. Sarımı gevşek tutun ve yüzünü asla kapatmayın.",
+        "enerjik": "Hareketli bir bebeği ani durdurmak yerine sarıp baskı vermek, enerjiyi güvenli bir biçimde azaltır; ardından emekleme serbest bırakılabilir."
+      },
+      "evidence": "Duyusal bütünleme ilkeleri · WHO 0-5 yaş kılavuzu"
+    },
+    {
+      "id": "rt-ilik-havlu-karin",
+      "title": "Ilık Havlu ile Karın Masajı",
+      "ages": [
+        0
+      ],
+      "moods": [
+        "hircin"
+      ],
+      "domain": "motor",
+      "materials": [
+        "tulbent"
+      ],
+      "prepMinutes": 2,
+      "gains": [
+        "Dokunsal sakinleşme",
+        "Gaz rahatlaması",
+        "Beden farkındalığı"
+      ],
+      "value": "Şefkat",
+      "steps": [
+        "Küçük bir havluyu ılık suyla nemlendirip iyice sıkın (vücut sıcaklığında olmalı).",
+        "Bebeği sırt üstü yatırıp karnına saat yönünde yavaş daireler çizin.",
+        "Her turda “Karnın rahatlıyor” diyerek nefes hızınızı yavaşlatın."
+      ],
+      "tip": "Sıcaklığı bileğinizin iç yüzünde test edin. Ağlama sürerse masajı bırakıp ten tene temasla sallanmaya geçin.",
+      "visual": "cloth",
+      "moodNotes": {
+        "hircin": "Karın masajı hem gaz sancısını hem de genel huzursuzluğu hedefler; dokunsal uyaran sözel teselliden önce gelir."
+      },
+      "evidence": "Bebek masajı uygulamaları · WHO 0-5 yaş kılavuzu"
+    },
+    {
+      "id": "rt-fisilti-ritmi",
+      "title": "Fısıltı ve Ritim ile Sakinleşme",
+      "ages": [
+        0,
+        1
+      ],
+      "moods": [
+        "hircin"
+      ],
+      "domain": "dil",
+      "materials": [],
+      "prepMinutes": 0,
+      "gains": [
+        "İşitsel düzenleme",
+        "Ses farkındalığı",
+        "Ortak dikkat"
+      ],
+      "value": "Sabır",
+      "steps": [
+        "Bebeği göğsünüze yaslayın, kulağına yakın konuşun.",
+        "Normal sesle bir cümle söyleyip aynı cümleyi fısıltıyla tekrarlayın.",
+        "Sırayla yüksek-alçak, hızlı-yavaş deneyip en sakin tonu bulun."
+      ],
+      "tip": "Sesinizi kıstıkça kendi bedeninizin de gevşediğini fark edeceksiniz; “Birlikte yavaşlıyoruz” deyin.",
+      "visual": "talk",
+      "moodNotes": {
+        "hircin": "Ağlayan bebek yüksek sesle uyarılmamalı: fısıltı, dikkat sistemini düşük yoğunluklu kanala çeker ve nefes ritmini yavaşlatır."
+      },
+      "evidence": "WHO 0-5 yaş kılavuzu · CDC Milestones 2 ay"
+    },
+    {
+      "id": "rt-isik-golge-takibi",
+      "title": "Duvar Işığı ve Gölge Takibi",
+      "ages": [
+        0,
+        1
+      ],
+      "moods": [
+        "sikilmis"
+      ],
+      "domain": "bil",
+      "materials": [
+        "fener"
+      ],
+      "prepMinutes": 1,
+      "gains": [
+        "Görsel takip",
+        "Neden-sonuç",
+        "Merak"
+      ],
+      "value": "Merak",
+      "steps": [
+        "Odayı hafifçe karartın, feneri duvara tutun.",
+        "Işığı çok yavaş sağa sola kaydırıp bebeğin gözüyle takip etmesini bekleyin.",
+        "Işığı bebeğin eline değdirip “sıcak!” deyip gülümseyin, sonra tekrar duvara alın."
+      ],
+      "tip": "Işığı asla göze tutmayın. Bebeğin başını çevirdiği yönü takip etmesine izin verin, yönlendirmeyin.",
+      "visual": "light",
+      "moodNotes": {
+        "sikilmis": "Sıkılan bebek için hareket ettirilebilir tek bir uyaran, kalabalık oyuncak yığınından daha etkilidir; ışık yavaş hareket ettiğinde göz takibi güçlenir."
+      },
+      "evidence": "CDC Milestones 2 ay"
+    },
+    {
+      "id": "rt-ses-nereden",
+      "title": "Kaşıkla Tıkırdat: Ses Nereden Geldi?",
+      "ages": [
+        0,
+        1
+      ],
+      "moods": [
+        "sikilmis"
+      ],
+      "domain": "dil",
+      "materials": [
+        "kasik",
+        "kap"
+      ],
+      "prepMinutes": 0,
+      "gains": [
+        "İşitsel yön bulma",
+        "Ses takibi",
+        "Ortak dikkat"
+      ],
+      "value": "Merak",
+      "steps": [
+        "Tahta kaşıkla plastik kaba hafifçe vurun.",
+        "Sesi bebeğin sağında, sonra solunda çıkarıp başını çevirmesini bekleyin.",
+        "Kaşığı bebeğe verip kendi sesini üretmesine izin verin."
+      ],
+      "tip": "Ses çıkardığında “Sen de çaldın!” diyerek nedeni ona bağlayın; gürültüyü çok yükseltmeyin.",
+      "visual": "tape",
+      "moodNotes": {
+        "sikilmis": "İlgi azaldığında yeni bir duyu kanalı açmak gerekir: işitsel yön bulma, 6-12 ayın en hızlı öğrenilen becerilerinden biridir."
+      },
+      "evidence": "CDC Milestones 2 ay"
+    },
+    {
+      "id": "rt-battaniye-cadiri",
+      "title": "Battaniye Çadırında Yüz Yüze",
+      "ages": [
+        0,
+        1
+      ],
+      "moods": [
+        "sikilmis",
+        "hircin"
+      ],
+      "domain": "dil",
+      "materials": [
+        "battaniye"
+      ],
+      "prepMinutes": 2,
+      "gains": [
+        "Ortak dikkat",
+        "Göz teması",
+        "Alan algısı"
+      ],
+      "value": "Sevgi",
+      "steps": [
+        "İki sandalyenin üstüne battaniye örtüp küçük bir çadır yapın.",
+        "Bebeğinizle içine girin, yüz yüze gelecek şekilde uzanın.",
+        "Kısık sesle konuşup yüzünüzü kapatıp açarak ce-ee oynayın."
+      ],
+      "tip": "Kapalı ve dar alan birçok bebeği sakinleştirir; çıkmak isterse zorlamayın, kapıyı açık bırakın.",
+      "visual": "cloth",
+      "moodNotes": {
+        "sikilmis": "Yeni ve küçük bir mekân merak uyandırır; yüz yüze mesafe kısaldığı için göz teması kendiliğinden artar.",
+        "hircin": "Dar ve loş alan uyaranı azaltır; ağlama sürerken bile çadırın içinde sakin sesle kalmak güvenli bir “sığınak” duygusu verir."
+      },
+      "evidence": "WHO 0-5 yaş kılavuzu"
+    },
+    {
+      "id": "rt-mutfak-tencere-ritmi",
+      "title": "Tencere Kapağı Ritmi",
+      "context": "mutfak",
+      "ages": [
+        0,
+        1
+      ],
+      "moods": [
+        "hircin"
+      ],
+      "domain": "dil",
+      "materials": [
+        "kap",
+        "kasik"
+      ],
+      "prepMinutes": 0,
+      "gains": [
+        "Ritim",
+        "İşitsel dikkat",
+        "Sıra alma"
+      ],
+      "value": "Sabır",
+      "steps": [
+        "Alt dolaptan bir plastik kap ve tahta kaşık çıkarın.",
+        "Kaşıkla iki vuruş yapıp durun, bebeğin tepkisini bekleyin.",
+        "Sırayla vurun; yemeğe dönmeden önce tempoyu yavaşlatarak bitirin."
+      ],
+      "tip": "Mutfakta meşgulken bile 60 saniyelik ritim, ekran yerine geçen gerçek bir etkileşimdir.",
+      "visual": "tape",
+      "moodNotes": {
+        "hircin": "Mutfakta ağlama başladığında yemeyi bırakmadan yapılabilecek en hızlı duyusal müdahale: sabit ritim, dağınık dikkati toplar."
+      },
+      "evidence": "WHO 0-5 yaş kılavuzu"
+    },
+    {
+      "id": "rt-yol-araba-sesi",
+      "title": "Araba Sesi Taklidi",
+      "context": "yol",
+      "ages": [
+        0,
+        1
+      ],
+      "moods": [
+        "sikilmis"
+      ],
+      "domain": "dil",
+      "materials": [],
+      "prepMinutes": 0,
+      "gains": [
+        "Ses taklidi",
+        "Ortak dikkat",
+        "Kelime öncesi beceriler"
+      ],
+      "value": "Neşe",
+      "steps": [
+        "Bebeği güvenli koltuğunda yüzünüz ona dönük şekilde konuşun.",
+        "“Brrrrm” diyip dudaklarınızı titreterek sesi gösterin.",
+        "Bebeğin çıkardığı her sesi aynen tekrarlayıp sıra alın."
+      ],
+      "tip": "Bebeğin sesini taklit etmek, konuşmanın ilk adımı olan “sıra alma”yı öğretir; 10 saniye beklemekten korkmayın.",
+      "visual": "talk",
+      "moodNotes": {
+        "sikilmis": "Yolculukta sıkılan bebeğe yeni oyuncak vermek yerine sesinizi vermek hem bağ kurar hem de en ucuz uyaranı sağlar."
+      },
+      "evidence": "CDC Milestones 2 ay"
+    },
+    {
+      "id": "rt-yorgun-ten-ten",
+      "title": "Yatarak Ten Tene Hikâye",
+      "context": "yorgun",
+      "ages": [
+        0,
+        1
+      ],
+      "moods": [
+        "hircin"
+      ],
+      "domain": "dil",
+      "materials": [],
+      "prepMinutes": 0,
+      "gains": [
+        "Duygu düzenleme",
+        "Dil",
+        "Güvenli bağlanma"
+      ],
+      "value": "Sevgi",
+      "steps": [
+        "Sırt üstü uzanın, bebeği göğsünüze yatırın.",
+        "Göğsünüzün yükselip inmesini hissetmesine izin verin.",
+        "Tek cümlelik bir hikâyeyi üç kez, giderek alçak sesle tekrarlayın."
+      ],
+      "tip": "Yorgunken oyun kurmak zorunda değilsiniz; nefesiniz bebeğin en güçlü sakinleştiricisidir.",
+      "visual": "cloth",
+      "moodNotes": {
+        "hircin": "Ebeveyn yorgunken sözel müdahale azalır ve ses sertleşir. Ten tene temas bu döngüyü kırar: bebek nefes ritminizi alır, siz de dinlenirsiniz."
+      },
+      "evidence": "WHO 0-5 yaş kılavuzu"
+    },
+    {
+      "id": "rt-ev-bez-katlama",
+      "title": "Bez Katlama Taklidi",
+      "context": "ev",
+      "ages": [
+        0,
+        1
+      ],
+      "moods": [
+        "sikilmis"
+      ],
+      "domain": "motor",
+      "materials": [
+        "tulbent"
+      ],
+      "prepMinutes": 0,
+      "gains": [
+        "El-göz koordinasyonu",
+        "Taklit",
+        "Sorumluluk"
+      ],
+      "value": "Yardımlaşma",
+      "steps": [
+        "Temiz bir bezi bebeğin önüne koyun, siz de bir bez alın.",
+        "Yavaşça katlayıp “katla, katla” deyin ve aynısını bekleyin.",
+        "Birlikte katladığınız bezleri sepete koyun."
+      ],
+      "tip": "“Bana yardım ediyorsun” demek, 1 yaş altı bebekte bile aidiyet duygusunun temelini atar.",
+      "visual": "cloth",
+      "moodNotes": {
+        "sikilmis": "Ev işi yaparken çocuğu yanınıza almak, ayrı bir oyun kurmaktan daha az enerji ister ve taklit becerisini besler."
+      },
+      "evidence": "CDC Milestones 18 ay"
+    },
+    {
+      "id": "rt-kutu-hazinesi",
+      "title": "Kutu İçinde Sürpriz Hazine",
+      "ages": [
+        1
+      ],
+      "moods": [
+        "sikilmis"
+      ],
+      "domain": "bil",
+      "materials": [
+        "kap",
+        "kavanoz"
+      ],
+      "prepMinutes": 1,
+      "gains": [
+        "Nesne sürekliliği",
+        "Merak",
+        "El becerisi"
+      ],
+      "value": "Merak",
+      "steps": [
+        "Plastik kaba üç büyük oyuncağı koyup kapağını kapatın.",
+        "“İçinde ne var acaba?” diyerek kapağı birlikte açın.",
+        "Tekrar kapatıp bu kez bir oyuncağı çıkararak farkı sorun."
+      ],
+      "tip": "Bekleme süresini uzatarak heyecanı büyütün; “Nerede kaldı?” sorusu dil gelişimini de besler.",
+      "visual": "jar",
+      "moodNotes": {
+        "sikilmis": "Sıkılan çocuk yeni oyuncak değil, tanıdık oyuncağın “gizlenip bulunmasını” ister; bu, en ucuz yenilik üretme yoludur."
+      },
+      "evidence": "CDC Milestones 18 ay"
+    },
+    {
+      "id": "rt-bebek-besleme",
+      "title": "Oyuncak Bebeğini Besleme",
+      "ages": [
+        1,
+        2
+      ],
+      "moods": [
+        "sikilmis"
+      ],
+      "domain": "dil",
+      "materials": [
+        "kasik",
+        "kap"
+      ],
+      "prepMinutes": 0,
+      "gains": [
+        "Sembolik oyun",
+        "Dil",
+        "Empati"
+      ],
+      "value": "Şefkat",
+      "steps": [
+        "Bir oyuncak bebek ve kaşık alın.",
+        "“Bebeğin karnı acıkmış” diyerek kaşıkla yemek yedirin.",
+        "Kaşığı çocuğa verip sırayla beslemesini isteyin."
+      ],
+      "tip": "Rol yapmayı siz başlatın; “Bebek doydu mu?” gibi sorularla hikâyeyi çocuğa devredin.",
+      "visual": "talk",
+      "moodNotes": {
+        "sikilmis": "Sembolik oyun, 18. aydan itibaren kendiliğinden gelişir; başlatmak için yalnızca bir kaşık ve bir bebek yeterlidir."
+      },
+      "evidence": "CDC Milestones 18 ay"
+    },
+    {
+      "id": "rt-koltuk-parkuru",
+      "title": "Koltuk İnip Çıkma Parkuru",
+      "ages": [
+        1
+      ],
+      "moods": [
+        "enerjik"
+      ],
+      "domain": "motor",
+      "materials": [
+        "minder"
+      ],
+      "prepMinutes": 0,
+      "gains": [
+        "Tırmanma",
+        "Denge",
+        "Cesaret"
+      ],
+      "value": "Azim",
+      "steps": [
+        "Koltuğun önüne minder koyun, çıkmasına izin verin.",
+        "“İn, çık” diyerek hareketi adlandırın; yanında durun.",
+        "Minderin yerini değiştirerek inişi her turda yumuşatın."
+      ],
+      "tip": "Düştüğünde panik yapmadan “İndin!” deyin; sizin sakinliğiniz onun cesaretini belirler.",
+      "visual": "pillow",
+      "moodNotes": {
+        "enerjik": "Bu yaşın enerjisi en çok tırmanmayla boşalır; koltuk, doğal ve bedava bir tırmanma duvarıdır."
+      },
+      "evidence": "CDC Milestones 18 ay"
+    },
+    {
+      "id": "rt-iki-secenek",
+      "title": "İki Seçenek: Hangisi?",
+      "ages": [
+        1,
+        2
+      ],
+      "moods": [
+        "hircin"
+      ],
+      "domain": "dil",
+      "materials": [],
+      "prepMinutes": 0,
+      "gains": [
+        "Karar verme",
+        "Dil",
+        "Özerklik"
+      ],
+      "value": "Saygı",
+      "steps": [
+        "İki şeyi önüne koyun: “Kırmızı mı, mavi mi?”",
+        "Seçimini bekleyin, acele etmeyin; seçtiğinde onaylayın.",
+        "Gün içinde önemsiz kararları ona bırakın."
+      ],
+      "tip": "“Hayır” krizlerinin çoğu kontrol kaybıdır; iki seçenek sunmak kontrolü güvenli biçimde geri verir.",
+      "visual": "talk",
+      "moodNotes": {
+        "hircin": "Öfke anında tartışmak yerine iki seçenek sunmak, çocuğun karşı çıkma ihtiyacını yönlendirir ve direnci düşürür."
+      },
+      "evidence": "CDC Milestones 18 ay"
+    },
+    {
+      "id": "rt-supurge-taklidi",
+      "title": "Süpürge ve Bez Taklidi",
+      "ages": [
+        1
+      ],
+      "moods": [
+        "hircin",
+        "sikilmis"
+      ],
+      "domain": "motor",
+      "materials": [],
+      "prepMinutes": 0,
+      "gains": [
+        "Taklit",
+        "Kaba motor",
+        "Sorumluluk"
+      ],
+      "value": "Yardımlaşma",
+      "steps": [
+        "Kısa saplı bir süpürge veya kuru bir bez verin.",
+        "Siz süpürürken o da yanınızda “süpürsün”.",
+        "Bitince “Birlikte bitirdik” diyerek el çırpın."
+      ],
+      "tip": "İşi düzeltmeyin; taklit çabası temizlikten değerlidir.",
+      "visual": "cloth",
+      "moodNotes": {
+        "hircin": "Ağlama sonrası büyük kas hareketi isteyen çocuğa iş vermek, ceza değil düzenleme aracıdır: süpürme ritmi sakinleştirir.",
+        "sikilmis": "Sıkılan çocuk için “yetişkin işine katılma” en güçlü motivasyondur; oyuncaktan daha çekici gelir."
+      },
+      "evidence": "CDC Milestones 18 ay"
+    },
+    {
+      "id": "rt-top-yuvarlama",
+      "title": "Karşılıklı Top Yuvarlama",
+      "ages": [
+        1,
+        2
+      ],
+      "moods": [
+        "enerjik"
+      ],
+      "domain": "motor",
+      "materials": [
+        "top"
+      ],
+      "prepMinutes": 0,
+      "gains": [
+        "Sıra alma",
+        "Göz takibi",
+        "Kaba motor"
+      ],
+      "value": "Sabır",
+      "steps": [
+        "Yumuşak bir topla karşılıklı oturun.",
+        "Topu yuvarlayıp “Sıra sende” deyin ve bekleyin.",
+        "Her turda mesafeyi biraz artırın."
+      ],
+      "tip": "Topu hemen göndermeyin; bekleme anı sıra alma becerisinin çekirdeğidir.",
+      "visual": "ball",
+      "moodNotes": {
+        "enerjik": "Yuvarlama, 13-24 ayın en uygun enerji boşaltma oyunudur: koşmadan hareket, düşme riski olmadan tempo."
+      },
+      "evidence": "CDC Milestones 18 ay"
+    },
+    {
+      "id": "rt-dur-devam",
+      "title": "Dur ve Devam: Donma Oyunu",
+      "ages": [
+        2
+      ],
+      "moods": [
+        "hircin",
+        "enerjik"
+      ],
+      "domain": "bil",
+      "materials": [],
+      "prepMinutes": 0,
+      "gains": [
+        "Öz denetim",
+        "İşitsel dikkat",
+        "Beden kontrolü"
+      ],
+      "value": "Öz denetim",
+      "steps": [
+        "Bir şarkı söylemeye başlayın, çocuk dans etsin.",
+        "“Dur!” dediğinizde ikiniz de heykel gibi donun.",
+        "Üç saniye bekleyip “Devam!” deyin; tur sayısını artırın."
+      ],
+      "tip": "Küçük yaşta “dur” komutu tek başına çalışmaz; hareketle birleşince öğrenilir. Donma süresini 1 saniyeden başlatın.",
+      "visual": "sprout",
+      "moodNotes": {
+        "hircin": "Öfke sırasında “dur” demek yerine oyuna dönüştürmek direnci kırar; çocuk komutu sizden değil oyundan alır.",
+        "enerjik": "Enerjiyi yasaklamak yerine “dur-devam” ile ritim vermek, hareket ihtiyacını korurken kontrol becerisini çalıştırır."
+      },
+      "evidence": "CDC Milestones 4 yaş"
+    },
+    {
+      "id": "rt-ne-ise-yarar",
+      "title": "Bu Ne İşe Yarar?",
+      "ages": [
+        2,
+        3
+      ],
+      "moods": [
+        "sikilmis"
+      ],
+      "domain": "dil",
+      "materials": [],
+      "prepMinutes": 0,
+      "gains": [
+        "Kelime dağarcığı",
+        "Neden-sonuç",
+        "Soru-cevap"
+      ],
+      "value": "Merak",
+      "steps": [
+        "Elinde bir kaşık tutup “Bu ne işe yarar?” diye sorun.",
+        "Cevabı bekleyin; eksikse “Yemek yemek için” diye tamamlayın.",
+        "Sırayla mont, şemsiye, kalem gibi nesneleri sorun."
+      ],
+      "tip": "Cevap yanlışsa düzeltmek yerine “Bir de şöyle deneyelim” deyin; deneme sayısı öğrenmeyi artırır.",
+      "visual": "talk",
+      "moodNotes": {
+        "sikilmis": "Bekleme anlarında (sıra, yol, mutfak) hiçbir malzeme gerektirmeyen bu oyun, sıkıntıyı dile çevirir."
+      },
+      "evidence": "CDC Milestones 4 yaş"
+    },
+    {
+      "id": "rt-renkli-su-sisesi",
+      "title": "Renkli Su Şişesi",
+      "ages": [
+        2
+      ],
+      "moods": [
+        "sikilmis",
+        "hircin"
+      ],
+      "domain": "bil",
+      "materials": [
+        "su",
+        "kap"
+      ],
+      "prepMinutes": 3,
+      "gains": [
+        "Renk karışımı",
+        "Gözlem",
+        "Sakinleşme"
+      ],
+      "value": "Merak",
+      "steps": [
+        "Şeffaf bir şişeye su doldurun, kapağını sıkıca kapatın.",
+        "Çocuğun sallamasına izin verin, içindeki hareketi izleyin.",
+        "Şişeyi yere koyup suyun durulmasını birlikte bekleyin."
+      ],
+      "tip": "Kapağı bantla sabitleyin. “Bak, su da bizim gibi yavaşlıyor” diyerek sakinleşmeyi görünür kılın.",
+      "visual": "water",
+      "moodNotes": {
+        "sikilmis": "Şişeyi sallamak anında sonuç verir; sıkılan çocuk için hızlı geri bildirim şarttır.",
+        "hircin": "Dönen suyu izlemek gözü sabitler ve nefesi yavaşlatır; ağlama sonrası “iniş” için ideal bir geçiştir."
+      },
+      "evidence": "WHO 0-5 yaş kılavuzu"
+    },
+    {
+      "id": "rt-kule-devir",
+      "title": "Kule Kur, Devir, Yeniden Kur",
+      "ages": [
+        2
+      ],
+      "moods": [
+        "enerjik"
+      ],
+      "domain": "motor",
+      "materials": [
+        "blok"
+      ],
+      "prepMinutes": 0,
+      "gains": [
+        "El-göz koordinasyonu",
+        "Neden-sonuç",
+        "Sabır"
+      ],
+      "value": "Azim",
+      "steps": [
+        "Blokları birlikte üst üste dizin.",
+        "“Hazır mısın? Devir!” diyerek yıkmasına izin verin.",
+        "Her turda bir blok fazla koyup rekoru birlikte sayın."
+      ],
+      "tip": "Yıkmayı yasaklamayın; kurma-yıkma döngüsü bu yaşın doğal öğrenme biçimidir.",
+      "visual": "blocks",
+      "moodNotes": {
+        "enerjik": "Devirme izni, enerjiyi yıkıcılığa dönüşmeden boşaltır; sınır “bloklar devrilir, eşyalar devrilmez” cümlesiyle netleşir."
+      },
+      "evidence": "CDC Milestones 18 ay"
+    },
+    {
+      "id": "rt-mum-ufleme",
+      "title": "Mum Üfleme ve Nefes Sayacı",
+      "ages": [
+        3,
+        4
+      ],
+      "moods": [
+        "hircin"
+      ],
+      "domain": "motor",
+      "materials": [],
+      "prepMinutes": 0,
+      "gains": [
+        "Nefes kontrolü",
+        "Öz düzenleme",
+        "Odaklanma"
+      ],
+      "value": "Öz denetim",
+      "steps": [
+        "Avucunuzu mum gibi tutun, çocuk üflesin.",
+        "Bir nefeste kaç “mum” söndürdüğünü birlikte sayın.",
+        "Üç mumu aynı anda söndürmeyi deneyip yavaş nefes alın."
+      ],
+      "tip": "Gerçek mum yakmayın. “Yavaş üfle” demek yerine “mumu yaklaştırmadan söndür” gibi somut hedef verin.",
+      "visual": "light",
+      "moodNotes": {
+        "hircin": "Uzun ve yavaş verme nefesi, sempatik sinir sistemini doğrudan yavaşlatır; öfke anında “sakin ol” demenin işe yarayan hâli budur."
+      },
+      "evidence": "Diyafram nefesi ve öz düzenleme · WHO 0-5 yaş kılavuzu"
+    },
+    {
+      "id": "rt-eslestirme-kartlari",
+      "title": "Ev Yapımı Eşleştirme Kartları",
+      "ages": [
+        3,
+        4
+      ],
+      "moods": [
+        "sikilmis"
+      ],
+      "domain": "bil",
+      "materials": [
+        "kagit"
+      ],
+      "prepMinutes": 4,
+      "gains": [
+        "Bellek",
+        "Sınıflama",
+        "Dikkat süresi"
+      ],
+      "value": "Sabır",
+      "steps": [
+        "Kâğıtları küçük karelere kesip her şekilden iki tane çizin.",
+        "Kartları ters çevirip karıştırın.",
+        "Sırayla iki kart açıp eşini bulmaya çalışın."
+      ],
+      "tip": "İlk turlarda 4 çift yeterli; çocuk yendikçe çift sayısını artırın. Kaybetmeyi de oyunun parçası yapın.",
+      "visual": "paper",
+      "moodNotes": {
+        "sikilmis": "Kısa dikkat süresi olan çocuk için 4 çiftlik küçük bir deste “başarı” hissi verir ve oyunu bitirmeye iter."
+      },
+      "evidence": "CDC Milestones 4 yaş"
+    },
+    {
+      "id": "rt-kirmizi-yesil",
+      "title": "Kırmızı Işık, Yeşil Işık",
+      "ages": [
+        3,
+        4
+      ],
+      "moods": [
+        "enerjik"
+      ],
+      "domain": "motor",
+      "materials": [],
+      "prepMinutes": 0,
+      "gains": [
+        "Öz denetim",
+        "İşitsel dikkat",
+        "Kaba motor"
+      ],
+      "value": "Öz denetim",
+      "steps": [
+        "“Yeşil ışık” dediğinizde çocuk yürür, “kırmızı” dediğinizde durur.",
+        "Üç tur sonra rolleri değiştirin, o komut versin.",
+        "Komutları hızlandırarak zorluğu artırın."
+      ],
+      "tip": "Komutu siz verirken bile bekleyin; çocuğun komut vermesi, kurallı oyunun gerçek kazanımıdır.",
+      "visual": "sprout",
+      "moodNotes": {
+        "enerjik": "Hareket ihtiyacını yasaklamadan sınırlayan en etkili oyun: koşma izni var, durma becerisi çalışıyor."
+      },
+      "evidence": "CDC Milestones 4 yaş"
+    },
+    {
+      "id": "rt-once-sonra",
+      "title": "Önce, Sonra, En Son",
+      "ages": [
+        3,
+        4
+      ],
+      "moods": [
+        "sikilmis"
+      ],
+      "domain": "dil",
+      "materials": [
+        "kagit"
+      ],
+      "prepMinutes": 2,
+      "gains": [
+        "Sıralama",
+        "Anlatım",
+        "Zaman kavramı"
+      ],
+      "value": "Sabır",
+      "steps": [
+        "Bir kâğıda üç kutu çizin: önce, sonra, en son.",
+        "Bugün olan üç olayı birlikte çizin.",
+        "Sırayı çocuğa anlattırın, siz dinleyin."
+      ],
+      "tip": "“Önce… sonra… en son…” sözcükleri, okulda kullanacağı sıralı anlatımın temelidir.",
+      "visual": "paper",
+      "moodNotes": {
+        "sikilmis": "Çizerek anlatmak, konuşmaya isteksiz çocuğu harekete geçirir; kâğıt bir konuşma aracına dönüşür."
+      },
+      "evidence": "CDC Milestones 4 yaş"
+    },
+    {
+      "id": "rt-top-yakala",
+      "title": "Topu Yakala İstasyonu",
+      "ages": [
+        3,
+        4
+      ],
+      "moods": [
+        "enerjik"
+      ],
+      "domain": "motor",
+      "materials": [
+        "top"
+      ],
+      "prepMinutes": 0,
+      "gains": [
+        "El-göz koordinasyonu",
+        "Denge",
+        "Odaklanma"
+      ],
+      "value": "Azim",
+      "steps": [
+        "Büyük ve yumuşak bir topla karşılıklı durun.",
+        "Topu göğüs hizasına atıp iki elle yakalamasını isteyin.",
+        "Her yakalamada bir adım geri gidin."
+      ],
+      "tip": "Kaçırdığında “Hedefe yaklaştın” deyin; “Aferin” demek yerine ne yaptığını anlatın.",
+      "visual": "ball",
+      "moodNotes": {
+        "enerjik": "4 yaşta büyük topu yakalama becerisi oturmuştur; bu oyun enerjiyi hedefli harekete çevirir, dağınık koşturmayı azaltır."
+      },
+      "evidence": "CDC Milestones 4 yaş"
+    },
+    {
+      "id": "rt-dondur-coz",
+      "title": "Dondur ve Çöz: Beden Taraması",
+      "ages": [
+        4
+      ],
+      "moods": [
+        "hircin"
+      ],
+      "domain": "motor",
+      "materials": [],
+      "prepMinutes": 0,
+      "gains": [
+        "Beden farkındalığı",
+        "Öz düzenleme",
+        "Gevşeme"
+      ],
+      "value": "Öz denetim",
+      "steps": [
+        "“Buz oldun, don!” deyin; çocuk kaskatı dursun.",
+        "Beş saniye sonra “Güneş çıktı, erimeye başla” deyin.",
+        "Ayak parmaklarından başa doğru sırayla gevşemesini isteyin."
+      ],
+      "tip": "Gevşemeyi tarif edin: “Parmakların ağırlaştı”. Çocuk “don” pozunda gülerse oyun bozulmaz, devam edin.",
+      "visual": "sprout",
+      "moodNotes": {
+        "hircin": "Öfke bedende kasılma yaratır; kasıp gevşetme tekniği çocuğun kendi bedenini kullanarak sakinleşmeyi öğrenmesini sağlar."
+      },
+      "evidence": "Progresif gevşeme · CDC Milestones 5 yaş"
+    },
+    {
+      "id": "rt-ofke-kutusu",
+      "title": "Öfke Kutusu: Yaz, Yırt, At",
+      "ages": [
+        4
+      ],
+      "moods": [
+        "hircin"
+      ],
+      "domain": "dil",
+      "materials": [
+        "kagit"
+      ],
+      "prepMinutes": 1,
+      "gains": [
+        "Duygu ifadesi",
+        "İnce motor",
+        "Öz denetim"
+      ],
+      "value": "Öz denetim",
+      "steps": [
+        "Bir kâğıda “beni sinirlendiren şey” çizip yazdırın.",
+        "Kâğıdı birlikte yırtın; yırtma sesini dinleyin.",
+        "Parçaları bir kutuya koyup kapağını kapatın."
+      ],
+      "tip": "Yazmayı bilmiyorsa çizsin. “Öfkeyi yok etmiyoruz, yerini değiştiriyoruz” cümlesi çocuğu rahatlatır.",
+      "visual": "paper",
+      "moodNotes": {
+        "hircin": "Sözel ifade henüz oturmadığı için öfke çoğu zaman bedensel çıkar; yırtma, zarar vermeden boşaltmanın en güvenli yoludur."
+      },
+      "evidence": "CDC Milestones 5 yaş"
+    },
+    {
+      "id": "rt-sirt-sirta-nefes",
+      "title": "Sırt Sırta Nefes Eşleşmesi",
+      "ages": [
+        4
+      ],
+      "moods": [
+        "hircin"
+      ],
+      "domain": "dil",
+      "materials": [],
+      "prepMinutes": 0,
+      "gains": [
+        "Empati",
+        "Nefes farkındalığı",
+        "Bağlanma"
+      ],
+      "value": "Empati",
+      "steps": [
+        "Sırt sırta oturun, gözlerinizi kapatın.",
+        "“Ben nefes alınca sırtım kalkıyor, hisset” deyin.",
+        "Üç nefeste aynı anda alıp vermeyi deneyin."
+      ],
+      "tip": "Sessizlik uzarsa sorun değil; amaç sohbet değil, bedensel eşleşme.",
+      "visual": "cloth",
+      "moodNotes": {
+        "hircin": "Tartışma sonrası göz teması kurmak zor olabilir; sırt sırta oturmak teması korurken yüz yüze çatışmayı kaldırır."
+      },
+      "evidence": "WHO 0-5 yaş kılavuzu"
+    },
+    {
+      "id": "rt-duygu-termometresi",
+      "title": "Duygu Termometresi",
+      "ages": [
+        4
+      ],
+      "moods": [
+        "hircin",
+        "sikilmis"
+      ],
+      "domain": "dil",
+      "materials": [
+        "kagit"
+      ],
+      "prepMinutes": 3,
+      "gains": [
+        "Duygu adlandırma",
+        "Öz izleme",
+        "Empati"
+      ],
+      "value": "Öz farkındalık",
+      "steps": [
+        "Bir kâğıda dikey bir termometre çizin, 1-5 arası işaretleyin.",
+        "Şu an kaçıncı seviyede olduğunu parmakla göstermesini isteyin.",
+        "Seviyeyi bir basamak düşürecek bir şey seçin ve yapın."
+      ],
+      "tip": "Siz de kendi seviyenizi söyleyin; yetişkinin de duygu yoğunluğu yaşadığını görmek çocuğu normalize eder.",
+      "visual": "paper",
+      "moodNotes": {
+        "hircin": "Öfkeyi “çok” ya da “az” diye ölçmek, duyguyu yönetilebilir bir büyüklüğe çevirir; çocuk 5’ten 4’e inmeyi başarı sayar.",
+        "sikilmis": "Sıkılan çocukta duyguyu isimlendirmek, “bilmiyorum” cevabının yerine bir başlangıç noktası verir."
+      },
+      "evidence": "CDC Milestones 5 yaş"
+    },
+    {
+      "id": "rt-seksek",
+      "title": "Bantla Seksek Kareleri",
+      "ages": [
+        4
+      ],
+      "moods": [
+        "enerjik"
+      ],
+      "domain": "motor",
+      "materials": [
+        "bant"
+      ],
+      "prepMinutes": 2,
+      "gains": [
+        "Denge",
+        "Tek ayak sıçrama",
+        "Sayma"
+      ],
+      "value": "Azim",
+      "steps": [
+        "Yere bantla 1’den 5’e kadar kareler yapın.",
+        "Her kareye sırayla atlayıp numarayı yüksek sesle söyleyin.",
+        "Tek ayak üstünde atlamayı deneyin, düşerse sorun değil."
+      ],
+      "tip": "Bant söküldüğünde iz bırakmasın diye maskeleme bandı kullanın; komşu için sessiz bir oyundur.",
+      "visual": "tape",
+      "moodNotes": {
+        "enerjik": "Seksek hem kaba motoru hem saymayı aynı anda çalıştırır; enerji boşaltırken akademik beceri de pekişir."
+      },
+      "evidence": "CDC Milestones 5 yaş"
+    },
+    {
+      "id": "rt-hazine-haritasi",
+      "title": "Ev İçi Hazine Haritası",
+      "ages": [
+        4
+      ],
+      "moods": [
+        "enerjik",
+        "sikilmis"
+      ],
+      "domain": "bil",
+      "materials": [
+        "kagit"
+      ],
+      "prepMinutes": 5,
+      "gains": [
+        "Uzamsal düşünme",
+        "Planlama",
+        "Okuma öncesi sembol"
+      ],
+      "value": "Azim",
+      "steps": [
+        "Evin krokisini birlikte çizin; bir yere “X” koyun.",
+        "Haritayı okuyup hazineyi bulmasını isteyin.",
+        "Rolleri değiştirin; bu kez o saklayıp harita çizsin."
+      ],
+      "tip": "Haritayı o çizerse oyun iki kat değerli olur: sembol ile gerçek mekân arasındaki bağ kurulur.",
+      "visual": "paper",
+      "moodNotes": {
+        "enerjik": "Koşturmayı bir amaca bağlamak, ev içinde kontrolsüz hareketi azaltır: enerji artık “görev” için harcanır.",
+        "sikilmis": "Saklambaç ve hazine arayışı, sıkıntıyı merakla değiştiren en güçlü ikilidir."
+      },
+      "evidence": "CDC Milestones 5 yaş"
+    },
+    {
+      "id": "rt-kafiye-avi",
+      "title": "Kafiye Avı",
+      "ages": [
+        4
+      ],
+      "moods": [
+        "sikilmis"
+      ],
+      "domain": "dil",
+      "materials": [],
+      "prepMinutes": 0,
+      "gains": [
+        "Fonolojik farkındalık",
+        "Kelime üretme",
+        "İşitsel dikkat"
+      ],
+      "value": "Merak",
+      "steps": [
+        "“Kedi ile ne kafiyeli?” diye sorun, cevabı bekleyin.",
+        "“Kedi-şeker?” gibi bilerek yanlış örnek verin, itiraz etsin.",
+        "Sırayla yeni kelimeler seçip kafiye üretin."
+      ],
+      "tip": "Kafiye uydurmak (anlamsız olsa da) doğru cevaptan daha değerlidir; ses farkındalığı böyle gelişir.",
+      "visual": "talk",
+      "moodNotes": {
+        "sikilmis": "Okuma öncesi en güçlü beceri olan ses farkındalığı, hiçbir malzeme gerektirmeden sıra beklerken çalışılabilir."
+      },
+      "evidence": "CDC Milestones 5 yaş"
+    },
+    {
+      "id": "rt-simon-der",
+      "title": "Simon Der: Tersini Yap",
+      "ages": [
+        4
+      ],
+      "moods": [
+        "sikilmis",
+        "enerjik"
+      ],
+      "domain": "bil",
+      "materials": [],
+      "prepMinutes": 0,
+      "gains": [
+        "Dürtü kontrolü",
+        "Çalışma belleği",
+        "Dikkat"
+      ],
+      "value": "Öz denetim",
+      "steps": [
+        "“Simon der: elini kaldır” dediğinizde çocuk yapar.",
+        "“Simon demeden” söylediğinizde yapmaması gerekir.",
+        "Kolaylaşınca tersini isteyin: “Simon der: otur” dediğinizde ayağa kalksın."
+      ],
+      "tip": "Hata yaptığında gülün ve devam edin; bu oyunun amacı kazanmak değil, dürtüyü durdurabilmeyi denemek.",
+      "visual": "talk",
+      "moodNotes": {
+        "sikilmis": "Kurallı oyun, 5-6 yaşta sıkılmayı en hızlı kıran şeydir; “tersini yap” varyantı dikkati sürekli canlı tutar.",
+        "enerjik": "Hareketli çocuk için kurallı oyun, enerjiyi yönlendirir; kısa turlar hâlinde oynayın."
+      },
+      "evidence": "CDC Milestones 5 yaş"
+    },
+    {
+      "id": "rt-ismimi-yaziyorum",
+      "title": "Kendi İsmimi Yazıyorum",
+      "ages": [
+        4
+      ],
+      "moods": [
+        "sikilmis"
+      ],
+      "domain": "motor",
+      "materials": [
+        "kagit"
+      ],
+      "prepMinutes": 2,
+      "gains": [
+        "Kalem tutuşu",
+        "Harf tanıma",
+        "Öz güven"
+      ],
+      "value": "Azim",
+      "steps": [
+        "İsmini büyük harflerle yazıp önüne koyun.",
+        "Altına aynı harfleri noktalı olarak çizin, üstünden geçsin.",
+        "Sonra boş satıra kendi başına yazmayı denesin."
+      ],
+      "tip": "Harflerin düzgünlüğü değil, kalemi üç parmakla tutması hedeftir. “İlk harfin çok net” gibi somut geri bildirim verin.",
+      "visual": "paper",
+      "moodNotes": {
+        "sikilmis": "İsmini yazabilmek, okula başlamadan önce en somut “ben yapabiliyorum” deneyimidir; motivasyonu hızla yükseltir."
+      },
+      "evidence": "CDC Milestones 5 yaş"
+    },
+    {
+      "id": "rt-ona-kadar-say",
+      "title": "10'a Kadar Say ve Sakla",
+      "ages": [
+        4
+      ],
+      "moods": [
+        "sikilmis",
+        "enerjik"
+      ],
+      "domain": "bil",
+      "materials": [],
+      "prepMinutes": 0,
+      "gains": [
+        "Sayı kavramı",
+        "Sayma",
+        "Dikkat"
+      ],
+      "value": "Sabır",
+      "steps": [
+        "10 küçük nesneyi masaya koyun, birlikte sayın.",
+        "Çocuk gözlerini kapatırken birkaçını elinizle kapatın.",
+        "Kaç tanesinin gizlendiğini tahmin edip sayarak kontrol edin."
+      ],
+      "tip": "Parmakla dokunarak saymak, ezberden saymaktan farklı bir beceridir; dokunmasına izin verin.",
+      "visual": "jar",
+      "moodNotes": {
+        "sikilmis": "Sayma oyunu, kısa ve ölçülebilir bir hedef verir: çocuk her turda “başardım” hissini tekrar yaşar.",
+        "enerjik": "Hareket ihtiyacı olan çocuk için nesneleri saklarken koşup saklamasına izin verin; oyun tempoyu korur."
+      },
+      "evidence": "CDC Milestones 5 yaş"
     }
   ]
 }

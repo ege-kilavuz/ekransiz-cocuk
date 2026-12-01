@@ -206,6 +206,26 @@ class AutoCatalogSyncTest {
         assertEquals(SyncState.IDLE, vm.syncState)
     }
 
+    @Test
+    fun `shipped catalog file is complete`() {
+        val file = listOf(
+            java.io.File("catalog/uzak-katalog.json"),
+            java.io.File("../catalog/uzak-katalog.json")
+        ).firstOrNull { it.exists() }
+        org.junit.Assume.assumeTrue("Katalog dosyası yok", file != null)
+
+        val parsed = CatalogImport.decode(file!!.readText())
+        assertTrue(parsed.issues.joinToString(), parsed.ok)
+        assertTrue("En az 55 etkinlik beklenir", parsed.activities.size >= 55)
+        assertTrue(parsed.activities.all { it.moodNotes.isNotEmpty() })
+    }
+
+    @Test
+    fun `mirror source is a separate gist from the primary`() {
+        assertTrue(DefaultCatalogSources.PRIMARY_URL != DefaultCatalogSources.MIRROR_URL)
+        assertTrue(DefaultCatalogSources.MIRROR_URL.startsWith("https://gist.githubusercontent.com/"))
+    }
+
     /**
      * Gerçek ağ kontrolü. Yalnızca EC_LIVE ortam değişkeni verildiğinde çalışır:
      *   EC_LIVE=1 ./gradlew :app:testDebugUnitTest
@@ -222,8 +242,9 @@ class AutoCatalogSyncTest {
         val text = (result as RemoteFetch.Success).text
         val parsed = CatalogImport.decode(text)
         assertTrue(parsed.issues.joinToString(), parsed.ok)
-        assertTrue("En az 20 etkinlik beklenir", parsed.activities.size >= 20)
-        assertEquals(1, parsed.rev)
+        assertTrue("En az 55 etkinlik beklenir", parsed.activities.size >= 55)
+        assertTrue("rev 2 beklenir", (parsed.rev ?: 0) >= 2)
+        assertTrue(parsed.activities.all { it.moodNotes.isNotEmpty() })
 
         // Uygulama akışının tamamı: indirilen içerik → doğrulama → menüye ekleme.
         val store = AutoStore()
