@@ -57,7 +57,10 @@ class UserRepository(context: Context) : UserStateStore {
                 favorites = favorites,
                 logs = logs,
                 checklist = checklist,
-                lastRotationDay = if (json.has("lastRotationDay")) json.optInt("lastRotationDay") else null
+                lastRotationDay = if (json.has("lastRotationDay")) json.optInt("lastRotationDay") else null,
+                externalCatalogRaw = json.optString("externalCatalogRaw").takeIf { it.isNotBlank() },
+                externalSourceLabel = json.optString("externalSourceLabel").takeIf { it.isNotBlank() },
+                externalSyncedAt = if (json.has("externalSyncedAt")) json.optLong("externalSyncedAt") else null
             )
         }.getOrDefault(UserState())
     }
@@ -68,6 +71,9 @@ class UserRepository(context: Context) : UserStateStore {
             put("favorites", JSONArray(state.favorites.toList()))
             put("checklist", JSONArray(state.checklist.toList()))
             state.lastRotationDay?.let { put("lastRotationDay", it) }
+            state.externalCatalogRaw?.let { put("externalCatalogRaw", it) }
+            state.externalSourceLabel?.let { put("externalSourceLabel", it) }
+            state.externalSyncedAt?.let { put("externalSyncedAt", it) }
 
             val logs = JSONArray()
             state.logs.forEach { e ->

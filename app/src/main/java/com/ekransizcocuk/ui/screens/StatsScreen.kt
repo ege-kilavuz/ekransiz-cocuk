@@ -45,6 +45,9 @@ import com.ekransizcocuk.data.Catalog
 import com.ekransizcocuk.data.formatClock
 import com.ekransizcocuk.ui.AppViewModel
 import com.ekransizcocuk.ui.components.ContentPadding
+import com.ekransizcocuk.ui.components.ActivityHeatmap
+import com.ekransizcocuk.ui.components.DailyMinutesChart
+import com.ekransizcocuk.ui.components.DomainRadarChart
 import com.ekransizcocuk.ui.components.EmptyCard
 import com.ekransizcocuk.ui.components.GhostButton
 import com.ekransizcocuk.ui.components.InfoCard
@@ -101,6 +104,40 @@ fun StatsScreen(vm: AppViewModel) {
                     modifier = Modifier.weight(1f)
                 )
             }
+        }
+
+        item {
+            SectionTitle("Gelişim haritası", trailing = "Bu hafta")
+            DomainRadarChart(
+                counts = stats.domainCounts,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(20.dp))
+                    .padding(14.dp)
+            )
+        }
+
+        item {
+            SectionTitle("Oyun takvimi", trailing = "Son 8 hafta")
+            ActivityHeatmap(
+                counts = stats.heatmapCounts,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(20.dp))
+                    .padding(14.dp)
+            )
+        }
+
+        item {
+            SectionTitle("Günlük ekransız süre", trailing = "dakika")
+            DailyMinutesChart(
+                minutes = stats.dailyMinutes,
+                labels = (6 downTo 0).map { vm.shortDayLabel(vm.today - it) },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(20.dp))
+                    .padding(14.dp)
+            )
         }
 
         item {
@@ -244,7 +281,7 @@ fun StatsScreen(vm: AppViewModel) {
             item { SectionTitle("Son etkinlikler") }
             items(stats.todayLogs.size) { index ->
                 val entry = stats.todayLogs[index]
-                val activity = Catalog.find(entry.activityId)
+                val activity = vm.findActivity(entry.activityId)
                 val mood = AfterMood.fromKey(entry.moodAfter)
                 Surface(
                     shape = RoundedCornerShape(18.dp),

@@ -41,6 +41,7 @@ import com.ekransizcocuk.data.Domain
 import com.ekransizcocuk.data.Material
 import com.ekransizcocuk.ui.AppViewModel
 import com.ekransizcocuk.ui.components.ContentPadding
+import com.ekransizcocuk.ui.components.ActivityArt
 import com.ekransizcocuk.ui.components.DomainIcon
 import com.ekransizcocuk.ui.components.DomainTag
 import com.ekransizcocuk.ui.components.GhostButton
@@ -336,22 +337,39 @@ private fun DetailHero(activity: Activity, playCount: Int) {
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(modifier = Modifier.padding(18.dp)) {
+            ActivityArt(
+                activity = activity,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(124.dp),
+                corner = 20.dp,
+                emojiSize = 26
+            )
+            Spacer(Modifier.height(14.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(activity.domain.emoji, fontSize = 42.sp)
+                Text(
+                    text = activity.domain.label,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = fg
+                )
                 if (playCount > 0) {
                     Tag(text = "🔁 $playCount kez oynandı", bg = fg.copy(alpha = 0.15f), fg = fg)
                 }
             }
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(4.dp))
             Text(
                 text = activity.title,
                 style = MaterialTheme.typography.headlineMedium,
                 color = fg
             )
+            if (activity.origin == com.ekransizcocuk.data.ActivityOrigin.EXTERNAL) {
+                Spacer(Modifier.height(6.dp))
+                Tag(text = "📡 Dış katalogdan eklendi", bg = fg.copy(alpha = 0.18f), fg = fg)
+            }
             Spacer(Modifier.height(10.dp))
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),

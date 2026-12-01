@@ -13,7 +13,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.ekransizcocuk.data.Catalog
 import com.ekransizcocuk.ui.AppViewModel
 import com.ekransizcocuk.ui.Screen
 import com.ekransizcocuk.ui.components.ActivityCard
@@ -45,7 +44,7 @@ fun HomeScreen(vm: AppViewModel) {
             HeroCard(
                 todayCount = todayCount,
                 totalPoints = vm.user.logs.size * 30,
-                activityCount = Catalog.activities.size
+                activityCount = vm.allActivities.size
             )
         }
 

@@ -7,13 +7,21 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ekransizcocuk.data.Activity
+import com.ekransizcocuk.data.ActivityRegistry
+import com.ekransizcocuk.data.ActivityRegistryBuilder
 import com.ekransizcocuk.data.AfterMood
 import com.ekransizcocuk.data.AgeGroup
 import com.ekransizcocuk.data.Catalog
+import com.ekransizcocuk.data.CatalogImport
 import com.ekransizcocuk.data.Context
 import com.ekransizcocuk.data.Domain
+import com.ekransizcocuk.data.ImportIssue
+import com.ekransizcocuk.data.ImportResult
 import com.ekransizcocuk.data.LogEntry
 import com.ekransizcocuk.data.Mood
+import com.ekransizcocuk.data.RemoteCatalogClient
+import com.ekransizcocuk.data.RemoteFetch
+import com.ekransizcocuk.data.SampleExternalActivities
 import com.ekransizcocuk.data.UserState
 import com.ekransizcocuk.data.UserStateStore
 import com.ekransizcocuk.data.formatMinutes
@@ -27,7 +35,7 @@ import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
 
-enum class Screen { HOME, ACTIVITIES, MATERIALS, DAILY, STATS, DETAIL, JOURNAL }
+enum class Screen { HOME, ACTIVITIES, MATERIALS, DAILY, STATS, DETAIL, JOURNAL, CATALOG }
 
 enum class QuickFilter(val label: String) {
     ALL("Tümü"),
@@ -54,6 +62,16 @@ val BottomTabs = listOf(
     BottomTab(Screen.STATS, "📊", "Karne")
 )
 
+/** Dış katalogdan çözülen etkinlikler ve son içe aktarma raporu. */
+data class ExternalCatalogState(
+    val activities: List<Activity> = emptyList(),
+    val hiddenIds: Set<String> = emptySet(),
+    val issues: List<ImportIssue> = emptyList(),
+    val format: String = "json"
+) {
+    val isEmpty: Boolean get() = activities.isEmpty()
+}
+
 data class StatsSnapshot(
     val weekLogs: List<LogEntry>,
     val weekMinutes: Int,
@@ -65,7 +83,14 @@ data class StatsSnapshot(
     val totalPoints: Int,
     val todayCount: Int,
     val weekValueCounts: List<Pair<String, Int>>,
-    val todayLogs: List<LogEntry>
+    val todayLogs: List<LogEntry>,
+    /** Son 7 günün dakika toplamı; bugün sonda. */
+    val dailyMinutes: List<Int> = List(7) { 0 },
+    /** Son 8 hafta (56 gün) için günlük etkinlik sayıları; bugün sonda. */
+    val heatmapCounts: List<Int> = List(56) { 0 },
+    /** Toplam oynanan farklı etkinlik / katalogdaki etkinlik. */
+    val exploredCount: Int = 0,
+    val catalogSize: Int = 0
 )
 
 class AppViewModel(private val repository: UserStateStore) : ViewModel() {
@@ -99,6 +124,8 @@ class AppViewModel(private val repository: UserStateStore) : ViewModel() {
         private set
     var activitySort by mutableStateOf(ActivitySort.SMART)
         private set
+    var galleryMode by mutableStateOf(false)
+        private set
 
     var showCsv by mutableStateOf(false)
         private set
@@ -124,9 +151,59 @@ class AppViewModel(private val repository: UserStateStore) : ViewModel() {
     private var toastJob: Job? = null
     private var timerJob: Job? = null
 
+    // ---------------------------------------------------------------- dış katalog
+
+    /** Yerleşik + dış katalog birleşimi. Tüm ekranlar buradan beslenir. */
+    var registry by mutableStateOf(ActivityRegistry(emptyList()))
+        private set
+
+    var external by mutableStateOf(ExternalCatalogState())
+        private set
+
+    var sourceUrl by mutableStateOf("")
+        private set
+    var importBusy by mutableStateOf(false)
+        private set
+    var importError by mutableStateOf<String?>(null)
+        private set
+    var importMessage by mutableStateOf<String?>(null)
+        private set
+
+    init {
+        reloadExternalCatalog()
+    }
+
+    private fun reloadExternalCatalog() {
+        val raw = user.externalCatalogRaw
+        external = if (raw.isNullOrBlank()) {
+            ExternalCatalogState()
+        } else {
+            val result = CatalogImport.decode(raw)
+            ExternalCatalogState(
+                activities = result.activities,
+                hiddenIds = result.hiddenIds,
+                issues = result.issues,
+                format = result.format
+            )
+        }
+        registry = ActivityRegistryBuilder.build(
+            builtIn = Catalog.activities,
+            external = external.activities,
+            hiddenIds = external.hiddenIds
+        )
+    }
+
+    val allActivities: List<Activity> get() = registry.activities
+    val externalActivityCount: Int get() = external.activities.size
+    val hiddenActivityCount: Int get() = external.hiddenIds.size
+    val externalSource: String? get() = user.externalSourceLabel
+    val externalSyncedAt: Long? get() = user.externalSyncedAt
+
+    fun findActivity(id: String?): Activity? = registry.find(id)
+
     val ageIndex: Int get() = user.ageIndex
     val ageGroup: AgeGroup get() = AgeGroup.entries[user.ageIndex]
-    val selectedActivity: Activity? get() = Catalog.find(selectedActivityId)
+    val selectedActivity: Activity? get() = findActivity(selectedActivityId)
     val targetSeconds: Int get() = ageGroup.focusMinutes * 60
     val remainingSeconds: Int get() = (targetSeconds - elapsedSeconds).coerceAtLeast(0)
     val timerProgress: Float
@@ -156,6 +233,7 @@ class AppViewModel(private val repository: UserStateStore) : ViewModel() {
         when (screen) {
             Screen.DETAIL -> go(returnScreen)
             Screen.JOURNAL -> go(Screen.DETAIL)
+            Screen.CATALOG -> go(Screen.ACTIVITIES)
             Screen.HOME -> Unit
             else -> go(Screen.HOME)
         }
@@ -166,6 +244,7 @@ class AppViewModel(private val repository: UserStateStore) : ViewModel() {
     fun currentTab(): Screen = when (screen) {
         Screen.DETAIL -> returnScreen
         Screen.JOURNAL -> returnScreen
+        Screen.CATALOG -> Screen.ACTIVITIES
         else -> screen
     }
 
@@ -195,7 +274,7 @@ class AppViewModel(private val repository: UserStateStore) : ViewModel() {
         return if (filtered.isNotEmpty()) filtered to false else eligible to true
     }
 
-    fun ageActivities(): List<Activity> = Catalog.activities.filter {
+    fun ageActivities(): List<Activity> = allActivities.filter {
         it.context == null && it.isAgeAppropriate(ageIndex) && it.isSafeFor(ageIndex)
     }
 
@@ -205,7 +284,12 @@ class AppViewModel(private val repository: UserStateStore) : ViewModel() {
         openActivity(pool.random().id)
     }
 
-    fun activityOfTheDay(): Activity? = Catalog.activityOfTheDay(ageIndex, today)
+    fun activityOfTheDay(): Activity? {
+        val pool = ageActivities()
+        if (pool.isEmpty()) return null
+        val index = Math.floorMod(today, pool.size)
+        return pool[index]
+    }
 
     // ---------------------------------------------------------------- etkinlikler
 
@@ -229,13 +313,17 @@ class AppViewModel(private val repository: UserStateStore) : ViewModel() {
         activitySort = activitySort.next()
     }
 
+    fun toggleGallery() {
+        galleryMode = !galleryMode
+    }
+
     fun setDomain(domain: Domain?) {
         domainFilter = domain
     }
 
     fun filteredActivities(): List<Activity> {
         val query = searchQuery.trim().lowercase(Locale("tr", "TR"))
-        var list = Catalog.activities.filter {
+        var list = allActivities.filter {
             it.context == null && it.isAgeAppropriate(ageIndex) && it.isSafeFor(ageIndex)
         }
 
@@ -291,7 +379,7 @@ class AppViewModel(private val repository: UserStateStore) : ViewModel() {
     }
 
     fun favoriteActivities(): List<Activity> =
-        Catalog.activities.filter { it.id in user.favorites }
+        allActivities.filter { it.id in user.favorites }
 
     // ---------------------------------------------------------------- malzemeler
 
@@ -335,7 +423,7 @@ class AppViewModel(private val repository: UserStateStore) : ViewModel() {
         context = ctx
     }
 
-    fun contextActivities(): List<Activity> = Catalog.activities.filter {
+    fun contextActivities(): List<Activity> = allActivities.filter {
         it.context == context && it.isAgeAppropriate(ageIndex) && it.isSafeFor(ageIndex)
     }
 
@@ -355,6 +443,96 @@ class AppViewModel(private val repository: UserStateStore) : ViewModel() {
     }
 
     fun rotationDaysAgo(): Int? = user.lastRotationDay?.let { today - it }
+
+    // ---------------------------------------------------------------- dış katalog
+
+    var lastIssues by mutableStateOf<List<ImportIssue>>(emptyList())
+        private set
+
+    fun updateSourceUrl(value: String) {
+        sourceUrl = value
+    }
+
+    /** Adresten kataloğu indirir ve yerleşik katalogla birleştirir. */
+    fun syncFromUrl() {
+        val url = sourceUrl.trim()
+        if (url.isEmpty()) {
+            importError = "Önce bir katalog adresi girin."
+            return
+        }
+        importBusy = true
+        importError = null
+        importMessage = null
+        viewModelScope.launch {
+            when (val result = RemoteCatalogClient.fetch(url)) {
+                is RemoteFetch.Success -> {
+                    importBusy = false
+                    applyImport(CatalogImport.decode(result.text), result.text, url)
+                }
+                is RemoteFetch.Failure -> {
+                    importBusy = false
+                    importError = result.message
+                }
+            }
+        }
+    }
+
+    /** Panodan veya dosyadan gelen JSON/CSV içeriğini uygular. */
+    fun importFromText(text: String, label: String) {
+        importError = null
+        importMessage = null
+        applyImport(CatalogImport.decode(text), text, label)
+    }
+
+    fun importSample() {
+        importFromText(CatalogImport.sampleJson(), "Yerleşik örnek katalog")
+    }
+
+    fun clearExternalCatalog() {
+        user = user.copy(
+            externalCatalogRaw = null,
+            externalSourceLabel = null,
+            externalSyncedAt = null
+        )
+        persist()
+        sourceUrl = ""
+        importError = null
+        importMessage = "Dış katalog kaldırıldı; yerleşik katalog kullanılıyor."
+        lastIssues = emptyList()
+        reloadExternalCatalog()
+    }
+
+    private fun applyImport(result: ImportResult, raw: String, label: String) {
+        lastIssues = result.issues
+        if (!result.ok) {
+            importError = buildString {
+                append("Katalog uygulanmadı. ")
+                val first = result.issues.firstOrNull { it.fatal } ?: result.issues.firstOrNull()
+                if (first != null) append("${first.location}: ${first.message}")
+                else append("Geçerli etkinlik bulunamadı.")
+            }
+            return
+        }
+
+        user = user.copy(
+            externalCatalogRaw = raw,
+            externalSourceLabel = label,
+            externalSyncedAt = System.currentTimeMillis()
+        )
+        persist()
+        reloadExternalCatalog()
+        importMessage = result.summary
+    }
+
+    /** Düzenlenip yeniden yayınlanabilecek güncel katalog metni. */
+    fun catalogTemplateText(): String =
+        CatalogImport.template(external.activities, external.hiddenIds)
+
+    fun syncedAtLabel(): String? {
+        val millis = user.externalSyncedAt ?: return null
+        return SimpleDateFormat("d MMMM yyyy · HH:mm", Locale("tr", "TR"))
+            .format(Date(millis))
+    }
 
     // ---------------------------------------------------------------- detay & sayaç
 
@@ -472,6 +650,16 @@ class AppViewModel(private val repository: UserStateStore) : ViewModel() {
             .sortedByDescending { it.second }
             .take(4)
 
+        val dailyMinutes = (6 downTo 0).map { offset ->
+            val day = now - offset
+            user.logs.filter { it.day == day }.sumOf { it.minutes }
+        }
+
+        val heatmapCounts = (55 downTo 0).map { offset ->
+            val day = now - offset
+            user.logs.count { it.day == day }
+        }
+
         return StatsSnapshot(
             weekLogs = week,
             weekMinutes = week.sumOf { it.minutes },
@@ -483,14 +671,18 @@ class AppViewModel(private val repository: UserStateStore) : ViewModel() {
             totalPoints = user.logs.size * 30,
             todayCount = user.logs.count { it.day == now },
             weekValueCounts = valueCounts,
-            todayLogs = week.sortedByDescending { it.day }.take(5)
+            todayLogs = week.sortedByDescending { it.day }.take(5),
+            dailyMinutes = dailyMinutes,
+            heatmapCounts = heatmapCounts,
+            exploredCount = user.logs.map { it.activityId }.distinct().count(),
+            catalogSize = allActivities.size
         )
     }
 
     fun csvData(): String {
         val header = "tarih,etkinlik,gelisim,kok_deger,ruh_hali,dakika,goz_temasi,surec_ovgusu,birlikte_gulme"
         val rows = user.logs.map { entry ->
-            val activity = Catalog.find(entry.activityId)
+            val activity = findActivity(entry.activityId)
             listOf(
                 dateForCsv(entry.day),
                 activity?.title ?: entry.activityId,
@@ -561,6 +753,11 @@ class AppViewModel(private val repository: UserStateStore) : ViewModel() {
 
     fun formatDate(day: Int): String =
         SimpleDateFormat("d MMMM", Locale("tr", "TR")).apply {
+            timeZone = TimeZone.getTimeZone("UTC")
+        }.format(Date(day * 86_400_000L))
+
+    fun shortDayLabel(day: Int): String =
+        SimpleDateFormat("EEE", Locale("tr", "TR")).apply {
             timeZone = TimeZone.getTimeZone("UTC")
         }.format(Date(day * 86_400_000L))
 

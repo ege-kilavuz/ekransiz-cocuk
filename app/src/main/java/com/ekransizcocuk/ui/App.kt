@@ -27,6 +27,7 @@ import com.ekransizcocuk.ui.components.AppHeader
 import com.ekransizcocuk.ui.components.AppToast
 import com.ekransizcocuk.ui.components.BottomBar
 import com.ekransizcocuk.ui.screens.ActivitiesScreen
+import com.ekransizcocuk.ui.screens.CatalogSourceScreen
 import com.ekransizcocuk.ui.screens.DailyScreen
 import com.ekransizcocuk.ui.screens.DetailScreen
 import com.ekransizcocuk.ui.screens.HomeScreen
@@ -77,6 +78,7 @@ fun App(vm: AppViewModel) {
                             Screen.STATS -> StatsScreen(vm)
                             Screen.DETAIL -> DetailScreen(vm)
                             Screen.JOURNAL -> JournalScreen(vm)
+                            Screen.CATALOG -> CatalogSourceScreen(vm)
                         }
                     }
                 }

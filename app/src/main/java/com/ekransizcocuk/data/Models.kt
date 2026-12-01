@@ -83,6 +83,14 @@ enum class AgeGroup(val label: String, val focusMinutes: Int, val howTheyPlay: S
     YAS_6("6 Yaş", 18, "Problem çözme ve ilkokula hazırlık")
 }
 
+enum class ActivityOrigin {
+    /** Uygulama ile birlikte gelen yerleşik katalog. */
+    BUILT_IN,
+
+    /** Dış kaynaktan (URL, dosya, pano) içe aktarılan katalog. */
+    EXTERNAL
+}
+
 data class Activity(
     val id: String,
     val title: String,
@@ -95,7 +103,10 @@ data class Activity(
     val gains: List<String>,
     val value: String,
     val steps: List<String>,
-    val tip: String
+    val tip: String,
+    /** Görsel sahnede kullanılacak ipucu (water, blocks, light...). Boşsa malzemeden türetilir. */
+    val visualKey: String? = null,
+    val origin: ActivityOrigin = ActivityOrigin.BUILT_IN
 ) {
     val ageLabel: String
         get() = ages.joinToString(", ") { AgeGroup.entries[it].label }
@@ -141,7 +152,13 @@ data class UserState(
     val favorites: Set<String> = emptySet(),
     val logs: List<LogEntry> = emptyList(),
     val checklist: Set<String> = emptySet(),
-    val lastRotationDay: Int? = null
+    val lastRotationDay: Int? = null,
+    /** Dış katalogdan en son içe aktarılan ham içerik (JSON/CSV). */
+    val externalCatalogRaw: String? = null,
+    /** Dış kataloğun kaynağı: URL, dosya adı veya "Pano". */
+    val externalSourceLabel: String? = null,
+    /** Dış kataloğun içe aktarıldığı an (epoch ms). */
+    val externalSyncedAt: Long? = null
 )
 
 /** Güvenli keşif alanı kontrol listesi (Modül 2.3). */

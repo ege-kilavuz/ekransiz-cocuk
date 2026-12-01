@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "notes": "EkransızÇocuk örnek dış katalog. Yaş: 0=6-12 Ay, 1=13-24 Ay, 2=2-3 Yaş, 3=4-5 Yaş, 4=6 Yaş. Gelişim: motor|dil|bil. Ruh hali: enerjik|hircin|sikilmis. Durum: mutfak|ev|yol|yorgun. hiddenIds ile istemediğiniz kayıtları gizleyebilirsiniz.",
+  "activities": [
+    {
+      "id": "ext-gazete-kalesi",
+      "title": "Gazete Kâğıdından Dev Kale",
+      "ages": [2, 3, 4],
+      "moods": ["enerjik", "sikilmis"],
+      "domain": "motor",
+      "materials": ["kagit", "bant"],
+      "prepMinutes": 2,
+      "gains": ["Kaba motor", "Hayal gücü", "İş birliği"],
+      "value": "Yardımlaşma",
+      "steps": [
+        "Gazete sayfalarını birlikte buruşturup top hâline getirin.",
+        "Topları bantla birleştirerek büyük bir duvar örün.",
+        "Duvara yumuşak bir top atın; yıkılınca birlikte yeniden kurun."
+      ],
+      "tip": "Duvar yıkıldığında “Yeniden kurmak da oyunun parçası” diyerek hayal kırıklığını normalleştirin.",
+      "visual": "paper"
+    },
+    {
+      "id": "ext-hikaye-zari",
+      "title": "Hikâye Zarı: Sıradaki Cümle Sende",
+      "ages": [3, 4],
+      "moods": ["sikilmis"],
+      "domain": "dil",
+      "materials": ["kagit"],
+      "prepMinutes": 3,
+      "gains": ["İfade edici dil", "Sıra alma", "Yaratıcılık"],
+      "value": "Sabır",
+      "steps": [
+        "Küçük kâğıtlara birer karakter çizin: kedi, bulut, çocuk, kapı.",
+        "Kâğıtları katlayıp bir kaba koyun.",
+        "Sırayla bir kâğıt çekip hikâyeye tek cümle ekleyin."
+      ],
+      "tip": "“Senin cümlen hikâyeyi bambaşka yere götürdü” diyerek katkısını somut biçimde adlandırın.",
+      "visual": "talk"
+    },
+    {
+      "id": "ext-mutfak-tarti",
+      "title": "Mutfakta Kaşık Terazisi",
+      "ages": [2, 3],
+      "moods": ["sikilmis"],
+      "context": "mutfak",
+      "domain": "bil",
+      "materials": ["kasik", "kap"],
+      "prepMinutes": 1,
+      "gains": ["Ağır-hafif", "Tahmin", "İnce motor"],
+      "value": "Merak",
+      "steps": [
+        "İki plastik kap ve bir tahta kaşık hazırlayın.",
+        "Bir kaba nohut, diğerine az miktar koyun; hangisi ağır diye sorun.",
+        "Kaşıkla aktararak ağırlıkları eşitlemeye çalışın."
+      ],
+      "tip": "Tahmini yanlış çıktığında “Tahmin ettin, denedin, öğrendin” diyerek süreci övün.",
+      "visual": "jar"
+    },
+    {
+      "id": "ext-yol-haritasi",
+      "title": "Camdan Dışarısı: Yol Haritası",
+      "ages": [3, 4],
+      "moods": ["enerjik"],
+      "context": "yol",
+      "domain": "bil",
+      "materials": ["kagit"],
+      "prepMinutes": 1,
+      "gains": ["Gözlem", "Yön-duyu", "Kelime dağarcığı"],
+      "value": "Sabır",
+      "steps": [
+        "Yola çıkmadan kâğıda basit bir yol çizgisi çizin.",
+        "Gördüğünüz kırmızı arabaları çizgiye küçük işaretlerle ekleyin.",
+        "Yolculuk sonunda işaretleri birlikte sayın."
+      ],
+      "tip": "“Ben görmemiştim, sen fark ettin” diyerek dikkatini görünür kılın.",
+      "visual": "paper"
+    }
+  ]
+}

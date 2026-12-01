@@ -337,7 +337,7 @@ fun ActivityCard(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.Top
         ) {
-            DomainIcon(activity.domain)
+            ActivityThumb(activity)
             Column(modifier = Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.Top) {
                     Text(
@@ -390,6 +390,14 @@ fun ActivityCard(
                 if (footerLabel != null) {
                     Spacer(Modifier.height(6.dp))
                     Tag(text = footerLabel, bg = extra.bilBg, fg = extra.bilFg)
+                }
+                if (activity.origin == com.ekransizcocuk.data.ActivityOrigin.EXTERNAL) {
+                    Spacer(Modifier.height(6.dp))
+                    Tag(
+                        text = "📡 Dış kaynak",
+                        bg = extra.indigoBg,
+                        fg = extra.indigo
+                    )
                 }
             }
         }

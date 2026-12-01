@@ -1,4 +1,4 @@
-# 🌱 EkransızÇocuk — Android (Kotlin + Jetpack Compose)
+﻿# 🌱 EkransızÇocuk — Android (Kotlin + Jetpack Compose)
 
 6 ay – 6 yaş çocuğu olan ebeveynler için **ekransız etkinlik rehberi**.
 Başlangıçtaki tek dosyalık HTML prototipi, tamamen Kotlin ve Jetpack Compose ile
@@ -31,7 +31,7 @@ Testler:
 .\gradlew.bat :app:testDebugUnitTest
 ```
 
-19 birim testi (filtreler, güvenlik kuralı, günlük kaydı, seri/streak, CSV, geri navigasyon) geçiyor.
+33 birim testi (filtreler, güvenlik kuralı, günlük kaydı, seri/streak, CSV, geri navigasyon, dış katalog ayrıştırma/doğrulama) geçiyor.
 
 ---
 
@@ -40,12 +40,13 @@ Testler:
 | Sekme | Ne yapar |
 |---|---|
 | 🏠 **Ana ekran** | Yaş grubu + ruh hali seçimi, regülasyon modu, oyun listesi, sürpriz oyun, **günün etkinliği**, favoriler |
-| 🎯 **Etkinlikler** (yeni) | Arama, 3 hızlı filtre, gelişim alanı + ruh hali filtresi, 4 sıralama modu, günün etkinliği |
+| 🎯 **Etkinlikler** | Arama, 3 hızlı filtre, gelişim alanı + ruh hali filtresi, 4 sıralama modu, günün etkinliği, **liste/galeri görünümü**, dış katalog girişi |
 | 🧺 **Malzemeler** | "Evde ne var?" tersine filtre, "bir malzeme eksik" önerileri |
 | ⏱️ **Kurtarıcı** | Mutfak / ev işi / yol / yorgunluk oyunları, 60 sn nefes molası, güvenli keşif listesi, oyuncak rotasyonu, krizsiz kapatma rehberi |
-| 📊 **Karne** | Haftalık halka, süre/puan/seri kartları, gelişim dağılımı, rozetler, son etkinlikler, CSV dışa aktarma |
+| 📊 **Karne** | Haftalık halka, süre/puan/seri kartları, **radar grafiği**, **oyun takvimi ısı haritası**, **günlük süre sütunları**, rozetler, CSV dışa aktarma |
 | Etkinlik detayı | Malzemeler, kazanımlar, kök değer, adım adım yönergeler (tiklenebilir), güvenlik notu, iletişim ipucu, **yaşa göre odaklanma sayacı**, WhatsApp'ta eşe gönder |
 | Etkinlik günlüğü | Ruh hali + tasarruf edilen dakika + etkileşim gözlemleri → +30 puan |
+| 📡 **Dış katalog** (yeni) | URL'den senkron, dosya/pano içe aktarma, örnek katalog, şema yardımı, hata raporu |
 
 ---
 
@@ -66,21 +67,69 @@ Testler:
 
 ---
 
-## 4. Mimari
+## 4. Dış katalogdan etkinlik ekleme
+
+Etkinlikleri uygulamaya gömmeden, dışarıdaki bir JSON/CSV kaynağından yönetebilirsiniz.
+**Etkinlikler → 📡 Dış katalog** ekranı:
+
+- **URL'den senkron:** herkese açık bir adres (GitHub Gist raw, GitHub raw, Supabase/Firebase
+  Storage, kendi sunucunuz, Apps Script) girilir; içerik indirilir, doğrulanır, cihaza kaydedilir.
+- **Dosyadan içe aktarma:** sistem dosya seçicisi (JSON veya CSV).
+- **Panodan yapıştır:** kopyaladığınız katalog metni doğrudan uygulanır.
+- **Örnek katalog:** internet olmadan 4 örnek etkinlikle akışı denemek için.
+- **Şablonu kopyala/paylaş:** düzenleyip yeniden yayınlayabileceğiniz başlangıç JSON'u.
+- **Doğrulama ve rapor:** eksik başlık, tanınmayan malzeme, tekrar eden kimlik gibi sorunlar
+  satır numarasıyla gösterilir; hatalı kayıtlar atlanır, geçerli olanlar uygulanır.
+
+Birleştirme kuralları:
+
+- Dış kayıt, **aynı `id`** ile gelirse yerleşik etkinliği günceller.
+- `hiddenIds` listesiyle istenmeyen kayıtlar gizlenir (silinmez).
+- 6-24 ay için küçük parçalı (mandal/bakliyat) etkinlikler dış kaynakta da gizlenir.
+- Katalog ham hâliyle yalnızca cihazda saklanır; çevrimdışı çalışır.
+
+Ayrıntılı şema, CSV örneği ve yayınlama seçenekleri: **[docs/KATALOG.md](docs/KATALOG.md)** ·
+örnek dosya: [`catalog/ornek-katalog.json`](catalog/ornek-katalog.json)
+
+---
+
+## 5. Görselleştirme
+
+- **Canvas çizimleri:** her etkinliğin malzemesine/gelişim alanına göre çizilen 17 sahne
+  (su, blok, fener, ayna, kâğıt, köpük, minder, kavanoz, kumaş, doğa, konuşma, yapboz…).
+  Fotoğraf veya internet gerekmez; koyu modda da okunur. `visual` alanıyla dış katalogdan
+  sahne seçilebilir.
+- **Galeri görünümü:** etkinlik listesi tek dokunuşla büyük görselli 2 sütunlu ızgaraya döner.
+- **Karne grafikleri:** haftalık gelişim **radar grafiği** (motor/dil/bilişsel dengesi ve
+  “en az çalışılan alan” ipucu), **oyun takvimi ısı haritası** (son 8 hafta) ve
+  **günlük ekransız süre** sütun grafiği.
+- **Detay ekranı:** etkinliğin sahnesi başlık görseli olarak kullanılır.
+
+
+
+---
+
+## 6. Mimari
 
 ```
 app/src/main/java/com/ekransizcocuk/
 ├── MainActivity.kt              # Compose girişi + ViewModel fabrikası
 ├── data/
 │   ├── Models.kt                # Domain, Mood, Material, Context, AgeGroup, Activity, LogEntry, UserState
-│   ├── ActivityCatalog.kt       # 59 etkinlik (elle düzenlenebilir liste)
-│   └── UserRepository.kt        # UserStateStore arayüzü + SharedPreferences (JSON) uygulaması
+│   ├── ActivityCatalog.kt       # 59 yerleşik etkinlik
+│   ├── ActivityRegistry.kt      # yerleşik + dış katalog birleştirme (override/hide)
+│   ├── CatalogImport.kt         # JSON/CSV ayrıştırma, doğrulama, şablon üretimi
+│   ├── RemoteCatalogClient.kt   # URL'den indirme (15 sn zaman aşımı, 2 MB sınır)
+│   └── UserRepository.kt        # UserStateStore + SharedPreferences (JSON) — dış katalog dahil
 └── ui/
     ├── App.kt                   # iskelet: başlık, ekran geçişleri (AnimatedContent), alt bar, toast
-    ├── AppViewModel.kt          # tüm durum + filtreleme + sayaç + karne hesapları
-    ├── components/Components.kt # ActivityCard, MoodPicker, AgePicker, HeroCard, PrimaryButton...
+    ├── AppViewModel.kt          # durum + filtreleme + sayaç + karne + içe aktarma akışı
+    ├── components/
+    │   ├── Components.kt        # ActivityCard, MoodPicker, AgePicker, HeroCard, PrimaryButton...
+    │   ├── ActivityArt.kt       # Canvas ile 17 etkinlik sahnesi + küçük görsel
+    │   └── Charts.kt            # radar, ısı haritası, sütun grafiği
     ├── theme/Theme.kt           # açık/koyu palet (HTML'deki renklerin Compose karşılığı)
-    └── screens/                 # Home, Activities, Materials, Daily, Stats, Detail, Journal
+    └── screens/                 # Home, Activities, Materials, Daily, Stats, Detail, Journal, CatalogSource
 ```
 
 - **Tek yönlü durum akışı**: `AppViewModel` içindeki `mutableStateOf` alanları; ekranlar
@@ -92,7 +141,7 @@ app/src/main/java/com/ekransizcocuk/
 
 ---
 
-## 5. İçerik ekleme
+## 7. İçerik ekleme
 
 `data/ActivityCatalog.kt` içindeki listeye yeni blok eklemek yeterli:
 
