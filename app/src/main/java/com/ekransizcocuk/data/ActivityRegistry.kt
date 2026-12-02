@@ -8,6 +8,7 @@ package com.ekransizcocuk.data
  *  - Dış katalog, aynı kimliğe sahip yerleşik kaydı **günceller** (düzeltme kolaylığı).
  *  - Yeni kimlikler listenin sonuna eklenir.
  *  - `hiddenIds` içindeki kayıtlar (yerleşik veya dış) listeden çıkarılır.
+ *  - `images` haritası (etkinlik kimliği → https adres) yerleşik kayıtlara da uygulanır.
  */
 class ActivityRegistry(
     val activities: List<Activity>,
@@ -28,7 +29,8 @@ object ActivityRegistryBuilder {
     fun build(
         builtIn: List<Activity>,
         external: List<Activity>,
-        hiddenIds: Set<String> = emptySet()
+        hiddenIds: Set<String> = emptySet(),
+        images: Map<String, String> = emptyMap()
     ): ActivityRegistry {
         val externalById = external.associateBy { it.id }
         val merged = LinkedHashMap<String, Activity>(builtIn.size + external.size)
@@ -40,7 +42,14 @@ object ActivityRegistryBuilder {
             if (!merged.containsKey(activity.id)) merged[activity.id] = activity
         }
 
-        val visible = merged.values.filterNot { it.id in hiddenIds }
+        val visible = merged.values
+            .filterNot { it.id in hiddenIds }
+            .map { activity ->
+                // Katalogdaki görsel adresi, etkinliğin kendi adresi yoksa uygulanır.
+                val url = images[activity.id]
+                if (url != null && activity.imageUrl == null) activity.copy(imageUrl = url) else activity
+            }
+
         return ActivityRegistry(
             activities = visible,
             hiddenIds = hiddenIds,

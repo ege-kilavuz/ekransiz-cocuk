@@ -321,7 +321,8 @@ fun ActivityCard(
     playedToday: Boolean,
     onOpen: () -> Unit,
     onFavorite: () -> Unit,
-    footerLabel: String? = null
+    footerLabel: String? = null,
+    localCoverPath: String? = null
 ) {
     val colors = MaterialTheme.colorScheme
     val extra = LocalExtraColors.current
@@ -337,7 +338,13 @@ fun ActivityCard(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.Top
         ) {
-            ActivityThumb(activity)
+            ActivityCover(
+                activity = activity,
+                localCoverPath = localCoverPath,
+                modifier = Modifier.size(56.dp),
+                corner = 16.dp,
+                emojiSize = 13
+            )
             Column(modifier = Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.Top) {
                     Text(

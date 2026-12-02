@@ -32,6 +32,7 @@ import com.ekransizcocuk.ui.AppViewModel
 import com.ekransizcocuk.ui.components.ActivityCard
 import com.ekransizcocuk.ui.components.AgePicker
 import com.ekransizcocuk.ui.components.ContentPadding
+import com.ekransizcocuk.ui.components.rememberActivityCover
 import com.ekransizcocuk.ui.components.EmptyCard
 import com.ekransizcocuk.ui.components.GhostButton
 import com.ekransizcocuk.ui.components.SectionTitle
@@ -155,6 +156,7 @@ fun MaterialsScreen(vm: AppViewModel) {
                         playedToday = vm.playedToday(activity.id),
                         onOpen = { vm.openActivity(activity.id) },
                         onFavorite = { vm.toggleFavorite(activity.id) },
+                        localCoverPath = rememberActivityCover(vm, activity.id),
                         footerLabel = missing?.let { "Eksik: ${it.emoji} ${it.label}" }
                     )
                 }

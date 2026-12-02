@@ -23,7 +23,9 @@ data class ImportResult(
     val version: Int = SCHEMA_VERSION,
     val format: String = "json",
     /** Dosyadaki "rev" alanı (varsa). Aynı rev tekrar uygulanmaz. */
-    val rev: Int? = null
+    val rev: Int? = null,
+    /** Etkinlik kimliği → görsel adresi (yerleşikler dahil). */
+    val images: Map<String, String> = emptyMap()
 ) {
     val ok: Boolean get() = activities.isNotEmpty() && issues.none { it.fatal }
 
@@ -93,6 +95,7 @@ object CatalogImport {
         var version = ImportResult.SCHEMA_VERSION
         var hidden = emptySet<String>()
         var rev: Int? = null
+        val images = LinkedHashMap<String, String>()
 
         when (root) {
             is JsonArray -> array = root
@@ -111,6 +114,21 @@ object CatalogImport {
                         ), rev = rev
                     )
                 hidden = (root.find("hiddenIds") ?: root.find("gizli")).readStrings().map { it.trim() }.toSet()
+
+                // images: { "a1": "https://.../a1.png" }
+                (root.find("images") as? JsonObject)?.forEach { (id, value) ->
+                    val url = (value as? JsonPrimitive)?.contentOrNull?.trim().orEmpty()
+                    when {
+                        id.isBlank() -> Unit
+                        url.startsWith("https://", ignoreCase = true) ->
+                            images[id] = url.take(500)
+                        url.isBlank() -> Unit
+                        else -> issues += ImportIssue(
+                            "images/$id",
+                            "Görsel adresi https olmalı, atlandı."
+                        )
+                    }
+                }
             }
             else -> return ImportResult(
                 emptyList(), emptySet(),
@@ -144,7 +162,7 @@ object CatalogImport {
             parsed += activity
         }
 
-        return ImportResult(parsed, hidden, issues, version, rev = rev)
+        return ImportResult(parsed, hidden, issues, version, rev = rev, images = images)
     }
 
     private fun parseActivity(obj: JsonObject, index: Int): Pair<Activity?, List<ImportIssue>> {
@@ -244,6 +262,18 @@ object CatalogImport {
 
         val evidence = field("evidence", "kaynak", "dayanak")?.stringValue()?.trim()?.take(120)
 
+        // Uzak kapak görseli: yalnızca https (http'ye izin verilmez)
+        var imageUrl: String? = null
+        field("image", "imageUrl", "fotograf", "fotoğraf", "gorselUrl", "görselUrl")
+            ?.stringValue()?.trim()?.takeIf { it.isNotEmpty() }?.let { raw ->
+                when {
+                    raw.startsWith("https://", ignoreCase = true) -> imageUrl = raw.take(500)
+                    raw.startsWith("http://", ignoreCase = true) ->
+                        issues += ImportIssue(where, "Görsel adresi https olmalı, atlandı: $raw")
+                    else -> issues += ImportIssue(where, "Görsel adresi geçersiz, atlandı: $raw")
+                }
+            }
+
         val activity = Activity(
             id = id,
             title = title.take(120),
@@ -260,6 +290,7 @@ object CatalogImport {
             visualKey = visual?.takeIf { it.isNotBlank() },
             moodNotes = moodNotes,
             evidence = evidence?.takeIf { it.isNotBlank() },
+            imageUrl = imageUrl,
             origin = ActivityOrigin.EXTERNAL
         )
         return activity to issues
@@ -396,7 +427,7 @@ object CatalogImport {
                 ${a.steps.joinToString(",\n                ") { quote(it) }}
               ],
               "tip": ${quote(a.tip)},
-              "visual": ${quote(a.visualKey ?: visualKeyFor(a))}${moodNotesJson(a)}${evidenceJson(a)}
+              "visual": ${quote(a.visualKey ?: visualKeyFor(a))}${moodNotesJson(a)}${evidenceJson(a)}${imageJson(a)}
             }
             """.trimIndent()
         }
@@ -564,6 +595,9 @@ object CatalogImport {
 
     private fun evidenceJson(activity: Activity): String =
         activity.evidence?.let { ",\n              \"evidence\": ${quote(it)}" }.orEmpty()
+
+    private fun imageJson(activity: Activity): String =
+        activity.imageUrl?.let { ",\n              \"image\": ${quote(it)}" }.orEmpty()
 
     private fun visualKeyFor(activity: Activity): String = when {
         Material.SU in activity.materials -> "water"

@@ -110,6 +110,8 @@ data class Activity(
     val moodNotes: Map<Mood, String> = emptyMap(),
     /** Dayanak: CDC/WHO gibi kaynak etiketi. */
     val evidence: String? = null,
+    /** Uzak görsel adresi (https). Kullanıcı cihazdan fotoğraf eklerse o öncelik alır. */
+    val imageUrl: String? = null,
     val origin: ActivityOrigin = ActivityOrigin.BUILT_IN
 ) {
     val ageLabel: String
@@ -171,7 +173,9 @@ data class UserState(
     /** Son otomatik/elle güncelleme denemesi (epoch ms). */
     val autoSyncAt: Long? = null,
     /** Uygulanan kataloğun "rev" değeri. */
-    val remoteRev: Int? = null
+    val remoteRev: Int? = null,
+    /** Kullanıcının cihazdan eklediği kapak fotoğrafları: etkinlik kimliği → dosya adı. */
+    val localCovers: Map<String, String> = emptyMap()
 )
 
 /** Güvenli keşif alanı kontrol listesi (Modül 2.3). */

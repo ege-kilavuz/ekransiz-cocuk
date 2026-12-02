@@ -58,6 +58,14 @@ class UserRepository(context: Context) : UserStateStore {
                 logs = logs,
                 checklist = checklist,
                 lastRotationDay = if (json.has("lastRotationDay")) json.optInt("lastRotationDay") else null,
+                localCovers = json.optJSONObject("localCovers")?.let { obj ->
+                    buildMap {
+                        obj.keys().forEach { key ->
+                            val value = obj.optString(key)
+                            if (value.isNotBlank()) put(key, value)
+                        }
+                    }
+                } ?: emptyMap(),
                 externalCatalogRaw = json.optString("externalCatalogRaw").takeIf { it.isNotBlank() },
                 externalSourceLabel = json.optString("externalSourceLabel").takeIf { it.isNotBlank() },
                 externalSourceUrl = json.optString("externalSourceUrl").takeIf { it.isNotBlank() },
@@ -74,6 +82,11 @@ class UserRepository(context: Context) : UserStateStore {
             put("favorites", JSONArray(state.favorites.toList()))
             put("checklist", JSONArray(state.checklist.toList()))
             state.lastRotationDay?.let { put("lastRotationDay", it) }
+            if (state.localCovers.isNotEmpty()) {
+                val covers = JSONObject()
+                state.localCovers.forEach { (activityId, fileName) -> covers.put(activityId, fileName) }
+                put("localCovers", covers)
+            }
             state.externalCatalogRaw?.let { put("externalCatalogRaw", it) }
             state.externalSourceLabel?.let { put("externalSourceLabel", it) }
             state.externalSourceUrl?.let { put("externalSourceUrl", it) }

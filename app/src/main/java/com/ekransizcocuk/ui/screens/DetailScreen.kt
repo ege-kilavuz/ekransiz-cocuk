@@ -42,6 +42,10 @@ import com.ekransizcocuk.data.Material
 import com.ekransizcocuk.ui.AppViewModel
 import com.ekransizcocuk.ui.components.ContentPadding
 import com.ekransizcocuk.ui.components.ActivityArt
+import com.ekransizcocuk.ui.components.ActivityHero
+import com.ekransizcocuk.ui.components.deleteCoverFile
+import com.ekransizcocuk.ui.components.rememberLocalCoverPath
+import com.ekransizcocuk.ui.components.saveCoverFromUri
 import com.ekransizcocuk.ui.components.DomainIcon
 import com.ekransizcocuk.ui.components.DomainTag
 import com.ekransizcocuk.ui.components.GhostButton
@@ -69,6 +73,22 @@ fun DetailScreen(vm: AppViewModel) {
     // Ana ekranda seçilen ruh hali: detayda o ruh haline özgü yorum gösterilir.
     val selectedMood = vm.activeMood
     val moodNote = activity.moodNote(selectedMood)
+
+    val coverName = vm.localCoverName(activity.id)
+    val localCoverPath = rememberLocalCoverPath(activity.id, coverName)
+    val coverPicker = androidx.activity.compose.rememberLauncherForActivityResult(
+        contract = androidx.activity.result.contract.ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null) {
+            val saved = saveCoverFromUri(context, activity.id, uri)
+            if (saved != null) {
+                vm.setLocalCover(activity.id, saved)
+                vm.showToast("Kapak fotoğrafı eklendi")
+            } else {
+                vm.showToast("Fotoğraf eklenemedi")
+            }
+        }
+    }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -101,7 +121,7 @@ fun DetailScreen(vm: AppViewModel) {
             }
         }
 
-        item { DetailHero(activity, playCount) }
+        item { DetailHero(activity, playCount, localCoverPath) }
 
         item {
             SectionTitle("🧺 Malzemeler")
@@ -331,6 +351,23 @@ fun DetailScreen(vm: AppViewModel) {
             )
             Spacer(Modifier.height(4.dp))
             GhostButton(
+                text = if (coverName != null) "🖼 Kendi fotoğrafımı değiştir" else "🖼 Kendi fotoğrafımı ekle",
+                onClick = {
+                    runCatching { coverPicker.launch(arrayOf("image/*")) }
+                }
+            )
+            if (coverName != null) {
+                GhostButton(
+                    text = "Fotoğrafı kaldır",
+                    onClick = {
+                        deleteCoverFile(context, coverName)
+                        vm.removeLocalCover(activity.id)
+                        vm.showToast("Fotoğraf kaldırıldı")
+                    }
+                )
+            }
+            Spacer(Modifier.height(4.dp))
+            GhostButton(
                 text = "🎲 Başka bir oyun seç",
                 onClick = vm::randomActivity
             )
@@ -350,7 +387,7 @@ fun DetailScreen(vm: AppViewModel) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun DetailHero(activity: Activity, playCount: Int) {
+private fun DetailHero(activity: Activity, playCount: Int, localCoverPath: String?) {
     val extra = LocalExtraColors.current
     val (bg, fg) = when (activity.domain) {
         Domain.MOTOR -> extra.motorBg to extra.motorFg
@@ -363,13 +400,12 @@ private fun DetailHero(activity: Activity, playCount: Int) {
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(modifier = Modifier.padding(18.dp)) {
-            ActivityArt(
+            ActivityHero(
                 activity = activity,
+                localCoverPath = localCoverPath,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(124.dp),
-                corner = 20.dp,
-                emojiSize = 26
+                    .height(200.dp)
             )
             Spacer(Modifier.height(14.dp))
             Row(

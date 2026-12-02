@@ -259,5 +259,26 @@ class AutoCatalogSyncTest {
         assertEquals(SyncState.OK, vm.syncState)
         assertEquals(parsed.activities.size, vm.externalActivityCount)
         assertEquals(Catalog.activities.size + parsed.activities.size, vm.allActivities.size)
+
+        // Görsel zinciri: katalogdaki adres gerçekten erişilebilir bir PNG mi?
+        assertTrue("images haritası boş", parsed.images.size >= 100)
+        val coverUrl = parsed.images.getValue("a1")
+        val (code, bytes, contentType) = kotlinx.coroutines.runBlocking {
+            java.net.URL(coverUrl).openConnection().let { conn ->
+                (conn as java.net.HttpURLConnection).apply {
+                    connectTimeout = 15_000
+                    readTimeout = 15_000
+                    setRequestProperty("User-Agent", "EkransizCocuk-test")
+                }
+                val code = conn.responseCode
+                val type = conn.contentType
+                val bytes = conn.inputStream.use { it.readBytes().size }
+                conn.disconnect()
+                Triple(code, bytes, type)
+            }
+        }
+        assertEquals(200, code)
+        assertTrue("Görsel çok küçük: $bytes", bytes > 2_000)
+        assertTrue("İçerik tipi: $contentType", contentType?.contains("image") == true)
     }
 }

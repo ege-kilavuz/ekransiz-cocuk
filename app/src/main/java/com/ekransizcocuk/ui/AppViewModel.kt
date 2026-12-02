@@ -70,9 +70,13 @@ data class ExternalCatalogState(
     val activities: List<Activity> = emptyList(),
     val hiddenIds: Set<String> = emptySet(),
     val issues: List<ImportIssue> = emptyList(),
-    val format: String = "json"
+    val format: String = "json",
+    val images: Map<String, String> = emptyMap()
 ) {
     val isEmpty: Boolean get() = activities.isEmpty()
+
+    /** Görsel haritasındaki adres (yerleşik etkinlikler için de). */
+    fun imageFor(activityId: String): String? = images[activityId]
 }
 
 data class StatsSnapshot(
@@ -207,13 +211,15 @@ class AppViewModel(
                 activities = result.activities,
                 hiddenIds = result.hiddenIds,
                 issues = result.issues,
-                format = result.format
+                format = result.format,
+                images = result.images
             )
         }
         registry = ActivityRegistryBuilder.build(
             builtIn = Catalog.activities,
             external = external.activities,
-            hiddenIds = external.hiddenIds
+            hiddenIds = external.hiddenIds,
+            images = external.images
         )
     }
 
@@ -228,6 +234,21 @@ class AppViewModel(
     val cloudSourceLabel: String get() = DefaultCatalogSources.DISPLAY_LABEL
 
     fun findActivity(id: String?): Activity? = registry.find(id)
+
+    /** Kullanıcının cihazdan eklediği kapak dosyasının adı (varsa). */
+    fun localCoverName(activityId: String?): String? =
+        activityId?.let { user.localCovers[it] }
+
+    fun setLocalCover(activityId: String, fileName: String) {
+        user = user.copy(localCovers = user.localCovers + (activityId to fileName))
+        persist()
+    }
+
+    fun removeLocalCover(activityId: String) {
+        if (activityId !in user.localCovers) return
+        user = user.copy(localCovers = user.localCovers - activityId)
+        persist()
+    }
 
     val ageIndex: Int get() = user.ageIndex
     val ageGroup: AgeGroup get() = AgeGroup.entries[user.ageIndex]

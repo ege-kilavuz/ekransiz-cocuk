@@ -18,6 +18,7 @@ import com.ekransizcocuk.ui.Screen
 import com.ekransizcocuk.ui.components.ActivityCard
 import com.ekransizcocuk.ui.components.AgePicker
 import com.ekransizcocuk.ui.components.ContentPadding
+import com.ekransizcocuk.ui.components.rememberActivityCover
 import com.ekransizcocuk.ui.components.EmptyCard
 import com.ekransizcocuk.ui.components.GhostButton
 import com.ekransizcocuk.ui.components.HeroCard
@@ -115,7 +116,8 @@ fun HomeScreen(vm: AppViewModel) {
                             playCount = vm.playCount(activity.id),
                             playedToday = vm.playedToday(activity.id),
                             onOpen = { vm.openActivity(activity.id) },
-                            onFavorite = { vm.toggleFavorite(activity.id) }
+                            onFavorite = { vm.toggleFavorite(activity.id) },
+                        localCoverPath = rememberActivityCover(vm, activity.id)
                         )
                     }
                 }
@@ -135,7 +137,8 @@ fun HomeScreen(vm: AppViewModel) {
                     playCount = vm.playCount(daily.id),
                     playedToday = vm.playedToday(daily.id),
                     onOpen = { vm.openActivity(daily.id) },
-                    onFavorite = { vm.toggleFavorite(daily.id) }
+                    onFavorite = { vm.toggleFavorite(daily.id) },
+                        localCoverPath = rememberActivityCover(vm, daily.id)
                 )
             }
         }
@@ -150,7 +153,8 @@ fun HomeScreen(vm: AppViewModel) {
                         playCount = vm.playCount(activity.id),
                         playedToday = vm.playedToday(activity.id),
                         onOpen = { vm.openActivity(activity.id) },
-                        onFavorite = { vm.toggleFavorite(activity.id) }
+                        onFavorite = { vm.toggleFavorite(activity.id) },
+                        localCoverPath = rememberActivityCover(vm, activity.id)
                     )
                 }
             }

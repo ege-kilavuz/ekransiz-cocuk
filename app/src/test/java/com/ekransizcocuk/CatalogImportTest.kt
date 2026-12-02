@@ -308,7 +308,7 @@ class CatalogImportTest {
 
         assertTrue(result.issues.joinToString(), result.ok)
         assertTrue("En az 55 etkinlik beklenir", result.activities.size >= 55)
-        assertEquals(2, result.rev)
+        assertEquals(3, result.rev)
         assertTrue(result.activities.any { it.context != null })
         assertTrue(result.activities.all { it.visualKey != null })
         // Ruh haline özgü yorumlar: her etkinlik en az bir moodNote içermeli.
@@ -317,5 +317,83 @@ class CatalogImportTest {
             result.activities.all { it.moodNotes.isNotEmpty() }
         )
         assertTrue(result.activities.all { !it.evidence.isNullOrBlank() })
+        // Görsel haritası: yerleşikler dahil tüm etkinlikler için https adres
+        assertTrue("Görsel haritası boş", result.images.size >= 100)
+        assertTrue(result.images.values.all { it.startsWith("https://") })
+        assertTrue(result.images.containsKey("a1"))
+    }
+
+    @Test
+    fun `images map applies to built in and external activities`() {
+        val json = """
+            {
+              "rev": 3,
+              "images": {
+                "a1": "https://example.com/a1.png",
+                "rt-z": "https://example.com/rt-z.png"
+              },
+              "activities": [
+                {"id":"rt-z","title":"Z","domain":"dil","ages":[2],"steps":["a"]}
+              ]
+            }
+        """.trimIndent()
+
+        val result = CatalogImport.decode(json)
+        assertTrue(result.issues.joinToString(), result.ok)
+        assertEquals("https://example.com/a1.png", result.images["a1"])
+
+        val registry = com.ekransizcocuk.data.ActivityRegistryBuilder.build(
+            builtIn = Catalog.activities,
+            external = result.activities,
+            images = result.images
+        )
+        assertEquals("https://example.com/a1.png", registry.find("a1")?.imageUrl)
+        assertEquals("https://example.com/rt-z.png", registry.find("rt-z")?.imageUrl)
+        assertNull(registry.find("a2")?.imageUrl)
+    }
+
+    @Test
+    fun `non https image url is rejected with a warning`() {
+        val json = """
+            {"images":{"a1":"http://example.com/a1.png"},"activities":[
+              {"id":"ext-i","title":"I","domain":"dil","ages":[2],"steps":["a"]}]}
+        """.trimIndent()
+
+        val result = CatalogImport.decode(json)
+        assertTrue(result.ok)
+        assertTrue(result.images.isEmpty())
+        assertTrue(result.issues.any { it.message.contains("https") })
+    }
+
+    @Test
+    fun `every bundled cover maps to a real activity`() {
+        val builtinIds = Catalog.activities.map { it.id }.toSet()
+        val file = listOf(
+            java.io.File("catalog/uzak-katalog.json"),
+            java.io.File("../catalog/uzak-katalog.json")
+        ).firstOrNull { it.exists() }
+        val remoteIds = file?.let {
+            CatalogImport.decode(it.readText()).activities.map { a -> a.id }.toSet()
+        } ?: emptySet()
+
+        com.ekransizcocuk.data.ActivityImages.mappedIds.forEach { id ->
+            assertTrue(
+                "Görsel eşlemesi bilinmeyen etkinliğe bağlı: $id",
+                id in builtinIds || id in remoteIds
+            )
+        }
+    }
+
+    @Test
+    fun `local cover is stored and survives a new view model`() {
+        vm.openActivity("a1")
+        vm.setLocalCover("a1", "a1.jpg")
+        assertEquals("a1.jpg", vm.localCoverName("a1"))
+
+        val restored = AppViewModel(store)
+        assertEquals("a1.jpg", restored.localCoverName("a1"))
+
+        vm.removeLocalCover("a1")
+        assertNull(vm.localCoverName("a1"))
     }
 }

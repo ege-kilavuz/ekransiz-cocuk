@@ -50,6 +50,7 @@ import com.ekransizcocuk.ui.AppViewModel
 import com.ekransizcocuk.ui.SyncState
 import com.ekransizcocuk.ui.components.ActivityCard
 import com.ekransizcocuk.ui.components.ContentPadding
+import com.ekransizcocuk.ui.components.rememberActivityCover
 import com.ekransizcocuk.ui.components.EmptyCard
 import com.ekransizcocuk.ui.components.InfoCard
 import com.ekransizcocuk.ui.components.PrimaryButton
@@ -245,7 +246,8 @@ fun CatalogSourceScreen(vm: AppViewModel) {
                         playCount = vm.playCount(activity.id),
                         playedToday = vm.playedToday(activity.id),
                         onOpen = { vm.openActivity(activity.id) },
-                        onFavorite = { vm.toggleFavorite(activity.id) }
+                        onFavorite = { vm.toggleFavorite(activity.id) },
+                        localCoverPath = rememberActivityCover(vm, activity.id)
                     )
                 }
             }

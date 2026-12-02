@@ -65,7 +65,11 @@ içinde (ya da “⟳ Güncelle” ile hemen) yeni içeriği alır.
       "evidence": "CDC Milestones 4 yaş"
     }
   ],
-  "hiddenIds": ["a5"]
+  "hiddenIds": ["a5"],
+  "images": {
+    "a1": "https://raw.githubusercontent.com/ege-kilavuz/ekransiz-cocuk-assets/main/covers/a1.png",
+    "ext-kagit-kopru": "https://.../covers/ext-kagit-kopru.png"
+  }
 }
 ```
 
@@ -88,6 +92,8 @@ içinde (ya da “⟳ Güncelle” ile hemen) yeni içeriği alır.
 | `visual` | Hayır | Çizim sahnesi: `water`, `blocks`, `ball`, `light`, `mirror`, `paper`, `bubbles`, `tape`, `pillow`, `jar`, `peg`, `string`, `cloth`, `nature`, `talk`, `puzzle`, `sprout`. |
 | `moodNotes` | Hayır | Ruh haline özgü yorum: `{"hircin": "Öfke anında…", "enerjik": "…"}`. Uygulama, ana ekranda seçilen ruh haline göre ilgili notu detayda gösterir. |
 | `evidence` | Hayır | Dayanak etiketi (ör. `CDC Milestones 18 ay · WHO 0-5 yaş`). Detayda “📚 Dayanak” satırı olarak görünür. |
+| `image` | Hayır | Etkinliğe özel kapak görseli (yalnızca `https://`). |
+| `images` (kök) | Hayır | Etkinlik kimliği → görsel adresi haritası. **Yerleşik etkinliklere de** görsel bağlar; dosyayı 119 kayıt için tek tek doldurmaktan kolaydır. |
 
 ### Kurallar
 
@@ -160,3 +166,19 @@ sorunları gösterir. Örnek mesajlar:
 - `#3 — “title” (başlık) zorunlu.` → kayıt atlanır.
 - `#5 — Malzeme tanınmadı: “pamuk”, atlandı.` → etkinlik yüklenir, malzeme yok sayılır.
 - `“dup” kimliği tekrar ediyor, atlandı.` → ilk kayıt korunur.
+
+
+---
+
+## 8. Görseller
+
+Kapak görselleri ayrı bir **public** depoda durur (gist ikili dosya tutamaz):
+
+`https://raw.githubusercontent.com/ege-kilavuz/ekransiz-cocuk-assets/main/covers/<etkinlik-id>.png`
+
+- Her etkinlik kimliği için 600×600 PNG
+- `images` haritası katalogda tanımlıdır; uygulama kartta ve detayda bu görseli yükler
+- Yükleme başarısız olursa (çevrimdışı) yerleşik Canvas çizimine döner
+- Kullanıcı cihazdan kendi fotoğrafını eklerse **o öncelik alır** (yalnızca o cihazda)
+
+Görsel değiştirmek için aynı adla dosyayı güncellemek yeterlidir; 6 saat içinde yansır.

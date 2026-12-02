@@ -35,9 +35,11 @@ import com.ekransizcocuk.ui.ActivitySort
 import com.ekransizcocuk.ui.AppViewModel
 import com.ekransizcocuk.ui.QuickFilter
 import com.ekransizcocuk.ui.components.ActivityArt
+import com.ekransizcocuk.ui.components.ActivityCover
 import com.ekransizcocuk.ui.components.ActivityCard
 import com.ekransizcocuk.ui.components.AgePicker
 import com.ekransizcocuk.ui.components.ContentPadding
+import com.ekransizcocuk.ui.components.rememberActivityCover
 import com.ekransizcocuk.ui.components.EmptyCard
 import com.ekransizcocuk.ui.components.GhostButton
 import com.ekransizcocuk.ui.components.InfoCard
@@ -251,6 +253,7 @@ fun ActivitiesScreen(vm: AppViewModel) {
                             playedToday = vm.playedToday(activity.id),
                             onOpen = { vm.openActivity(activity.id) },
                             onFavorite = { vm.toggleFavorite(activity.id) },
+                        localCoverPath = rememberActivityCover(vm, activity.id),
                             modifier = Modifier.weight(1f)
                         )
                     }
@@ -388,6 +391,7 @@ private fun GalleryCard(
     playedToday: Boolean,
     onOpen: () -> Unit,
     onFavorite: () -> Unit,
+    localCoverPath: String? = null,
     modifier: Modifier = Modifier
 ) {
     val extra = LocalExtraColors.current
@@ -406,8 +410,9 @@ private fun GalleryCard(
                     .fillMaxWidth()
                     .height(104.dp)
             ) {
-                ActivityArt(
+                ActivityCover(
                     activity = activity,
+                    localCoverPath = localCoverPath,
                     modifier = Modifier.fillMaxSize(),
                     corner = 0.dp
                 )

@@ -111,6 +111,19 @@ katalog, şablon. Bir adres girildiğinde otomatik güncelleme durur ve o kaynak
 
 ---
 
+## 5. Etkinlik görselleri (uzaktan)
+
+Her etkinliğin bir kapak görseli var. Görseller uygulamaya gömülü değil; **public bir
+depodan** yüklenir:
+
+`https://raw.githubusercontent.com/ege-kilavuz/ekransiz-cocuk-assets/main/covers/<id>.png`
+
+- Katalogdaki `images` haritası 119 etkinlik kimliğini görsele bağlar (yerleşikler dahil)
+- Kart ve detay ekranı görseli indirir; başarısızsa Canvas çizimine döner
+- **Kullanıcı fotoğrafı:** detay ekranında “🖼 Kendi fotoğrafımı ekle” ile cihazdan
+  fotoğraf seçilir, 1400 px'e küçültülüp JPEG olarak saklanır ve o cihazda öncelik alır
+- Görseli değiştirmek için aynı adla dosyayı güncellemek yeterli (6 saat içinde yansır)
+
 ## 5. Görselleştirme
 
 - **Canvas çizimleri:** her etkinliğin malzemesine/gelişim alanına göre çizilen 17 sahne
