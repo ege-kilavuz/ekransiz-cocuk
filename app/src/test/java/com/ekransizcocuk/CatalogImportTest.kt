@@ -308,7 +308,7 @@ class CatalogImportTest {
 
         assertTrue(result.issues.joinToString(), result.ok)
         assertTrue("En az 55 etkinlik beklenir", result.activities.size >= 55)
-        assertEquals(3, result.rev)
+        assertEquals(4, result.rev)
         assertTrue(result.activities.any { it.context != null })
         assertTrue(result.activities.all { it.visualKey != null })
         // Ruh haline özgü yorumlar: her etkinlik en az bir moodNote içermeli.
@@ -321,6 +321,10 @@ class CatalogImportTest {
         assertTrue("Görsel haritası boş", result.images.size >= 100)
         assertTrue(result.images.values.all { it.startsWith("https://") })
         assertTrue(result.images.containsKey("a1"))
+        // 4 panelli adım görselleri
+        assertTrue("stepImages boş", result.stepImages.size >= 100)
+        assertTrue(result.stepImages.values.all { it.startsWith("https://") })
+        assertTrue(result.stepImages.containsKey("a1"))
     }
 
     @Test

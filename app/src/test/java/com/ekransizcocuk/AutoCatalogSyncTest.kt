@@ -278,6 +278,21 @@ class AutoCatalogSyncTest {
             }
         }
         assertEquals(200, code)
+        // adım görseli (4 panel)
+        val stepUrl = parsed.stepImages.getValue("a1")
+        val stepCode = kotlinx.coroutines.runBlocking {
+            java.net.URL(stepUrl).openConnection().let { conn ->
+                (conn as java.net.HttpURLConnection).apply {
+                    connectTimeout = 15_000
+                    readTimeout = 15_000
+                    setRequestProperty("User-Agent", "EkransizCocuk-test")
+                }
+                val code = conn.responseCode
+                conn.disconnect()
+                code
+            }
+        }
+        assertEquals(200, stepCode)
         assertTrue("Görsel çok küçük: $bytes", bytes > 2_000)
         assertTrue("İçerik tipi: $contentType", contentType?.contains("image") == true)
     }

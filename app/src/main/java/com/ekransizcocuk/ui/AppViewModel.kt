@@ -71,7 +71,8 @@ data class ExternalCatalogState(
     val hiddenIds: Set<String> = emptySet(),
     val issues: List<ImportIssue> = emptyList(),
     val format: String = "json",
-    val images: Map<String, String> = emptyMap()
+    val images: Map<String, String> = emptyMap(),
+    val stepImages: Map<String, String> = emptyMap()
 ) {
     val isEmpty: Boolean get() = activities.isEmpty()
 
@@ -212,14 +213,16 @@ class AppViewModel(
                 hiddenIds = result.hiddenIds,
                 issues = result.issues,
                 format = result.format,
-                images = result.images
+                images = result.images,
+                stepImages = result.stepImages
             )
         }
         registry = ActivityRegistryBuilder.build(
             builtIn = Catalog.activities,
             external = external.activities,
             hiddenIds = external.hiddenIds,
-            images = external.images
+            images = external.images,
+            stepImages = external.stepImages
         )
     }
 

@@ -43,6 +43,8 @@ import com.ekransizcocuk.ui.AppViewModel
 import com.ekransizcocuk.ui.components.ContentPadding
 import com.ekransizcocuk.ui.components.ActivityArt
 import com.ekransizcocuk.ui.components.ActivityHero
+import com.ekransizcocuk.ui.components.ActivitySteps
+import com.ekransizcocuk.ui.components.hasStepImage
 import com.ekransizcocuk.ui.components.deleteCoverFile
 import com.ekransizcocuk.ui.components.rememberLocalCoverPath
 import com.ekransizcocuk.ui.components.saveCoverFromUri
@@ -197,6 +199,25 @@ fun DetailScreen(vm: AppViewModel) {
                             color = extra.bilFg
                         )
                     }
+                }
+            }
+        }
+
+        if (hasStepImage(activity)) {
+            item {
+                SectionTitle("🖼 Aşama aşama", trailing = "4 adım")
+                Surface(
+                    shape = RoundedCornerShape(20.dp),
+                    color = MaterialTheme.colorScheme.surface,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    ActivitySteps(
+                        activity = activity,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(430.dp)
+                            .padding(6.dp)
+                    )
                 }
             }
         }

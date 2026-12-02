@@ -112,6 +112,8 @@ data class Activity(
     val evidence: String? = null,
     /** Uzak görsel adresi (https). Kullanıcı cihazdan fotoğraf eklerse o öncelik alır. */
     val imageUrl: String? = null,
+    /** 4 panelli, adım adım görsel adresi (https). */
+    val stepImageUrl: String? = null,
     val origin: ActivityOrigin = ActivityOrigin.BUILT_IN
 ) {
     val ageLabel: String

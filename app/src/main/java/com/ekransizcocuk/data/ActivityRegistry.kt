@@ -30,7 +30,8 @@ object ActivityRegistryBuilder {
         builtIn: List<Activity>,
         external: List<Activity>,
         hiddenIds: Set<String> = emptySet(),
-        images: Map<String, String> = emptyMap()
+        images: Map<String, String> = emptyMap(),
+        stepImages: Map<String, String> = emptyMap()
     ): ActivityRegistry {
         val externalById = external.associateBy { it.id }
         val merged = LinkedHashMap<String, Activity>(builtIn.size + external.size)
@@ -46,8 +47,12 @@ object ActivityRegistryBuilder {
             .filterNot { it.id in hiddenIds }
             .map { activity ->
                 // Katalogdaki görsel adresi, etkinliğin kendi adresi yoksa uygulanır.
-                val url = images[activity.id]
-                if (url != null && activity.imageUrl == null) activity.copy(imageUrl = url) else activity
+                val cover = images[activity.id]
+                val steps = stepImages[activity.id]
+                activity.copy(
+                    imageUrl = activity.imageUrl ?: cover,
+                    stepImageUrl = activity.stepImageUrl ?: steps
+                )
             }
 
         return ActivityRegistry(

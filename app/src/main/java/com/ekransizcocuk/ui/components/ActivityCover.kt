@@ -133,7 +133,8 @@ private fun RemoteCover(
     modifier: Modifier,
     corner: androidx.compose.ui.unit.Dp,
     emojiSize: Int,
-    maxSide: Int = 360
+    maxSide: Int = 360,
+    contentScale: ContentScale = ContentScale.Crop
 ) {
     val key = "$url@$maxSide"
     var bitmap by remember(key) { mutableStateOf(BitmapCache.get(key)) }
@@ -157,7 +158,7 @@ private fun RemoteCover(
                 bitmap = image.asImageBitmap(),
                 contentDescription = activity.title,
                 modifier = modifier,
-                contentScale = ContentScale.Crop
+                contentScale = contentScale
             )
 
             failed -> ActivityArt(
@@ -257,3 +258,43 @@ fun rememberActivityCover(vm: AppViewModel, activityId: String): String? {
     val name = vm.localCoverName(activityId)
     return rememberLocalCoverPath(activityId, name)
 }
+
+
+/**
+ * 4 panelli “adım adım” görsel: yerleşik varsa o, yoksa katalogdaki stepImages adresi.
+ * İçerik kırpılmadan (Fit) gösterilir; tüm paneller görünür.
+ */
+@Composable
+fun ActivitySteps(
+    activity: Activity,
+    modifier: Modifier = Modifier,
+    corner: androidx.compose.ui.unit.Dp = 20.dp
+) {
+    val storyboard = ActivityImages.storyboard(activity.id)
+    val url = activity.stepImageUrl
+
+    when {
+        storyboard != null -> Image(
+            painter = androidx.compose.ui.res.painterResource(storyboard),
+            contentDescription = activity.title + " adımları",
+            modifier = modifier,
+            contentScale = ContentScale.Fit
+        )
+
+        !url.isNullOrBlank() -> RemoteCover(
+            url = url,
+            activity = activity,
+            modifier = modifier,
+            corner = corner,
+            emojiSize = 0,
+            maxSide = 1200,
+            contentScale = ContentScale.Fit
+        )
+
+        else -> Box(modifier = modifier)
+    }
+}
+
+/** Adım görseli var mı? (bölümü göstermek için) */
+fun hasStepImage(activity: Activity): Boolean =
+    ActivityImages.storyboard(activity.id) != null || !activity.stepImageUrl.isNullOrBlank()

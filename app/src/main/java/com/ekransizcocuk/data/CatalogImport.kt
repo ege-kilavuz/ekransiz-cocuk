@@ -25,7 +25,9 @@ data class ImportResult(
     /** Dosyadaki "rev" alanı (varsa). Aynı rev tekrar uygulanmaz. */
     val rev: Int? = null,
     /** Etkinlik kimliği → görsel adresi (yerleşikler dahil). */
-    val images: Map<String, String> = emptyMap()
+    val images: Map<String, String> = emptyMap(),
+    /** Etkinlik kimliği → 4 panelli adım görseli adresi. */
+    val stepImages: Map<String, String> = emptyMap()
 ) {
     val ok: Boolean get() = activities.isNotEmpty() && issues.none { it.fatal }
 
@@ -96,6 +98,7 @@ object CatalogImport {
         var hidden = emptySet<String>()
         var rev: Int? = null
         val images = LinkedHashMap<String, String>()
+        val stepImages = LinkedHashMap<String, String>()
 
         when (root) {
             is JsonArray -> array = root
@@ -115,7 +118,13 @@ object CatalogImport {
                     )
                 hidden = (root.find("hiddenIds") ?: root.find("gizli")).readStrings().map { it.trim() }.toSet()
 
-                // images: { "a1": "https://.../a1.png" }
+                // images / stepImages: { "a1": "https://.../a1.png" }
+                (root.find("stepImages") as? JsonObject)?.forEach { (id, value) ->
+                    val url = (value as? JsonPrimitive)?.contentOrNull?.trim().orEmpty()
+                    if (id.isNotBlank() && url.startsWith("https://", ignoreCase = true)) {
+                        stepImages[id] = url.take(500)
+                    }
+                }
                 (root.find("images") as? JsonObject)?.forEach { (id, value) ->
                     val url = (value as? JsonPrimitive)?.contentOrNull?.trim().orEmpty()
                     when {
@@ -162,7 +171,10 @@ object CatalogImport {
             parsed += activity
         }
 
-        return ImportResult(parsed, hidden, issues, version, rev = rev, images = images)
+        return ImportResult(
+            parsed, hidden, issues, version, rev = rev,
+            images = images, stepImages = stepImages
+        )
     }
 
     private fun parseActivity(obj: JsonObject, index: Int): Pair<Activity?, List<ImportIssue>> {
