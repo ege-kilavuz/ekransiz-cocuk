@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EkransızÇocuk · Etkinlik görselleri</title>
+<style>
+ :root{--bg:#EAF4F1;--card:#fff;--ink:#12302B;--mu:#4F6E69;--teal:#0F766E;--amber:#D97706}
+ *{box-sizing:border-box}
+ body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,'Segoe UI',system-ui,sans-serif}
+ header{max-width:1180px;margin:0 auto;padding:28px 20px 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+ h1{font-size:30px;margin:0}
+ .pill{background:#D5F0EA;color:var(--teal);border-radius:99px;padding:5px 12px;font-weight:800;font-size:13px}
+ .pill.amber{background:#FDEBC8;color:#8A4B04}
+ main{max-width:1180px;margin:0 auto;padding:8px 20px 48px}
+ .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+ .card{background:var(--card);border-radius:22px;text-decoration:none;color:inherit;
+   box-shadow:0 10px 26px -20px rgba(15,70,62,.6);overflow:hidden;display:block;
+   transition:transform .15s ease, box-shadow .15s ease}
+ .card:hover{transform:translateY(-3px);box-shadow:0 18px 34px -22px rgba(15,70,62,.75)}
+ .thumb{aspect-ratio:1/1;overflow:hidden;background:#F4FAF8}
+ .thumb img{width:100%;height:100%;object-fit:contain;object-position:top center;display:block;padding:6px}
+ .meta{padding:12px 16px 16px}
+ .meta b{display:block;font-size:17px}
+ .meta span{font-size:13px;color:var(--mu)}
+ footer{max-width:1180px;margin:0 auto;padding:0 20px 40px;color:var(--mu);font-size:13px}
+ code{background:#fff;padding:2px 6px;border-radius:6px}
+</style></head>
+<body>
+<header>
+  <h1>Etkinlik görselleri</h1>
+  <span class="pill">4 aşamalı</span>
+  <span class="pill">vektör · SVG</span>
+  <span class="pill amber">EkransızÇocuk</span>
+</header>
+<main><div class="grid">
+      <a class="card" href="sunger-su-aktarma-asamalar.svg" target="_blank" rel="noopener">
+        <div class="thumb"><img src="sunger-su-aktarma-asamalar.svg" alt="Süngerle Su Aktarma" loading="lazy"></div>
+        <div class="meta"><b>Süngerle Su Aktarma</b><span>13-24 ay · Motor ve duyusal · Hırçın</span></div>
+      </a>
+      <a class="card" href="ayna-ce-ee-asamalar.svg" target="_blank" rel="noopener">
+        <div class="thumb"><img src="ayna-ce-ee-asamalar.svg" alt="Ayna Karşısında Ce-ee" loading="lazy"></div>
+        <div class="meta"><b>Ayna Karşısında Ce-ee</b><span>6-12 ay · Dil ve ortak dikkat · Sıkılmış</span></div>
+      </a>
+      <a class="card" href="blok-kulesi-asamalar.svg" target="_blank" rel="noopener">
+        <div class="thumb"><img src="blok-kulesi-asamalar.svg" alt="Blok Kulesi ve Yıkma" loading="lazy"></div>
+        <div class="meta"><b>Blok Kulesi ve Yıkma</b><span>6-12 ay · Bilişsel · Enerjik</span></div>
+      </a>
+      <a class="card" href="kasik-terazisi-asamalar.svg" target="_blank" rel="noopener">
+        <div class="thumb"><img src="kasik-terazisi-asamalar.svg" alt="Mutfakta Kaşık Terazisi" loading="lazy"></div>
+        <div class="meta"><b>Mutfakta Kaşık Terazisi</b><span>2-3 yaş · Bilişsel · Sıkılmış</span></div>
+      </a>
+      <a class="card" href="renkli-su-sisesi-asamalar.svg" target="_blank" rel="noopener">
+        <div class="thumb"><img src="renkli-su-sisesi-asamalar.svg" alt="Renkli Su Şişesi" loading="lazy"></div>
+        <div class="meta"><b>Renkli Su Şişesi</b><span>2-3 yaş · Bilişsel · Hırçın</span></div>
+      </a>
+      <a class="card" href="fener-golge-asamalar.svg" target="_blank" rel="noopener">
+        <div class="thumb"><img src="fener-golge-asamalar.svg" alt="El Feneriyle Gölge Avı" loading="lazy"></div>
+        <div class="meta"><b>El Feneriyle Gölge Avı</b><span>2-3 yaş · Bilişsel · Sıkılmış</span></div>
+      </a></div></main>
+<footer>Kartlara tıklayınca görselin büyük hâli açılır. Dosyalar <code>docs/gorseller/</code> altında;
+uygulamada kapak, sunumda veya baskıda bozulmadan kullanılabilir.</footer>
+</body></html>

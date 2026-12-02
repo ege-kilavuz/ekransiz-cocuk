@@ -1,0 +1,300 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="1300" viewBox="0 0 1160 1300">
+<defs><clipPath id="panelClip"><rect width="550" height="550" rx="30"/></clipPath></defs>
+<rect width="1160" height="1300" fill="#EAF4F1"/>
+<text x="25" y="58" font-family="Nunito, Segoe UI, sans-serif" font-size="40" font-weight="800" fill="#12302B">Mutfakta Kaşık Terazisi</text>
+<text x="25" y="94" font-family="Nunito, Segoe UI, sans-serif" font-size="22" font-weight="600" fill="#4F6E69">2-3 yaş · Bilişsel · Hazırlık 1 dk · 4 aşama</text>
+<rect x="25" y="108" width="120" height="6" rx="3" fill="#D97706"/>
+<g transform="translate(20,130)">
+<rect width="550" height="550" rx="30" fill="#FFFFFF"/>
+<rect x="1.5" y="1.5" width="547" height="547" rx="29" fill="none" stroke="#D5F0EA" stroke-width="3"/>
+<g clip-path="url(#panelClip)">
+<rect x="0" y="0" width="550" height="550" rx="30" fill="#FDEBC8" opacity="0.35"/>
+<rect x="116.0" y="344.0" width="26.0" height="72.0" rx="13.0" fill="#0F766E"/>
+<rect x="158.0" y="344.0" width="26.0" height="72.0" rx="13.0" fill="#0F766E"/>
+<ellipse cx="129.0" cy="420.0" rx="15.0" ry="9.0" fill="#D79A6C"/>
+<ellipse cx="171.0" cy="420.0" rx="15.0" ry="9.0" fill="#D79A6C"/>
+<rect x="96.0" y="232.0" width="108.0" height="118.0" rx="26.0" fill="#0F766E"/>
+<rect x="140.0" y="218.0" width="20.0" height="16.0" fill="#D79A6C"/>
+<circle cx="150.0" cy="182.0" r="42.0" fill="#E8B48A"/>
+<path d="M 108.0 178.0 a 42.0 42.0 0 0 1 84.0 0 q -6.0 -16.0 -42.0 -14.0 q -36.0 -2.0 -42.0 14.0 z" fill="#3B2A22"/>
+<circle cx="139.0" cy="184.0" r="3.6" fill="#12302B"/>
+<circle cx="161.0" cy="184.0" r="3.6" fill="#12302B"/>
+<path d="M 139.0 200.0 q 11.0 11.0 22.0 0" stroke="#12302B" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+<circle cx="126.0" cy="194.0" r="5.0" fill="#E89B8A" opacity="0.45"/>
+<circle cx="174.0" cy="194.0" r="5.0" fill="#E89B8A" opacity="0.45"/>
+<rect x="374.8" y="349.3" width="19.2" height="53.3" rx="9.6" fill="#D97706"/>
+<rect x="405.9" y="349.3" width="19.2" height="53.3" rx="9.6" fill="#D97706"/>
+<ellipse cx="384.5" cy="407.1" rx="11.1" ry="6.7" fill="#D79A6C"/>
+<ellipse cx="415.5" cy="407.1" rx="11.1" ry="6.7" fill="#D79A6C"/>
+<rect x="360.0" y="268.0" width="79.9" height="87.3" rx="19.2" fill="#D97706"/>
+<rect x="392.6" y="256.1" width="14.8" height="11.8" fill="#D79A6C"/>
+<circle cx="400.0" cy="231.0" r="31.1" fill="#E8B48A"/>
+<path d="M 368.9 228.0 a 31.1 31.1 0 0 1 62.2 0 q -4.4 -11.8 -31.1 -10.4 q -26.6 -1.5 -31.1 10.4 z" fill="#4A2F1E"/>
+<circle cx="391.9" cy="232.5" r="2.7" fill="#12302B"/>
+<circle cx="408.1" cy="232.5" r="2.7" fill="#12302B"/>
+<path d="M 391.9 244.3 q 8.1 8.1 16.3 0" stroke="#12302B" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<circle cx="382.2" cy="239.9" r="3.7" fill="#E89B8A" opacity="0.45"/>
+<circle cx="417.8" cy="239.9" r="3.7" fill="#E89B8A" opacity="0.45"/>
+<ellipse cx="275" cy="424" rx="205" ry="16" fill="#12302B" opacity="0.07"/>
+<rect x="80" y="352" width="390" height="62" rx="16" fill="#F0E2CC"/>
+<rect x="80" y="352" width="390" height="12" rx="6" fill="#DCC7A8"/>
+<path d="M 186 300.0 L 290 300.0 L 276 352.0 Q 238 362.0 200 352.0 Z" fill="#FFFFFF" stroke="#4F6E69" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="238" cy="300.0" rx="52" ry="10" fill="#FFFFFF" stroke="#4F6E69" stroke-width="3"/>
+<ellipse cx="204" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="215" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="226" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="237" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="248" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="259" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="270" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="204" cy="314.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="215" cy="314.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="226" cy="314.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="237" cy="314.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="248" cy="314.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="259" cy="314.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="270" cy="314.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="204" cy="324.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="215" cy="324.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="226" cy="324.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="237" cy="324.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="248" cy="324.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="259" cy="324.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="270" cy="324.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<path d="M 310 300.0 L 414 300.0 L 400 352.0 Q 362 362.0 324 352.0 Z" fill="#FFFFFF" stroke="#4F6E69" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="362" cy="300.0" rx="52" ry="10" fill="#FFFFFF" stroke="#4F6E69" stroke-width="3"/>
+<ellipse cx="328" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="339" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="350" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="361" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="372" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<path d="M 196.0 268.0 Q 223.0 305.0 250.0 306.0" stroke="#0F766E" stroke-width="17.0" fill="none" stroke-linecap="round"/>
+<circle cx="250.0" cy="306.0" r="10.0" fill="#E8B48A"/>
+</g>
+<circle cx="70" cy="70" r="28" fill="#0F766E"/>
+<text x="70" y="81" text-anchor="middle" font-family="Nunito, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#FFFFFF">1</text>
+<text x="275" y="518" text-anchor="middle" font-family="Nunito, Segoe UI, sans-serif" font-size="24" font-weight="600" fill="#4F6E69">İki kase hazırlanır</text>
+</g>
+<g transform="translate(590,130)">
+<rect width="550" height="550" rx="30" fill="#FFFFFF"/>
+<rect x="1.5" y="1.5" width="547" height="547" rx="29" fill="none" stroke="#D5F0EA" stroke-width="3"/>
+<g clip-path="url(#panelClip)">
+<rect x="0" y="0" width="550" height="550" rx="30" fill="#FDEBC8" opacity="0.35"/>
+<rect x="116.0" y="344.0" width="26.0" height="72.0" rx="13.0" fill="#0F766E"/>
+<rect x="158.0" y="344.0" width="26.0" height="72.0" rx="13.0" fill="#0F766E"/>
+<ellipse cx="129.0" cy="420.0" rx="15.0" ry="9.0" fill="#D79A6C"/>
+<ellipse cx="171.0" cy="420.0" rx="15.0" ry="9.0" fill="#D79A6C"/>
+<rect x="96.0" y="232.0" width="108.0" height="118.0" rx="26.0" fill="#0F766E"/>
+<rect x="140.0" y="218.0" width="20.0" height="16.0" fill="#D79A6C"/>
+<circle cx="150.0" cy="182.0" r="42.0" fill="#E8B48A"/>
+<path d="M 108.0 178.0 a 42.0 42.0 0 0 1 84.0 0 q -6.0 -16.0 -42.0 -14.0 q -36.0 -2.0 -42.0 14.0 z" fill="#3B2A22"/>
+<circle cx="139.0" cy="184.0" r="3.6" fill="#12302B"/>
+<circle cx="161.0" cy="184.0" r="3.6" fill="#12302B"/>
+<path d="M 139.0 200.0 q 11.0 11.0 22.0 0" stroke="#12302B" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+<circle cx="126.0" cy="194.0" r="5.0" fill="#E89B8A" opacity="0.45"/>
+<circle cx="174.0" cy="194.0" r="5.0" fill="#E89B8A" opacity="0.45"/>
+<rect x="374.8" y="349.3" width="19.2" height="53.3" rx="9.6" fill="#D97706"/>
+<rect x="405.9" y="349.3" width="19.2" height="53.3" rx="9.6" fill="#D97706"/>
+<ellipse cx="384.5" cy="407.1" rx="11.1" ry="6.7" fill="#D79A6C"/>
+<ellipse cx="415.5" cy="407.1" rx="11.1" ry="6.7" fill="#D79A6C"/>
+<rect x="360.0" y="268.0" width="79.9" height="87.3" rx="19.2" fill="#D97706"/>
+<rect x="392.6" y="256.1" width="14.8" height="11.8" fill="#D79A6C"/>
+<circle cx="400.0" cy="231.0" r="31.1" fill="#E8B48A"/>
+<path d="M 368.9 228.0 a 31.1 31.1 0 0 1 62.2 0 q -4.4 -11.8 -31.1 -10.4 q -26.6 -1.5 -31.1 10.4 z" fill="#4A2F1E"/>
+<circle cx="391.9" cy="232.5" r="2.7" fill="#12302B"/>
+<circle cx="408.1" cy="232.5" r="2.7" fill="#12302B"/>
+<path d="M 391.9 244.3 q 8.1 8.1 16.3 0" stroke="#12302B" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<circle cx="382.2" cy="239.9" r="3.7" fill="#E89B8A" opacity="0.45"/>
+<circle cx="417.8" cy="239.9" r="3.7" fill="#E89B8A" opacity="0.45"/>
+<ellipse cx="275" cy="424" rx="205" ry="16" fill="#12302B" opacity="0.07"/>
+<rect x="80" y="352" width="390" height="62" rx="16" fill="#F0E2CC"/>
+<rect x="80" y="352" width="390" height="12" rx="6" fill="#DCC7A8"/>
+<path d="M 186 300.0 L 290 300.0 L 276 352.0 Q 238 362.0 200 352.0 Z" fill="#FFFFFF" stroke="#4F6E69" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="238" cy="300.0" rx="52" ry="10" fill="#FFFFFF" stroke="#4F6E69" stroke-width="3"/>
+<ellipse cx="204" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="215" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="226" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="237" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="248" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="259" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="270" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="204" cy="314.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="215" cy="314.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="226" cy="314.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="237" cy="314.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="248" cy="314.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="259" cy="314.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="270" cy="314.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="204" cy="324.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="215" cy="324.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="226" cy="324.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="237" cy="324.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="248" cy="324.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="259" cy="324.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="270" cy="324.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<path d="M 310 300.0 L 414 300.0 L 400 352.0 Q 362 362.0 324 352.0 Z" fill="#FFFFFF" stroke="#4F6E69" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="362" cy="300.0" rx="52" ry="10" fill="#FFFFFF" stroke="#4F6E69" stroke-width="3"/>
+<ellipse cx="328" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="339" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="350" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="361" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="372" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<g transform="rotate(-32 300 300)"><rect x="296.0" y="262.0" width="8.0" height="70.0" rx="4.0" fill="#F0E2CC"/><ellipse cx="300" cy="258.0" rx="17.0" ry="12.0" fill="#F0E2CC" stroke="#DCC7A8" stroke-width="2"/></g>
+<path d="M 372.0 300.0 Q 339.0 307.3 306.0 288.0" stroke="#D97706" stroke-width="12.6" fill="none" stroke-linecap="round"/>
+<circle cx="306.0" cy="288.0" r="7.4" fill="#E8B48A"/>
+</g>
+<circle cx="70" cy="70" r="28" fill="#0F766E"/>
+<text x="70" y="81" text-anchor="middle" font-family="Nunito, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#FFFFFF">2</text>
+<text x="275" y="518" text-anchor="middle" font-family="Nunito, Segoe UI, sans-serif" font-size="24" font-weight="600" fill="#4F6E69">Kaşıkla alınır</text>
+</g>
+<g transform="translate(20,700)">
+<rect width="550" height="550" rx="30" fill="#FFFFFF"/>
+<rect x="1.5" y="1.5" width="547" height="547" rx="29" fill="none" stroke="#D5F0EA" stroke-width="3"/>
+<g clip-path="url(#panelClip)">
+<rect x="0" y="0" width="550" height="550" rx="30" fill="#FDEBC8" opacity="0.35"/>
+<rect x="116.0" y="344.0" width="26.0" height="72.0" rx="13.0" fill="#0F766E"/>
+<rect x="158.0" y="344.0" width="26.0" height="72.0" rx="13.0" fill="#0F766E"/>
+<ellipse cx="129.0" cy="420.0" rx="15.0" ry="9.0" fill="#D79A6C"/>
+<ellipse cx="171.0" cy="420.0" rx="15.0" ry="9.0" fill="#D79A6C"/>
+<rect x="96.0" y="232.0" width="108.0" height="118.0" rx="26.0" fill="#0F766E"/>
+<rect x="140.0" y="218.0" width="20.0" height="16.0" fill="#D79A6C"/>
+<circle cx="150.0" cy="182.0" r="42.0" fill="#E8B48A"/>
+<path d="M 108.0 178.0 a 42.0 42.0 0 0 1 84.0 0 q -6.0 -16.0 -42.0 -14.0 q -36.0 -2.0 -42.0 14.0 z" fill="#3B2A22"/>
+<circle cx="139.0" cy="184.0" r="3.6" fill="#12302B"/>
+<circle cx="161.0" cy="184.0" r="3.6" fill="#12302B"/>
+<path d="M 139.0 200.0 q 11.0 11.0 22.0 0" stroke="#12302B" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+<circle cx="126.0" cy="194.0" r="5.0" fill="#E89B8A" opacity="0.45"/>
+<circle cx="174.0" cy="194.0" r="5.0" fill="#E89B8A" opacity="0.45"/>
+<rect x="374.8" y="349.3" width="19.2" height="53.3" rx="9.6" fill="#D97706"/>
+<rect x="405.9" y="349.3" width="19.2" height="53.3" rx="9.6" fill="#D97706"/>
+<ellipse cx="384.5" cy="407.1" rx="11.1" ry="6.7" fill="#D79A6C"/>
+<ellipse cx="415.5" cy="407.1" rx="11.1" ry="6.7" fill="#D79A6C"/>
+<rect x="360.0" y="268.0" width="79.9" height="87.3" rx="19.2" fill="#D97706"/>
+<rect x="392.6" y="256.1" width="14.8" height="11.8" fill="#D79A6C"/>
+<circle cx="400.0" cy="231.0" r="31.1" fill="#E8B48A"/>
+<path d="M 368.9 228.0 a 31.1 31.1 0 0 1 62.2 0 q -4.4 -11.8 -31.1 -10.4 q -26.6 -1.5 -31.1 10.4 z" fill="#4A2F1E"/>
+<circle cx="391.9" cy="232.5" r="2.7" fill="#12302B"/>
+<circle cx="408.1" cy="232.5" r="2.7" fill="#12302B"/>
+<path d="M 391.9 244.3 q 8.1 8.1 16.3 0" stroke="#12302B" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<circle cx="382.2" cy="239.9" r="3.7" fill="#E89B8A" opacity="0.45"/>
+<circle cx="417.8" cy="239.9" r="3.7" fill="#E89B8A" opacity="0.45"/>
+<ellipse cx="275" cy="424" rx="205" ry="16" fill="#12302B" opacity="0.07"/>
+<rect x="80" y="352" width="390" height="62" rx="16" fill="#F0E2CC"/>
+<rect x="80" y="352" width="390" height="12" rx="6" fill="#DCC7A8"/>
+<path d="M 186 300.0 L 290 300.0 L 276 352.0 Q 238 362.0 200 352.0 Z" fill="#FFFFFF" stroke="#4F6E69" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="238" cy="300.0" rx="52" ry="10" fill="#FFFFFF" stroke="#4F6E69" stroke-width="3"/>
+<ellipse cx="204" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="215" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="226" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="237" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="248" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="259" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="270" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="204" cy="314.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="215" cy="314.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="226" cy="314.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="237" cy="314.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="248" cy="314.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="259" cy="314.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="270" cy="314.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<path d="M 310 300.0 L 414 300.0 L 400 352.0 Q 362 362.0 324 352.0 Z" fill="#FFFFFF" stroke="#4F6E69" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="362" cy="300.0" rx="52" ry="10" fill="#FFFFFF" stroke="#4F6E69" stroke-width="3"/>
+<ellipse cx="328" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="339" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="350" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="361" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="372" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="383" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="394" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="328" cy="314.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="339" cy="314.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="350" cy="314.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="361" cy="314.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="372" cy="314.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<g transform="rotate(12 362 296)"><rect x="358.0" y="258.0" width="8.0" height="70.0" rx="4.0" fill="#F0E2CC"/><ellipse cx="362" cy="254.0" rx="17.0" ry="12.0" fill="#F0E2CC" stroke="#DCC7A8" stroke-width="2"/></g>
+<ellipse cx="344" cy="282" rx="4" ry="3" fill="#C98B4B"/>
+<ellipse cx="351" cy="278" rx="4" ry="3" fill="#C98B4B"/>
+<ellipse cx="358" cy="274" rx="4" ry="3" fill="#C98B4B"/>
+<ellipse cx="365" cy="282" rx="4" ry="3" fill="#C98B4B"/>
+<ellipse cx="372" cy="278" rx="4" ry="3" fill="#C98B4B"/>
+<path d="M 372.0 300.0 Q 369.0 309.3 366.0 292.0" stroke="#D97706" stroke-width="12.6" fill="none" stroke-linecap="round"/>
+<circle cx="366.0" cy="292.0" r="7.4" fill="#E8B48A"/>
+</g>
+<circle cx="70" cy="70" r="28" fill="#0F766E"/>
+<text x="70" y="81" text-anchor="middle" font-family="Nunito, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#FFFFFF">3</text>
+<text x="275" y="518" text-anchor="middle" font-family="Nunito, Segoe UI, sans-serif" font-size="24" font-weight="600" fill="#4F6E69">Boş kaseye dökülür</text>
+</g>
+<g transform="translate(590,700)">
+<rect width="550" height="550" rx="30" fill="#FFFFFF"/>
+<rect x="1.5" y="1.5" width="547" height="547" rx="29" fill="none" stroke="#D5F0EA" stroke-width="3"/>
+<g clip-path="url(#panelClip)">
+<rect x="0" y="0" width="550" height="550" rx="30" fill="#FDEBC8" opacity="0.35"/>
+<rect x="116.0" y="344.0" width="26.0" height="72.0" rx="13.0" fill="#0F766E"/>
+<rect x="158.0" y="344.0" width="26.0" height="72.0" rx="13.0" fill="#0F766E"/>
+<ellipse cx="129.0" cy="420.0" rx="15.0" ry="9.0" fill="#D79A6C"/>
+<ellipse cx="171.0" cy="420.0" rx="15.0" ry="9.0" fill="#D79A6C"/>
+<rect x="96.0" y="232.0" width="108.0" height="118.0" rx="26.0" fill="#0F766E"/>
+<rect x="140.0" y="218.0" width="20.0" height="16.0" fill="#D79A6C"/>
+<circle cx="150.0" cy="182.0" r="42.0" fill="#E8B48A"/>
+<path d="M 108.0 178.0 a 42.0 42.0 0 0 1 84.0 0 q -6.0 -16.0 -42.0 -14.0 q -36.0 -2.0 -42.0 14.0 z" fill="#3B2A22"/>
+<path d="M 134.0 184.0 q 5.0 -6.0 10.0 0" stroke="#12302B" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+<path d="M 156.0 184.0 q 5.0 -6.0 10.0 0" stroke="#12302B" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+<path d="M 139.0 200.0 q 11.0 11.0 22.0 0" stroke="#12302B" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+<circle cx="126.0" cy="194.0" r="5.0" fill="#E89B8A" opacity="0.45"/>
+<circle cx="174.0" cy="194.0" r="5.0" fill="#E89B8A" opacity="0.45"/>
+<rect x="374.8" y="349.3" width="19.2" height="53.3" rx="9.6" fill="#D97706"/>
+<rect x="405.9" y="349.3" width="19.2" height="53.3" rx="9.6" fill="#D97706"/>
+<ellipse cx="384.5" cy="407.1" rx="11.1" ry="6.7" fill="#D79A6C"/>
+<ellipse cx="415.5" cy="407.1" rx="11.1" ry="6.7" fill="#D79A6C"/>
+<rect x="360.0" y="268.0" width="79.9" height="87.3" rx="19.2" fill="#D97706"/>
+<rect x="392.6" y="256.1" width="14.8" height="11.8" fill="#D79A6C"/>
+<circle cx="400.0" cy="231.0" r="31.1" fill="#E8B48A"/>
+<path d="M 368.9 228.0 a 31.1 31.1 0 0 1 62.2 0 q -4.4 -11.8 -31.1 -10.4 q -26.6 -1.5 -31.1 10.4 z" fill="#4A2F1E"/>
+<path d="M 388.2 232.5 q 3.7 -4.4 7.4 0" stroke="#12302B" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<path d="M 404.4 232.5 q 3.7 -4.4 7.4 0" stroke="#12302B" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<path d="M 391.9 244.3 q 8.1 8.1 16.3 0" stroke="#12302B" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<circle cx="382.2" cy="239.9" r="3.7" fill="#E89B8A" opacity="0.45"/>
+<circle cx="417.8" cy="239.9" r="3.7" fill="#E89B8A" opacity="0.45"/>
+<ellipse cx="275" cy="424" rx="205" ry="16" fill="#12302B" opacity="0.07"/>
+<rect x="80" y="352" width="390" height="62" rx="16" fill="#F0E2CC"/>
+<rect x="80" y="352" width="390" height="12" rx="6" fill="#DCC7A8"/>
+<path d="M 186 300.0 L 290 300.0 L 276 352.0 Q 238 362.0 200 352.0 Z" fill="#FFFFFF" stroke="#4F6E69" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="238" cy="300.0" rx="52" ry="10" fill="#FFFFFF" stroke="#4F6E69" stroke-width="3"/>
+<ellipse cx="204" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="215" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="226" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="237" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="248" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="259" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="270" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="204" cy="314.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="215" cy="314.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="226" cy="314.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="237" cy="314.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="248" cy="314.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="259" cy="314.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<path d="M 310 300.0 L 414 300.0 L 400 352.0 Q 362 362.0 324 352.0 Z" fill="#FFFFFF" stroke="#4F6E69" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="362" cy="300.0" rx="52" ry="10" fill="#FFFFFF" stroke="#4F6E69" stroke-width="3"/>
+<ellipse cx="328" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="339" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="350" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="361" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="372" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="383" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="394" cy="304.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="328" cy="314.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="339" cy="314.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="350" cy="314.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="361" cy="314.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="372" cy="314.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<ellipse cx="383" cy="314.0" rx="4.4" ry="3.2" fill="#C98B4B"/>
+<path d="M 426.0 300.0 Q 447.0 288.3 468.0 250.0" stroke="#D97706" stroke-width="12.6" fill="none" stroke-linecap="round"/>
+<circle cx="468.0" cy="250.0" r="7.4" fill="#E8B48A"/>
+<path d="M 300 248.8 L 303.2 256.8 L 311.2 260 L 303.2 263.2 L 300 271.2 L 296.8 263.2 L 288.8 260 L 296.8 256.8 Z" fill="#D97706"/>
+</g>
+<circle cx="70" cy="70" r="28" fill="#0F766E"/>
+<text x="70" y="81" text-anchor="middle" font-family="Nunito, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#FFFFFF">4</text>
+<text x="275" y="518" text-anchor="middle" font-family="Nunito, Segoe UI, sans-serif" font-size="24" font-weight="600" fill="#4F6E69">Ağırlıklar eşitlenir</text>
+</g>
+<text x="25" y="1285" font-family="Nunito, Segoe UI, sans-serif" font-size="19" fill="#4F6E69">EkransızÇocuk · nohut ağza götürülmesin, çocuk yakından izlenmeli.</text>
+</svg>

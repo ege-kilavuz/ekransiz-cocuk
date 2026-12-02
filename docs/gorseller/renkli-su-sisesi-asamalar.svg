@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="1300" viewBox="0 0 1160 1300">
+<defs><clipPath id="panelClip"><rect width="550" height="550" rx="30"/></clipPath></defs>
+<rect width="1160" height="1300" fill="#EAF4F1"/>
+<text x="25" y="58" font-family="Nunito, Segoe UI, sans-serif" font-size="40" font-weight="800" fill="#12302B">Renkli Su Şişesi</text>
+<text x="25" y="94" font-family="Nunito, Segoe UI, sans-serif" font-size="22" font-weight="600" fill="#4F6E69">2-3 yaş · Bilişsel · Hazırlık 3 dk · 4 aşama</text>
+<rect x="25" y="108" width="120" height="6" rx="3" fill="#D97706"/>
+<g transform="translate(20,130)">
+<rect width="550" height="550" rx="30" fill="#FFFFFF"/>
+<rect x="1.5" y="1.5" width="547" height="547" rx="29" fill="none" stroke="#D5F0EA" stroke-width="3"/>
+<g clip-path="url(#panelClip)">
+<rect x="0" y="410" width="550" height="140" fill="#D5F0EA" opacity="0.45"/>
+<ellipse cx="137.2" cy="371.6" rx="28.5" ry="15.2" fill="#0F766E"/>
+<ellipse cx="182.8" cy="371.6" rx="28.5" ry="15.2" fill="#0F766E"/>
+<rect x="108.7" y="250.0" width="102.6" height="112.1" rx="24.7" fill="#0F766E"/>
+<rect x="150.5" y="236.4" width="19.0" height="15.2" fill="#D79A6C"/>
+<circle cx="160.0" cy="202.5" r="39.9" fill="#E8B48A"/>
+<path d="M 120.1 198.7 a 39.9 39.9 0 0 1 79.8 0 q -5.7 -15.2 -39.9 -13.3 q -34.2 -1.9 -39.9 13.3 z" fill="#3B2A22"/>
+<circle cx="149.6" cy="204.4" r="3.4" fill="#12302B"/>
+<circle cx="170.4" cy="204.4" r="3.4" fill="#12302B"/>
+<path d="M 149.6 219.6 q 10.4 10.4 20.9 0" stroke="#12302B" stroke-width="3.0" fill="none" stroke-linecap="round"/>
+<circle cx="137.2" cy="213.9" r="4.8" fill="#E89B8A" opacity="0.45"/>
+<circle cx="182.8" cy="213.9" r="4.8" fill="#E89B8A" opacity="0.45"/>
+<ellipse cx="372.7" cy="374.2" rx="21.6" ry="11.5" fill="#D97706"/>
+<ellipse cx="407.3" cy="374.2" rx="21.6" ry="11.5" fill="#D97706"/>
+<rect x="351.1" y="282.0" width="77.8" height="85.0" rx="18.7" fill="#D97706"/>
+<rect x="382.8" y="270.2" width="14.4" height="11.5" fill="#D79A6C"/>
+<circle cx="390.0" cy="246.0" r="30.2" fill="#E8B48A"/>
+<path d="M 359.8 243.1 a 30.2 30.2 0 0 1 60.5 0 q -4.3 -11.5 -30.2 -10.1 q -25.9 -1.4 -30.2 10.1 z" fill="#4A2F1E"/>
+<circle cx="382.1" cy="247.4" r="2.6" fill="#12302B"/>
+<circle cx="397.9" cy="247.4" r="2.6" fill="#12302B"/>
+<path d="M 382.1 259.0 q 7.9 7.9 15.8 0" stroke="#12302B" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+<circle cx="372.7" cy="254.6" r="3.6" fill="#E89B8A" opacity="0.45"/>
+<circle cx="407.3" cy="254.6" r="3.6" fill="#E89B8A" opacity="0.45"/>
+<rect x="344.0" y="305.0" width="92" height="190" rx="26" fill="#FFFFFF" opacity="0.9" stroke="#4F6E69" stroke-width="3"/>
+<rect x="350.0" y="350.2" width="80" height="132.8" rx="20" fill="#7FD8E8"/>
+<rect x="374" y="289.0" width="32" height="20" rx="6" fill="#4F6E69"/>
+<rect x="370" y="279.0" width="40" height="14" rx="7" fill="#0F766E"/>
+<path d="M 196.0 286.0 Q 258.0 370.1 320.0 420.0" stroke="#0F766E" stroke-width="16.1" fill="none" stroke-linecap="round"/>
+<circle cx="320.0" cy="420.0" r="9.5" fill="#E8B48A"/>
+</g>
+<circle cx="70" cy="70" r="28" fill="#0F766E"/>
+<text x="70" y="81" text-anchor="middle" font-family="Nunito, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#FFFFFF">1</text>
+<text x="275" y="518" text-anchor="middle" font-family="Nunito, Segoe UI, sans-serif" font-size="24" font-weight="600" fill="#4F6E69">Şişe doldurulur</text>
+</g>
+<g transform="translate(590,130)">
+<rect width="550" height="550" rx="30" fill="#FFFFFF"/>
+<rect x="1.5" y="1.5" width="547" height="547" rx="29" fill="none" stroke="#D5F0EA" stroke-width="3"/>
+<g clip-path="url(#panelClip)">
+<rect x="0" y="410" width="550" height="140" fill="#D5F0EA" opacity="0.45"/>
+<ellipse cx="137.2" cy="371.6" rx="28.5" ry="15.2" fill="#0F766E"/>
+<ellipse cx="182.8" cy="371.6" rx="28.5" ry="15.2" fill="#0F766E"/>
+<rect x="108.7" y="250.0" width="102.6" height="112.1" rx="24.7" fill="#0F766E"/>
+<rect x="150.5" y="236.4" width="19.0" height="15.2" fill="#D79A6C"/>
+<circle cx="160.0" cy="202.5" r="39.9" fill="#E8B48A"/>
+<path d="M 120.1 198.7 a 39.9 39.9 0 0 1 79.8 0 q -5.7 -15.2 -39.9 -13.3 q -34.2 -1.9 -39.9 13.3 z" fill="#3B2A22"/>
+<circle cx="149.6" cy="204.4" r="3.4" fill="#12302B"/>
+<circle cx="170.4" cy="204.4" r="3.4" fill="#12302B"/>
+<path d="M 149.6 219.6 q 10.4 10.4 20.9 0" stroke="#12302B" stroke-width="3.0" fill="none" stroke-linecap="round"/>
+<circle cx="137.2" cy="213.9" r="4.8" fill="#E89B8A" opacity="0.45"/>
+<circle cx="182.8" cy="213.9" r="4.8" fill="#E89B8A" opacity="0.45"/>
+<ellipse cx="372.7" cy="374.2" rx="21.6" ry="11.5" fill="#D97706"/>
+<ellipse cx="407.3" cy="374.2" rx="21.6" ry="11.5" fill="#D97706"/>
+<rect x="351.1" y="282.0" width="77.8" height="85.0" rx="18.7" fill="#D97706"/>
+<rect x="382.8" y="270.2" width="14.4" height="11.5" fill="#D79A6C"/>
+<circle cx="390.0" cy="246.0" r="30.2" fill="#E8B48A"/>
+<path d="M 359.8 243.1 a 30.2 30.2 0 0 1 60.5 0 q -4.3 -11.5 -30.2 -10.1 q -25.9 -1.4 -30.2 10.1 z" fill="#4A2F1E"/>
+<circle cx="382.1" cy="247.4" r="2.6" fill="#12302B"/>
+<circle cx="397.9" cy="247.4" r="2.6" fill="#12302B"/>
+<path d="M 382.1 259.0 q 7.9 7.9 15.8 0" stroke="#12302B" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+<circle cx="372.7" cy="254.6" r="3.6" fill="#E89B8A" opacity="0.45"/>
+<circle cx="407.3" cy="254.6" r="3.6" fill="#E89B8A" opacity="0.45"/>
+<rect x="334.0" y="301.0" width="92" height="190" rx="26" fill="#FFFFFF" opacity="0.9" stroke="#4F6E69" stroke-width="3"/>
+<rect x="340.0" y="346.2" width="80" height="132.8" rx="20" fill="#7FD8E8"/>
+<rect x="364" y="285.0" width="32" height="20" rx="6" fill="#4F6E69"/>
+<rect x="360" y="275.0" width="40" height="14" rx="7" fill="#0F766E"/>
+<path d="M 442.0 382 q 12 -6 22 0" stroke="#D97706" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.8"/>
+<path d="M 442.0 396 q 12 -6 22 0" stroke="#D97706" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.8"/>
+<path d="M 442.0 410 q 12 -6 22 0" stroke="#D97706" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.8"/>
+<path d="M 372.0 330.0 Q 382.0 358.0 392.0 360.0" stroke="#D97706" stroke-width="12.2" fill="none" stroke-linecap="round"/>
+<circle cx="392.0" cy="360.0" r="7.2" fill="#E8B48A"/>
+<path d="M 330 300 q 10 -12 20 0" stroke="#0F766E" stroke-width="4" fill="none" stroke-linecap="round"/>
+</g>
+<circle cx="70" cy="70" r="28" fill="#0F766E"/>
+<text x="70" y="81" text-anchor="middle" font-family="Nunito, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#FFFFFF">2</text>
+<text x="275" y="518" text-anchor="middle" font-family="Nunito, Segoe UI, sans-serif" font-size="24" font-weight="600" fill="#4F6E69">Birlikte sallanır</text>
+</g>
+<g transform="translate(20,700)">
+<rect width="550" height="550" rx="30" fill="#FFFFFF"/>
+<rect x="1.5" y="1.5" width="547" height="547" rx="29" fill="none" stroke="#D5F0EA" stroke-width="3"/>
+<g clip-path="url(#panelClip)">
+<rect x="0" y="410" width="550" height="140" fill="#D5F0EA" opacity="0.45"/>
+<ellipse cx="137.2" cy="371.6" rx="28.5" ry="15.2" fill="#0F766E"/>
+<ellipse cx="182.8" cy="371.6" rx="28.5" ry="15.2" fill="#0F766E"/>
+<rect x="108.7" y="250.0" width="102.6" height="112.1" rx="24.7" fill="#0F766E"/>
+<rect x="150.5" y="236.4" width="19.0" height="15.2" fill="#D79A6C"/>
+<circle cx="160.0" cy="202.5" r="39.9" fill="#E8B48A"/>
+<path d="M 120.1 198.7 a 39.9 39.9 0 0 1 79.8 0 q -5.7 -15.2 -39.9 -13.3 q -34.2 -1.9 -39.9 13.3 z" fill="#3B2A22"/>
+<circle cx="149.6" cy="204.4" r="3.4" fill="#12302B"/>
+<circle cx="170.4" cy="204.4" r="3.4" fill="#12302B"/>
+<path d="M 149.6 219.6 q 10.4 10.4 20.9 0" stroke="#12302B" stroke-width="3.0" fill="none" stroke-linecap="round"/>
+<circle cx="137.2" cy="213.9" r="4.8" fill="#E89B8A" opacity="0.45"/>
+<circle cx="182.8" cy="213.9" r="4.8" fill="#E89B8A" opacity="0.45"/>
+<ellipse cx="372.7" cy="374.2" rx="21.6" ry="11.5" fill="#D97706"/>
+<ellipse cx="407.3" cy="374.2" rx="21.6" ry="11.5" fill="#D97706"/>
+<rect x="351.1" y="282.0" width="77.8" height="85.0" rx="18.7" fill="#D97706"/>
+<rect x="382.8" y="270.2" width="14.4" height="11.5" fill="#D79A6C"/>
+<circle cx="390.0" cy="246.0" r="30.2" fill="#E8B48A"/>
+<path d="M 359.8 243.1 a 30.2 30.2 0 0 1 60.5 0 q -4.3 -11.5 -30.2 -10.1 q -25.9 -1.4 -30.2 10.1 z" fill="#4A2F1E"/>
+<circle cx="382.1" cy="247.4" r="2.6" fill="#12302B"/>
+<circle cx="397.9" cy="247.4" r="2.6" fill="#12302B"/>
+<path d="M 382.1 259.0 q 7.9 7.9 15.8 0" stroke="#12302B" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+<circle cx="372.7" cy="254.6" r="3.6" fill="#E89B8A" opacity="0.45"/>
+<circle cx="407.3" cy="254.6" r="3.6" fill="#E89B8A" opacity="0.45"/>
+<rect x="314.0" y="305.0" width="92" height="190" rx="26" fill="#FFFFFF" opacity="0.9" stroke="#4F6E69" stroke-width="3"/>
+<rect x="320.0" y="358.5" width="80" height="124.5" rx="20" fill="#4FB6CC"/>
+<rect x="344" y="289.0" width="32" height="20" rx="6" fill="#4F6E69"/>
+<rect x="340" y="279.0" width="40" height="14" rx="7" fill="#0F766E"/>
+<path d="M 350 384 q 14 -10 22 0 q -14 10 -22 0" stroke="#FFFFFF" stroke-width="3" fill="none" opacity="0.7"/>
+<path d="M 372.0 330.0 Q 361.0 364.0 350.0 372.0" stroke="#D97706" stroke-width="12.2" fill="none" stroke-linecap="round"/>
+<circle cx="350.0" cy="372.0" r="7.2" fill="#E8B48A"/>
+</g>
+<circle cx="70" cy="70" r="28" fill="#0F766E"/>
+<text x="70" y="81" text-anchor="middle" font-family="Nunito, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#FFFFFF">3</text>
+<text x="275" y="518" text-anchor="middle" font-family="Nunito, Segoe UI, sans-serif" font-size="24" font-weight="600" fill="#4F6E69">Suyun dönüşü izlenir</text>
+</g>
+<g transform="translate(590,700)">
+<rect width="550" height="550" rx="30" fill="#FFFFFF"/>
+<rect x="1.5" y="1.5" width="547" height="547" rx="29" fill="none" stroke="#D5F0EA" stroke-width="3"/>
+<g clip-path="url(#panelClip)">
+<rect x="0" y="410" width="550" height="140" fill="#D5F0EA" opacity="0.45"/>
+<ellipse cx="137.2" cy="371.6" rx="28.5" ry="15.2" fill="#0F766E"/>
+<ellipse cx="182.8" cy="371.6" rx="28.5" ry="15.2" fill="#0F766E"/>
+<rect x="108.7" y="250.0" width="102.6" height="112.1" rx="24.7" fill="#0F766E"/>
+<rect x="150.5" y="236.4" width="19.0" height="15.2" fill="#D79A6C"/>
+<circle cx="160.0" cy="202.5" r="39.9" fill="#E8B48A"/>
+<path d="M 120.1 198.7 a 39.9 39.9 0 0 1 79.8 0 q -5.7 -15.2 -39.9 -13.3 q -34.2 -1.9 -39.9 13.3 z" fill="#3B2A22"/>
+<path d="M 144.8 204.4 q 4.8 -5.7 9.5 0" stroke="#12302B" stroke-width="3.0" fill="none" stroke-linecap="round"/>
+<path d="M 165.7 204.4 q 4.8 -5.7 9.5 0" stroke="#12302B" stroke-width="3.0" fill="none" stroke-linecap="round"/>
+<path d="M 149.6 219.6 q 10.4 10.4 20.9 0" stroke="#12302B" stroke-width="3.0" fill="none" stroke-linecap="round"/>
+<circle cx="137.2" cy="213.9" r="4.8" fill="#E89B8A" opacity="0.45"/>
+<circle cx="182.8" cy="213.9" r="4.8" fill="#E89B8A" opacity="0.45"/>
+<ellipse cx="372.7" cy="374.2" rx="21.6" ry="11.5" fill="#D97706"/>
+<ellipse cx="407.3" cy="374.2" rx="21.6" ry="11.5" fill="#D97706"/>
+<rect x="351.1" y="282.0" width="77.8" height="85.0" rx="18.7" fill="#D97706"/>
+<rect x="382.8" y="270.2" width="14.4" height="11.5" fill="#D79A6C"/>
+<circle cx="390.0" cy="246.0" r="30.2" fill="#E8B48A"/>
+<path d="M 359.8 243.1 a 30.2 30.2 0 0 1 60.5 0 q -4.3 -11.5 -30.2 -10.1 q -25.9 -1.4 -30.2 10.1 z" fill="#4A2F1E"/>
+<path d="M 378.5 247.4 q 3.6 -4.3 7.2 0" stroke="#12302B" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+<path d="M 394.3 247.4 q 3.6 -4.3 7.2 0" stroke="#12302B" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+<path d="M 382.1 259.0 q 7.9 7.9 15.8 0" stroke="#12302B" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+<circle cx="372.7" cy="254.6" r="3.6" fill="#E89B8A" opacity="0.45"/>
+<circle cx="407.3" cy="254.6" r="3.6" fill="#E89B8A" opacity="0.45"/>
+<rect x="314.0" y="305.0" width="92" height="190" rx="26" fill="#FFFFFF" opacity="0.9" stroke="#4F6E69" stroke-width="3"/>
+<rect x="320.0" y="358.5" width="80" height="124.5" rx="20" fill="#7FD8E8"/>
+<rect x="344" y="289.0" width="32" height="20" rx="6" fill="#4F6E69"/>
+<rect x="340" y="279.0" width="40" height="14" rx="7" fill="#0F766E"/>
+<path d="M 300 300 q 22 -18 44 0" stroke="#0F766E" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.8"/>
+<path d="M 440 318.8 L 443.2 326.8 L 451.2 330 L 443.2 333.2 L 440 341.2 L 436.8 333.2 L 428.8 330 L 436.8 326.8 Z" fill="#D97706"/>
+</g>
+<circle cx="70" cy="70" r="28" fill="#0F766E"/>
+<text x="70" y="81" text-anchor="middle" font-family="Nunito, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#FFFFFF">4</text>
+<text x="275" y="518" text-anchor="middle" font-family="Nunito, Segoe UI, sans-serif" font-size="24" font-weight="600" fill="#4F6E69">Su durulur, sakinleşilir</text>
+</g>
+<text x="25" y="1285" font-family="Nunito, Segoe UI, sans-serif" font-size="19" fill="#4F6E69">EkransızÇocuk · kapak bantla sabitlenmeli, cam yerine plastik şişe.</text>
+</svg>
