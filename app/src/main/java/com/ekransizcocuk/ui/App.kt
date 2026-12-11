@@ -23,7 +23,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import com.ekransizcocuk.notification.ReminderScheduler
 import com.ekransizcocuk.ui.components.AppHeader
 import com.ekransizcocuk.ui.components.AppToast
 import com.ekransizcocuk.ui.components.BottomBar
@@ -34,6 +36,7 @@ import com.ekransizcocuk.ui.screens.DetailScreen
 import com.ekransizcocuk.ui.screens.HomeScreen
 import com.ekransizcocuk.ui.screens.JournalScreen
 import com.ekransizcocuk.ui.screens.MaterialsScreen
+import com.ekransizcocuk.ui.screens.OnboardingScreen
 import com.ekransizcocuk.ui.screens.StatsScreen
 
 @Composable
@@ -42,6 +45,21 @@ fun App(vm: AppViewModel) {
 
     // Açılışta ve uygulama öne geldiğinde bulut kataloğunu kendiliğinden tazele.
     LaunchedEffect(Unit) { vm.maybeAutoSync() }
+
+    // Hatırlatıcı durumu değiştiğinde WorkManager işini eşitle.
+    val context = LocalContext.current
+    LaunchedEffect(vm.user.remindersEnabled, vm.user.reminderHour) {
+        ReminderScheduler.sync(
+            context = context,
+            enabled = vm.user.remindersEnabled,
+            hour = vm.user.reminderHour
+        )
+    }
+
+    if (!vm.user.onboardingDone) {
+        OnboardingScreen(vm)
+        return
+    }
 
     Surface(
         modifier = Modifier.fillMaxSize(),

@@ -25,13 +25,14 @@ import com.ekransizcocuk.data.RemoteFetch
 import com.ekransizcocuk.data.SampleExternalActivities
 import com.ekransizcocuk.data.UserState
 import com.ekransizcocuk.data.UserStateStore
+import com.ekransizcocuk.data.UserBackup
+import com.ekransizcocuk.data.currentDayNumber
 import com.ekransizcocuk.data.formatMinutes
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
-import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
@@ -306,6 +307,26 @@ class AppViewModel(
         if (index !in AgeGroup.entries.indices) return
         user = user.copy(ageIndex = index)
         showHomeList = false
+        persist()
+    }
+
+    /** İlk açılış tanıtımını tamamlar; seçilen yaş grubu kaydedilir. */
+    fun completeOnboarding(ageIndex: Int) {
+        val safeAge = ageIndex.coerceIn(0, AgeGroup.entries.lastIndex)
+        user = user.copy(ageIndex = safeAge, onboardingDone = true)
+        showHomeList = false
+        persist()
+    }
+
+    /** Günlük hatırlatıcıyı açar/kapatır. Zamanlama App tarafında yapılır. */
+    fun setRemindersEnabled(enabled: Boolean) {
+        user = user.copy(remindersEnabled = enabled)
+        persist()
+    }
+
+    /** Hatırlatıcı saatini 0-23 aralığında günceller. */
+    fun setReminderHour(hour: Int) {
+        user = user.copy(reminderHour = hour.coerceIn(0, 23))
         persist()
     }
 
@@ -860,6 +881,56 @@ class AppViewModel(
         showCsv = !showCsv
     }
 
+    // ---------------------------------------------------------------- yedekleme
+
+    /** Geri yükleme onayı bekleyen aday (UI'da onay diyaloğu gösterilir). */
+    var pendingRestore by mutableStateOf<UserBackup.Restore?>(null)
+        private set
+    var restoreError by mutableStateOf<String?>(null)
+        private set
+
+    /** Tüm kullanıcı verisini sürümlü JSON yedeğine çevirir. */
+    fun backupJson(): String = UserBackup.encode(user)
+
+    fun backupFileName(): String {
+        val stamp = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+        return "ekransiz-cocuk-yedek-$stamp.json"
+    }
+
+    /**
+     * Yedek metnini doğrular. Geçerliyse [pendingRestore] dolar; kullanıcı onaylayınca
+     * [applyRestore] çağrılır. Geçersizse hata mesajı gösterilir, mevcut veriye dokunulmaz.
+     */
+    fun prepareRestore(text: String) {
+        restoreError = null
+        val result = UserBackup.decode(text)
+        if (result.ok) {
+            pendingRestore = result
+        } else {
+            pendingRestore = null
+            val message = result.error ?: "Yedek dosyası okunamadı."
+            restoreError = message
+            showToast(message)
+        }
+    }
+
+    /** Onaylanan yedeği uygular; cihazdaki kapak fotoğrafları korunur. */
+    fun applyRestore() {
+        val restored = pendingRestore?.state ?: return
+        user = restored.copy(localCovers = user.localCovers)
+        persist()
+        reloadExternalCatalog()
+        pendingRestore = null
+        restoreError = null
+        resetArmed = false
+        showToast("Yedek geri yüklendi: ${user.logs.size} kayıt")
+    }
+
+    fun cancelRestore() {
+        pendingRestore = null
+        restoreError = null
+    }
+
     fun requestReset() {
         if (resetArmed) {
             user = user.copy(logs = emptyList())
@@ -893,13 +964,7 @@ class AppViewModel(
         repository.save(user)
     }
 
-    private fun dayNumber(): Int {
-        val now = System.currentTimeMillis()
-        val offset = Calendar.getInstance().let {
-            it.get(Calendar.ZONE_OFFSET) + it.get(Calendar.DST_OFFSET)
-        }
-        return Math.floorDiv(now / 60_000 - offset / 60_000, 1_440L).toInt()
-    }
+    private fun dayNumber(): Int = currentDayNumber()
 
     private fun dateForCsv(day: Int): String =
         SimpleDateFormat("yyyy-MM-dd", Locale.US).apply {

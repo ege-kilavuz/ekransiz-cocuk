@@ -1,5 +1,7 @@
 package com.ekransizcocuk.data
 
+import java.util.Calendar
+
 /** Gelişim alanları — etkinlik kartlarındaki renk ve etiketler buradan gelir. */
 enum class Domain(val label: String, val emoji: String, val short: String) {
     MOTOR("Motor ve duyusal", "🤲", "Motor"),
@@ -176,6 +178,12 @@ data class UserState(
     val autoSyncAt: Long? = null,
     /** Uygulanan kataloğun "rev" değeri. */
     val remoteRev: Int? = null,
+    /** İlk açılış tanıtımı tamamlandı mı? Yeni kurulumlarda false. */
+    val onboardingDone: Boolean = false,
+    /** Günlük ekransız oyun hatırlatıcısı açık mı? */
+    val remindersEnabled: Boolean = false,
+    /** Hatırlatıcı saati (0-23). Varsayılan 19:00. */
+    val reminderHour: Int = 19,
     /** Kullanıcının cihazdan eklediği kapak fotoğrafları: etkinlik kimliği → dosya adı. */
     val localCovers: Map<String, String> = emptyMap()
 )
@@ -220,4 +228,15 @@ fun formatClock(minutes: Int): String {
     val h = minutes / 60
     val m = minutes % 60
     return if (h > 0) "$h sa $m dk" else "$m dk"
+}
+
+/**
+ * Cihazın yerel saat dilimine göre epoch gün sayısı.
+ * Etkinlik günlüğü, seri hesabı ve günün etkinliği aynı sayacı kullanır.
+ */
+fun currentDayNumber(nowMillis: Long = System.currentTimeMillis()): Int {
+    val offset = Calendar.getInstance().let {
+        it.get(Calendar.ZONE_OFFSET) + it.get(Calendar.DST_OFFSET)
+    }
+    return Math.floorDiv(nowMillis / 60_000 - offset / 60_000, 1_440L).toInt()
 }
