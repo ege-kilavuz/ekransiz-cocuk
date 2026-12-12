@@ -30,7 +30,7 @@ import com.ekransizcocuk.ui.AppViewModel
 import com.ekransizcocuk.ui.components.ContentPadding
 import com.ekransizcocuk.ui.components.PrimaryButton
 import com.ekransizcocuk.ui.components.SafetyIllustration
-import com.ekransizcocuk.ui.theme.LocalExtraColors
+import com.ekransizcocuk.ui.components.SafetyWarningCard
 
 /**
  * Güvenlik rehberi maddesinin açıklama sayfası.
@@ -42,7 +42,6 @@ import com.ekransizcocuk.ui.theme.LocalExtraColors
 @Composable
 fun SafetyDetailScreen(vm: AppViewModel) {
     val guide = vm.selectedSafetyGuide ?: return
-    val extra = LocalExtraColors.current
     val done = guide.checkKey in vm.user.checklist
 
     LazyColumn(
@@ -112,39 +111,7 @@ fun SafetyDetailScreen(vm: AppViewModel) {
 
         guide.warning?.let { warning ->
             item {
-                Surface(
-                    shape = RoundedCornerShape(20.dp),
-                    color = extra.bilBg,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Row(
-                        modifier = Modifier.padding(16.dp),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                        verticalAlignment = Alignment.Top
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .size(34.dp)
-                                .background(extra.bilFg.copy(alpha = 0.14f), CircleShape),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text("⚠", fontSize = 18.sp, color = extra.bilFg)
-                        }
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = "Önemli güvenlik uyarısı",
-                                style = MaterialTheme.typography.titleSmall,
-                                color = extra.bilFg
-                            )
-                            Spacer(Modifier.height(4.dp))
-                            Text(
-                                text = warning,
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = extra.bilFg.copy(alpha = 0.94f)
-                            )
-                        }
-                    }
-                }
+                SafetyWarningCard(text = warning)
             }
         }
 
