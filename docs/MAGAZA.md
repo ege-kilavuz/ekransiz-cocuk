@@ -10,7 +10,7 @@ ve mağaza formlarında verilecek yanıtları özetler.
 | Alan | Değer |
 |---|---|
 | Uygulama kimliği | `com.ekransizcocuk` |
-| Sürüm | `4.6` (versionCode `7`) |
+| Sürüm | `4.7` (versionCode `8`) |
 | minSdk / targetSdk | 24 / 35 |
 | Dil | Türkçe |
 | Fiyat | Ücretsiz |
@@ -124,6 +124,7 @@ Uygulama yalnızca iki izin kullanır:
 > • Yaşa göre odaklanma sayacı
 > • Haftalık gelişim karnesi ve oyun takvimi
 > • Mutfak, yolculuk ve yorgunluk anları için kurtarıcı oyunlar
+> • “Ekran yerine sen” kısa filmi: ağlama anında ekran yerine ne yapmalı?
 > • Günlük hatırlatıcı (isteğe bağlı)
 > • Yedekleme ve geri yükleme
 >
@@ -155,6 +156,7 @@ $env:JAVA_HOME = "C:\Program Files\Microsoft\jdk-17.0.21.21-hotspot"
 - [ ] Uygulama simgesi ve `roundIcon` görünüyor.
 - [ ] Bildirim izni akışı Android 13+ cihazda deneniyor.
 - [ ] Yedek alma / geri yükleme deneniyor.
+- [ ] “Ekran yerine sen” videosu açılıyor, duraklatma/tekrar izleme çalışıyor.
 - [ ] Uçak modunda uygulama açılıyor, son görseller görünüyor.
 - [ ] Gizlilik politikası bağlantısı erişilebilir.
 - [ ] Play Console veri güvenliği formu yukarıdakiyle uyumlu.
@@ -162,6 +164,10 @@ $env:JAVA_HOME = "C:\Program Files\Microsoft\jdk-17.0.21.21-hotspot"
 ---
 
 ## 6. Sürüm notu şablonu
+
+> **4.7**
+> • Kurtarıcı ekranına “Ekran yerine sen” kısa filmi (24 sn, çevrimdışı)
+> • Video oynatıcı: duraklat, ilerle, tekrar izle
 
 > **4.6**
 > • İlk açılışta kısa tanıtım ve yaş seçimi

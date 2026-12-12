@@ -38,6 +38,7 @@ import com.ekransizcocuk.ui.screens.JournalScreen
 import com.ekransizcocuk.ui.screens.MaterialsScreen
 import com.ekransizcocuk.ui.screens.OnboardingScreen
 import com.ekransizcocuk.ui.screens.StatsScreen
+import com.ekransizcocuk.ui.screens.VideoScreen
 
 @Composable
 fun App(vm: AppViewModel) {
@@ -74,7 +75,9 @@ fun App(vm: AppViewModel) {
                             androidx.compose.foundation.layout.WindowInsetsSides.Horizontal
                     ))
             ) {
-                AppHeader()
+                if (vm.screen != Screen.VIDEO) {
+                    AppHeader()
+                }
 
                 Box(modifier = Modifier.weight(1f)) {
                     AnimatedContent(
@@ -101,15 +104,18 @@ fun App(vm: AppViewModel) {
                             Screen.DETAIL -> DetailScreen(vm)
                             Screen.JOURNAL -> JournalScreen(vm)
                             Screen.CATALOG -> CatalogSourceScreen(vm)
+                            Screen.VIDEO -> VideoScreen(vm)
                         }
                     }
                 }
 
-                BottomBar(
-                    current = vm.currentTab(),
-                    onSelect = vm::go,
-                    tabs = BottomTabs
-                )
+                if (vm.screen != Screen.VIDEO) {
+                    BottomBar(
+                        current = vm.currentTab(),
+                        onSelect = vm::go,
+                        tabs = BottomTabs
+                    )
+                }
             }
 
             Column(

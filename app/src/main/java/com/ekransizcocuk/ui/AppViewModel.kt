@@ -37,7 +37,7 @@ import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
 
-enum class Screen { HOME, ACTIVITIES, MATERIALS, DAILY, STATS, DETAIL, JOURNAL, CATALOG }
+enum class Screen { HOME, ACTIVITIES, MATERIALS, DAILY, STATS, DETAIL, JOURNAL, CATALOG, VIDEO }
 
 enum class QuickFilter(val label: String) {
     ALL("Tümü"),
@@ -287,6 +287,7 @@ class AppViewModel(
             Screen.DETAIL -> go(returnScreen)
             Screen.JOURNAL -> go(Screen.DETAIL)
             Screen.CATALOG -> go(Screen.ACTIVITIES)
+            Screen.VIDEO -> go(Screen.DAILY)
             Screen.HOME -> Unit
             else -> go(Screen.HOME)
         }
@@ -298,6 +299,7 @@ class AppViewModel(
         Screen.DETAIL -> returnScreen
         Screen.JOURNAL -> returnScreen
         Screen.CATALOG -> Screen.ACTIVITIES
+        Screen.VIDEO -> Screen.DAILY
         else -> screen
     }
 

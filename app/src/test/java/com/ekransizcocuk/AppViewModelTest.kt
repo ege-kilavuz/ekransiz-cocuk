@@ -263,4 +263,15 @@ class AppViewModelTest {
         assertTrue(results.isNotEmpty())
         assertTrue(results.all { it.domain == Domain.BIL })
     }
+
+    @Test
+    fun `video screen keeps daily tab and returns to daily on back`() {
+        vm.go(com.ekransizcocuk.ui.Screen.DAILY)
+        vm.go(com.ekransizcocuk.ui.Screen.VIDEO)
+        assertEquals(com.ekransizcocuk.ui.Screen.VIDEO, vm.screen)
+        assertEquals(com.ekransizcocuk.ui.Screen.DAILY, vm.currentTab())
+        assertTrue(vm.canGoBack())
+        vm.back()
+        assertEquals(com.ekransizcocuk.ui.Screen.DAILY, vm.screen)
+    }
 }

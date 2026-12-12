@@ -47,6 +47,7 @@ import com.ekransizcocuk.data.SafeHomeChecklist
 import com.ekransizcocuk.data.SoftScreenOffSteps
 import com.ekransizcocuk.data.ToyRotationHint
 import com.ekransizcocuk.ui.AppViewModel
+import com.ekransizcocuk.ui.Screen
 import com.ekransizcocuk.ui.components.ActivityCard
 import com.ekransizcocuk.ui.components.AgePicker
 import com.ekransizcocuk.ui.components.ContentPadding
@@ -82,6 +83,39 @@ fun DailyScreen(vm: AppViewModel) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(Modifier.height(12.dp))
+            // Kısa film: ağlama anında ekran yerine ne yapmalı?
+            Surface(
+                onClick = { vm.go(Screen.VIDEO) },
+                shape = RoundedCornerShape(22.dp),
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Row(
+                    modifier = Modifier.padding(16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text("🎬", fontSize = 30.sp)
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "Ekran yerine sen",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.onPrimary
+                        )
+                        Text(
+                            text = "Ağlama anında ekran yerine ne yapmalı? 24 saniyelik kısa film",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.85f)
+                        )
+                    }
+                    Tag(
+                        text = "▶ 24 sn",
+                        bg = Color.White.copy(alpha = 0.18f),
+                        fg = Color.White
+                    )
+                }
+            }
+            Spacer(Modifier.height(14.dp))
             Text("Şu an hangi durumdasınız?", style = MaterialTheme.typography.labelMedium)
             Spacer(Modifier.height(6.dp))
             FlowRow(

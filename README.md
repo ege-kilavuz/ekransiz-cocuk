@@ -4,7 +4,8 @@
 Başlangıçtaki tek dosyalık HTML prototipi, tamamen Kotlin ve Jetpack Compose ile
 yeniden yazıldı; üstüne etkinlik keşfi, sayaç, ebeveyn alanı ve karne geliştirmeleri eklendi.
 Sürüm 4.6 ile ilk açılış tanıtımı, günlük hatırlatıcı, JSON yedekleme ve çevrimdışı
-görsel önbelleği de eklendi.
+görsel önbelleği eklendi. Sürüm 4.7 ile uygulama içi **“Ekran yerine sen”** kısa filmi
+geldi: ağlama anında ekran vermenin öğrettiği şeyi anlatan, cihazda saklı, sessiz bir video.
 
 > KVKK anonim mod: isim, fotoğraf, konum veya hesap istenmez. Tüm veriler yalnızca
 > cihazdaki `SharedPreferences` alanında tutulur, sunucuya hiçbir şey gönderilmez.
@@ -33,7 +34,7 @@ Testler:
 .\gradlew.bat :app:testDebugUnitTest
 ```
 
-83 birim testi (filtreler, güvenlik kuralı, günlük kaydı, seri/streak, CSV, geri navigasyon, katalog ayrıştırma/doğrulama, ruh hali notları, otomatik senkron, yedek kaynak, yedekleme/geri yükleme, tanıtım akışı ve hatırlatıcı) geçiyor.
+84 birim testi (filtreler, güvenlik kuralı, günlük kaydı, seri/streak, CSV, geri navigasyon, katalog ayrıştırma/doğrulama, ruh hali notları, otomatik senkron, yedek kaynak, yedekleme/geri yükleme, tanıtım akışı, hatırlatıcı ve video gezinmesi) geçiyor.
 
 ---
 
@@ -45,7 +46,7 @@ Testler:
 | 🏠 **Ana ekran** | Yaş grubu + ruh hali seçimi, regülasyon modu, oyun listesi, sürpriz oyun, **günün etkinliği**, favoriler |
 | 🎯 **Etkinlikler** | Arama, 3 hızlı filtre, gelişim alanı + ruh hali filtresi, 4 sıralama modu, günün etkinliği, **liste/galeri görünümü**, dış katalog girişi |
 | 🧺 **Malzemeler** | "Evde ne var?" tersine filtre, "bir malzeme eksik" önerileri |
-| ⏱️ **Kurtarıcı** | Mutfak / ev işi / yol / yorgunluk oyunları, 60 sn nefes molası, güvenli keşif listesi, oyuncak rotasyonu, krizsiz kapatma rehberi |
+| ⏱️ **Kurtarıcı** | Mutfak / ev işi / yol / yorgunluk oyunları, **“Ekran yerine sen” kısa filmi**, 60 sn nefes molası, güvenli keşif listesi, oyuncak rotasyonu, krizsiz kapatma rehberi |
 | 📊 **Karne** | Haftalık halka, süre/puan/seri kartları, **radar grafiği**, **oyun takvimi ısı haritası**, **günlük süre sütunları**, rozetler, CSV dışa aktarma, **JSON yedekleme/geri yükleme**, **günlük hatırlatıcı** |
 | Etkinlik detayı | Malzemeler, kazanımlar, kök değer, adım adım yönergeler (tiklenebilir), güvenlik notu, iletişim ipucu, **yaşa göre odaklanma sayacı**, WhatsApp'ta eşe gönder |
 | Etkinlik günlüğü | Ruh hali + tasarruf edilen dakika + etkileşim gözlemleri → +30 puan |
@@ -174,11 +175,12 @@ app/src/main/java/com/ekransizcocuk/
     │   ├── ActivityCover.kt     # uzak görsel + bellek/disk önbelleği + cihaz fotoğrafı
     │   └── Charts.kt            # radar, ısı haritası, sütun grafiği
     ├── theme/Theme.kt           # açık/koyu palet (HTML'deki renklerin Compose karşılığı)
-    └── screens/                 # Home, Activities, Materials, Daily, Stats, Detail, Journal, CatalogSource, Onboarding
+    └── screens/                 # Home, Activities, Materials, Daily, Stats, Detail, Journal, CatalogSource, Onboarding, Video
 ```
 
 Ek kaynaklar: `res/mipmap-anydpi-v26/` adaptive icon, `res/drawable/ic_notification.xml`
-bildirim simgesi, `keystore.properties.example` release imza örneği.
+bildirim simgesi, `res/raw/ekran_yerine_sen.mp4` gömülü kısa film,
+`keystore.properties.example` release imza örneği.
 
 - **Tek yönlü durum akışı**: `AppViewModel` içindeki `mutableStateOf` alanları; ekranlar
   yalnızca olay gönderir (`vm.toggleMood(...)`), durumu okur.
@@ -245,3 +247,28 @@ Adaptive icon ve `roundIcon`, sürüm `4.6` / `versionCode 7`, isteğe bağlı
 `keystore.properties` tabanlı release imzası eklendi. Ayrıntılı kontrol listesi:
 **[docs/MAGAZA.md](docs/MAGAZA.md)** · gizlilik politikası:
 **[docs/GIZLILIK.md](docs/GIZLILIK.md)**.
+
+---
+
+## 10. Sürüm 4.7: “Ekran yerine sen” kısa filmi
+
+Kurtarıcı ekranındaki **🎬 Ekran yerine sen** kartı, uygulama içinde 24 saniyelik sessiz
+bir video açar. Senaryo, her ağlamada ekran verildiğinde çocuğun sakinleşmeyi değil
+ekrana kaçmayı öğrendiğini; gerçek ihtiyacın ekran değil ebeveyn olduğunu anlatır:
+
+1. Ağlama anı → 2. kolay çözüm (telefon) → 3. fark edilmeyen bedel (ekrana kilitlenme)
+→ 4. gerçek ihtiyaç (sarılma, birlikte sakinleşme) → 5. birlikte oyun → kapanış kartı.
+
+- **Özgün içerik:** Video, ilham veren Reel'in kopyası değil; uygulamanın paletiyle
+  kodla üretilmiş özgün motion-graphic (1080×1920, 24 fps, H.264, ~1,1 MB). Türkçe
+  altyazılar videoya gömülüdür, ses kanalı yoktur.
+- **Çevrimdışı:** Dosya `res/raw/ekran_yerine_sen.mp4` içinde APK'ya gömülüdür;
+  internet gerekmez, izlenme verisi toplanmaz.
+- **Oynatıcı:** Media3 ExoPlayer + Compose denetimleri (oynat/duraklat, zaman çizelgesi,
+  tekrar izle). Uygulama arka plana geçince video durur; ekrandan çıkınca oynatıcı
+  kaynakları bırakır. Geri tuşu Kurtarıcı sekmesine döner.
+- **Video altı not:** Üç maddelik özet, videonun ana fikrini yazılı olarak da verir
+  (erişilebilirlik ve sessiz ortamlar için).
+
+Yeniden üretmek gerekirse üretim betiği depo dışında tutuldu; video tamamen statik bir
+kaynak olduğu için uygulama derlemesi için gerekli değildir.

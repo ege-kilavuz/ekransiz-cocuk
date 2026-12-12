@@ -23,8 +23,8 @@ android {
         applicationId = "com.ekransizcocuk"
         minSdk = 24
         targetSdk = 35
-        versionCode = 7
-        versionName = "4.6"
+        versionCode = 8
+        versionName = "4.7"
     }
 
     signingConfigs {
@@ -75,6 +75,7 @@ dependencies {
 
     implementation("androidx.core:core-ktx:1.15.0")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
+    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
     implementation("androidx.activity:activity-compose:1.9.3")
 
@@ -87,6 +88,10 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
 
     implementation("androidx.work:work-runtime-ktx:2.10.0")
+
+    // Uygulama içi sessiz tanıtım videosu (res/raw). Media3 1.9.x, compileSdk 35 ile uyumlu.
+    implementation("androidx.media3:media3-exoplayer:1.9.4")
+    implementation("androidx.media3:media3-ui:1.9.4")
 
     debugImplementation("androidx.compose.ui:ui-tooling")
 
