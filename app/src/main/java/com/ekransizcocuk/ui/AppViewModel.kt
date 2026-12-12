@@ -150,7 +150,7 @@ class AppViewModel(
         private set
     var activityMood by mutableStateOf<Mood?>(null)
         private set
-    var activitySort by mutableStateOf(ActivitySort.SMART)
+    var activitySort by mutableStateOf(ActivitySort.FOR_YOU)
         private set
     var galleryMode by mutableStateOf(false)
         private set

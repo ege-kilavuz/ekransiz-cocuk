@@ -63,7 +63,7 @@ fun HomeScreen(vm: AppViewModel) {
         item {
             SectionTitle(
                 text = "Şu an nasıl hissediyor?",
-                trailing = "Regülasyon filtresi"
+                trailing = "Ona göre oyun seçelim"
             )
             MoodPicker(selected = vm.mood, onSelect = vm::toggleMood)
         }
@@ -72,7 +72,7 @@ fun HomeScreen(vm: AppViewModel) {
             item {
                 Column(modifier = Modifier.padding(top = 12.dp)) {
                     InfoCard(
-                        title = "Regülasyon modu · ${vm.ageGroup.label} · ${mood.label}",
+                        title = "Sakinleşme önerisi · ${mood.label}",
                         body = mood.regulation,
                         bg = extra.indigoBg,
                         fg = extra.indigo,

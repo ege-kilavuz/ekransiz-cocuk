@@ -23,8 +23,8 @@ android {
         applicationId = "com.ekransizcocuk"
         minSdk = 24
         targetSdk = 35
-        versionCode = 12
-        versionName = "4.11"
+        versionCode = 13
+        versionName = "4.12"
     }
 
     signingConfigs {

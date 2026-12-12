@@ -233,7 +233,7 @@ fun ActivitiesScreen(vm: AppViewModel) {
                         vm.chooseQuickFilter(QuickFilter.ALL)
                         vm.setDomain(null)
                         vm.chooseActivityMood(null)
-                        vm.chooseActivitySort(ActivitySort.SMART)
+                        vm.chooseActivitySort(ActivitySort.FOR_YOU)
                     }
                 )
             }

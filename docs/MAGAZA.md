@@ -10,7 +10,7 @@ ve mağaza formlarında verilecek yanıtları özetler.
 | Alan | Değer |
 |---|---|
 | Uygulama kimliği | `com.ekransizcocuk` |
-| Sürüm | `4.11` (versionCode `12`) |
+| Sürüm | `4.12` (versionCode `13`) |
 | minSdk / targetSdk | 24 / 35 |
 | Dil | Türkçe |
 | Fiyat | Ücretsiz |
@@ -166,6 +166,12 @@ $env:JAVA_HOME = "C:\Program Files\Microsoft\jdk-17.0.21.21-hotspot"
 ---
 
 ## 6. Sürüm notu şablonu
+
+> **4.12**
+> • Ebeveyn dili sadeleştirildi: "regülasyon" yerine "sakinleşme önerisi", "katalog" yerine günlük anlatım
+> • Etkinlik sonu günlüğü 4 kısa soruya ayrıldı; ilerleme ve neden sorduğumuz açıklandı
+> • Etkinlik detayında yazılı adımlar, 4 panelli görselden önce geliyor
+> • Etkinlikler "Sana özel" sıralamasıyla açılıyor
 
 > **4.11**
 > • Etkinlik sonunda ebeveyn geri bildirimi: zorluk, "tekrar oynarız" ve gözlem etiketleri

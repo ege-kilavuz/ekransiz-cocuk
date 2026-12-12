@@ -29,6 +29,7 @@ import com.ekransizcocuk.ui.AppViewModel
 import com.ekransizcocuk.ui.components.ContentPadding
 import com.ekransizcocuk.ui.components.EmptyCard
 import com.ekransizcocuk.ui.components.GhostButton
+import com.ekransizcocuk.ui.components.InfoCard
 import com.ekransizcocuk.ui.components.PrimaryButton
 import com.ekransizcocuk.ui.components.SectionTitle
 import com.ekransizcocuk.ui.components.SelectChip
@@ -51,15 +52,25 @@ fun JournalScreen(vm: AppViewModel) {
     ) {
         item {
             Text(
-                text = "📝 Etkinlik sonu bağlanma günlüğü",
+                text = "📝 Etkinlik sonrası: 4 kısa soru",
                 style = MaterialTheme.typography.headlineSmall,
                 modifier = Modifier.padding(top = 12.dp)
             )
             if (activity != null) {
                 Text(
-                    text = "“${activity.title}” için 10 saniyelik kayıt.",
+                    text = "“${activity.title}” nasıl geçti? Yaklaşık 30 saniye sürer; " +
+                        "istediğiniz an vazgeçebilirsiniz.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(Modifier.height(10.dp))
+                InfoCard(
+                    title = "Neden soruyoruz?",
+                    body = "Yanıtlarınız oyun önerilerini çocuğunuza göre ayarlar. " +
+                        "Yalnızca bu telefonda saklanır, hiçbir yere gönderilmez.",
+                    bg = extra.successBg,
+                    fg = MaterialTheme.colorScheme.primary,
+                    emoji = "💡"
                 )
             } else {
                 Spacer(Modifier.height(8.dp))
@@ -68,7 +79,13 @@ fun JournalScreen(vm: AppViewModel) {
         }
 
         item {
-            SectionTitle("1. Etkinlik sonrası ruh hali nasıl?")
+            SectionTitle("1. Şu an nasıl?")
+            Text(
+                text = "Etkinlik bittikten sonraki hâlini seçin.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(bottom = 2.dp)
+            )
         }
 
         items(AfterMood.entries.size) { index ->
@@ -106,7 +123,13 @@ fun JournalScreen(vm: AppViewModel) {
         }
 
         item {
-            SectionTitle("2. Bu oyunla kaç dakika ekrandan tasarruf ettiniz?")
+            SectionTitle("2. Ekrandan kaç dakika kazandınız?")
+            Text(
+                text = "Tahmini seçin; karne toplamı buradan hesaplanır.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(bottom = 4.dp)
+            )
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -122,7 +145,13 @@ fun JournalScreen(vm: AppViewModel) {
         }
 
         item {
-            SectionTitle("3. Etkileşim gözleminiz")
+            SectionTitle("3. Birlikte neler yaptınız?")
+            Text(
+                text = "Birden fazla seçebilirsiniz.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(bottom = 2.dp)
+            )
         }
 
         items(observations.size) { index ->
@@ -148,7 +177,7 @@ fun JournalScreen(vm: AppViewModel) {
 
         item {
             Spacer(Modifier.height(18.dp))
-            SectionTitle("4. Ebeveyn geri bildirimi", topPadding = 0)
+            SectionTitle("4. Size nasıl geldi?", topPadding = 0)
             Text(
                 text = "Bu yanıtlar önerileri kişiselleştirir ve yalnızca bu cihazda saklanır.",
                 style = MaterialTheme.typography.bodySmall,
@@ -158,7 +187,7 @@ fun JournalScreen(vm: AppViewModel) {
 
         item {
             Text(
-                text = "Etkinlik zorluğu",
+                text = "Etkinliğin zorluğu",
                 style = MaterialTheme.typography.labelMedium,
                 modifier = Modifier.padding(top = 12.dp, bottom = 6.dp)
             )
@@ -204,7 +233,7 @@ fun JournalScreen(vm: AppViewModel) {
 
         item {
             Text(
-                text = "Ne gözlemlediniz?",
+                text = "Neler dikkatinizi çekti?",
                 style = MaterialTheme.typography.labelMedium,
                 modifier = Modifier.padding(top = 14.dp, bottom = 6.dp)
             )
@@ -225,13 +254,13 @@ fun JournalScreen(vm: AppViewModel) {
         item {
             Spacer(Modifier.height(16.dp))
             PrimaryButton(
-                text = "💾 Karneye ekle ve önerileri güncelle (+30 puan)",
+                text = "💾 Kaydet · önerileri güncelle (+30 puan)",
                 onClick = vm::saveJournal,
                 enabled = vm.journalMood != null && activity != null
             )
             if (vm.journalMood == null) {
                 Text(
-                    text = "Kaydetmek için ruh halini seçin.",
+                    text = "Kaydetmek için 1. soruyu yanıtlayın.",
                     style = MaterialTheme.typography.bodySmall,
                     color = extra.indigo,
                     textAlign = TextAlign.Center,

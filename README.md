@@ -13,7 +13,9 @@ dokununca açıklama sayfasına gidiyor; adımlar büyük kartlara dönüştü v
 sekmesine **6 konulu çocuk güvenliği rehberi** eklendi. Sürüm 4.11 ile etkinlik sonunda
 verilen **ebeveyn geri bildirimi** (zorluk, tekrar isteği, gözlemler) önerileri
 kişiselleştiriyor: karne ekranındaki “Öğrenen öneriler” ve etkinlik sıralaması bu
-yanıtlardan öğreniyor.
+yanıtlardan öğreniyor. Sürüm 4.12 arayüzü ebeveynler için sadeleştirir: günlük dört
+kısa soruya bölündü, jargonlu etiketler günlük dile çevrildi ve yazılı adımlar
+görselden öne alındı.
 
 > KVKK anonim mod: isim, fotoğraf, konum veya hesap istenmez. Tüm veriler yalnızca
 > cihazdaki `SharedPreferences` alanında tutulur, sunucuya hiçbir şey gönderilmez.
@@ -252,7 +254,7 @@ Uzak kapak ve adım görselleri indirildikten sonra `cacheDir/covers` altında s
 internet yokken son görülen görseller açılmaya devam eder.
 
 ### Play Store hazırlığı
-Adaptive icon ve `roundIcon`, sürüm `4.11` / `versionCode 12`, isteğe bağlı
+Adaptive icon ve `roundIcon`, sürüm `4.12` / `versionCode 13`, isteğe bağlı
 `keystore.properties` tabanlı release imzası eklendi. Ayrıntılı kontrol listesi:
 **[docs/MAGAZA.md](docs/MAGAZA.md)** · gizlilik politikası:
 **[docs/GIZLILIK.md](docs/GIZLILIK.md)**.
@@ -339,3 +341,23 @@ sırasında verilen yanıtlar cihazda saklanır ve öneri motorunu besler:
 - **Gizlilik:** Geri bildirimler yalnızca cihazdaki `SharedPreferences` alanında
   tutulur, JSON yedeğine dahildir; hiçbir sunucuya gönderilmez. Öneri motoru
   uygulamanın içinde, açıklanabilir kurallarla çalışır; indirilen model yoktur.
+
+---
+
+## 13. Ebeveyn dostu sadeleştirme (4.12)
+
+Uygulamayı çoğunlukla yorgun, eli meşgul ebeveynler kullanıyor. Bu sürümde:
+
+- **Jargon kaldırıldı:** “Regülasyon filtresi” → “Ona göre oyun seçelim”,
+  “Regülasyon modu” → “Sakinleşme önerisi”.
+- **Günlük dört kısa soruya bölündü:** “1. Şu an nasıl?” · “2. Ekrandan kaç dakika
+  kazandınız?” · “3. Birlikte neler yaptınız?” · “4. Size nasıl geldi?”. Her sorunun
+  altında tek cümlelik yönerge var; başlıkta “yaklaşık 30 saniye” bilgisi verilir.
+- **Neden soruyoruz kartı:** yanıtların önerileri kişiselleştirdiği ve cihazda
+  kaldığı kaydın en başında açıklanır.
+- **Adımlar öne alındı:** etkinlik detayında yazılı adımlar, 4 panelli görselden önce
+  gelir; görsel “Aşama aşama görsel · yazılı adımların resmi” olarak altta kalır.
+- **Varsayılan sıralama:** Etkinlikler ekranı “🧠 Sana özel” ile açılır; geri bildirim
+  yokken davranış önceki akıllı sırayla aynıdır.
+- **Daha büyük dokunma alanları:** günlükteki gözlem satırları ve güvenlik kartları
+  tüm satır üzerinden dokunulabilir.

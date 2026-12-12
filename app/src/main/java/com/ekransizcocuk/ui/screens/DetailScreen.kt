@@ -160,25 +160,6 @@ fun DetailScreen(vm: AppViewModel) {
             }
         }
 
-        if (hasStepImage(activity)) {
-            item {
-                SectionTitle("🖼 Aşama aşama", trailing = "4 adım")
-                Surface(
-                    shape = RoundedCornerShape(20.dp),
-                    color = MaterialTheme.colorScheme.surface,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    ActivitySteps(
-                        activity = activity,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(430.dp)
-                            .padding(6.dp)
-                    )
-                }
-            }
-        }
-
         item {
             SectionTitle(
                 text = "🛠 Nasıl oynanır?",
@@ -194,7 +175,8 @@ fun DetailScreen(vm: AppViewModel) {
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                text = "Adıma dokununca tamamlandı olarak işaretlenir.",
+                text = "Adıma dokununca tamamlandı olarak işaretlenir. Sırayla ilerleyin, " +
+                    "çocuk sıkılırsa kısa bir mola verin.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -253,6 +235,25 @@ fun DetailScreen(vm: AppViewModel) {
                             else MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
+                }
+            }
+        }
+
+        if (hasStepImage(activity)) {
+            item {
+                SectionTitle("🖼 Aşama aşama görsel", trailing = "Yazılı adımların resmi")
+                Surface(
+                    shape = RoundedCornerShape(20.dp),
+                    color = MaterialTheme.colorScheme.surface,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    ActivitySteps(
+                        activity = activity,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(430.dp)
+                            .padding(6.dp)
+                    )
                 }
             }
         }
