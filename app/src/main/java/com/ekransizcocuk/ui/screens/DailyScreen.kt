@@ -43,6 +43,7 @@ import androidx.compose.ui.window.Dialog
 import com.ekransizcocuk.data.BreathingTips
 import com.ekransizcocuk.data.Context
 import com.ekransizcocuk.data.SafeHomeChecklist
+import com.ekransizcocuk.data.SafetyGuide
 import com.ekransizcocuk.data.SafetyGuides
 import com.ekransizcocuk.data.SoftScreenOffSteps
 import com.ekransizcocuk.data.ToyRotationHint
@@ -51,6 +52,7 @@ import com.ekransizcocuk.ui.Screen
 import com.ekransizcocuk.ui.components.ActivityCard
 import com.ekransizcocuk.ui.components.AgePicker
 import com.ekransizcocuk.ui.components.ContentPadding
+import com.ekransizcocuk.ui.components.SafetyGlyph
 import com.ekransizcocuk.ui.components.rememberActivityCover
 import com.ekransizcocuk.ui.components.EmptyCard
 import com.ekransizcocuk.ui.components.InfoCard
@@ -206,81 +208,74 @@ fun DailyScreen(vm: AppViewModel) {
             }
         }
 
-        // Çocuk güvenliği rehberi: listeye dokununca açıklama sayfası açılır.
+        // Çocuk güvenliği rehberi: her madde kendi açıklama sayfasını açar.
         item {
             Spacer(Modifier.height(12.dp))
             Surface(
                 shape = RoundedCornerShape(22.dp),
-                color = MaterialTheme.colorScheme.surface,
+                color = extra.successBg,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Column(modifier = Modifier.padding(16.dp)) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
+                Row(
+                    modifier = Modifier.padding(16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.Top
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(34.dp)
+                            .background(MaterialTheme.colorScheme.primary, CircleShape),
+                        contentAlignment = Alignment.Center
                     ) {
-                        Text("🛡 Çocuk güvenliği", style = MaterialTheme.typography.titleMedium)
                         Text(
-                            text = "$checklistCount/${SafetyGuides.size}",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.primary
+                            text = "✓",
+                            fontSize = 17.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onPrimary
+                        )
+                    }
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "Güvenli oyun, mutlu keşif",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Spacer(Modifier.height(3.dp))
+                        Text(
+                            text = "Etkinliklere başlamadan önce çocuğunuzun oyun ortamını ve " +
+                                "kullanılacak malzemeleri kontrol edin.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                     Text(
-                        text = "Güvenli oyun, mutlu keşif. Etkinliklere başlamadan önce " +
-                            "ortamı ve malzemeleri kontrol edin. Açıklamak için dokunun.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 2.dp, bottom = 4.dp)
+                        text = "$checklistCount/${SafetyGuides.size}",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.primary
                     )
-                    SafetyGuides.forEach { guide ->
-                        val done = guide.checkKey in vm.user.checklist
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable { vm.openSafetyGuide(guide.id) }
-                                .padding(vertical = 8.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(42.dp)
-                                    .background(
-                                        if (done) extra.successBg
-                                        else MaterialTheme.colorScheme.surfaceVariant,
-                                        RoundedCornerShape(14.dp)
-                                    ),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(guide.emoji, fontSize = 20.sp)
-                            }
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = guide.title,
-                                    style = MaterialTheme.typography.titleSmall,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                                Text(
-                                    text = guide.subtitle,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    maxLines = 2,
-                                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
-                                )
-                            }
-                            Text(
-                                text = if (done) "✓" else "›",
-                                fontSize = 18.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = if (done) MaterialTheme.colorScheme.primary
-                                else MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
                 }
             }
+            Spacer(Modifier.height(10.dp))
+        }
+
+        items(SafetyGuides, key = { "safety-${it.id}" }) { guide ->
+            SafetyRow(
+                guide = guide,
+                done = guide.checkKey in vm.user.checklist,
+                onOpen = { vm.openSafetyGuide(guide.id) }
+            )
+        }
+
+        item {
+            Text(
+                text = "Ekransız Çocuk · Ebeveyn Güvenlik Rehberi",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 10.dp)
+            )
         }
 
         // Oyuncak rotasyonu
@@ -510,4 +505,55 @@ private fun BreathingDialog(onDismiss: () -> Unit) {
             }
         }
     }
+}
+
+/** Güvenlik rehberi satırı: simge, başlık, kısa açıklama ve ok. */
+@Composable
+private fun SafetyRow(guide: SafetyGuide, done: Boolean, onOpen: () -> Unit) {
+    val extra = LocalExtraColors.current
+    Surface(
+        onClick = onOpen,
+        shape = RoundedCornerShape(20.dp),
+        color = MaterialTheme.colorScheme.surface,
+        shadowElevation = 1.dp,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(44.dp)
+                    .background(extra.successBg, RoundedCornerShape(14.dp)),
+                contentAlignment = Alignment.Center
+            ) {
+                SafetyGlyph(guideId = guide.id, modifier = Modifier.size(22.dp))
+            }
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = guide.title,
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    text = guide.subtitle,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 2,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                )
+            }
+            Text(
+                text = if (done) "✓" else "›",
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold,
+                color = if (done) MaterialTheme.colorScheme.primary
+                else MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+    Spacer(Modifier.height(8.dp))
 }

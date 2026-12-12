@@ -80,6 +80,24 @@ object UserBackup {
                     put("favorites", buildJsonArray { state.favorites.forEach { add(JsonPrimitive(it)) } })
                     put("checklist", buildJsonArray { state.checklist.forEach { add(JsonPrimitive(it)) } })
                     put("logs", logs)
+                    put(
+                        "feedback",
+                        buildJsonArray {
+                            state.feedback.forEach { f ->
+                                add(
+                                    buildJsonObject {
+                                        put("activityId", f.activityId)
+                                        put("day", f.day)
+                                        put("createdAt", f.createdAt)
+                                        put("mood", f.mood.key)
+                                        put("difficulty", f.difficulty.key)
+                                        put("repeatWanted", f.repeatWanted)
+                                        put("tags", buildJsonArray { f.tags.forEach { add(JsonPrimitive(it.key)) } })
+                                    }
+                                )
+                            }
+                        }
+                    )
                     state.lastRotationDay?.let { put("lastRotationDay", it) }
                     state.externalCatalogRaw?.let { put("externalCatalogRaw", it) }
                     state.externalSourceLabel?.let { put("externalSourceLabel", it) }
@@ -174,6 +192,29 @@ object UserBackup {
             favorites = favorites,
             logs = logs,
             checklist = checklist,
+            feedback = buildList {
+                val array = stateJson["feedback"] as? JsonArray ?: return@buildList
+                for (element in array) {
+                    val obj = element as? JsonObject ?: continue
+                    val activityId = obj.string("activityId")?.safeText().orEmpty()
+                    if (activityId.isEmpty()) continue
+                    val tags = obj.strings("tags")
+                        .mapNotNull { FeedbackTag.fromKey(it) }
+                        .toSet()
+                    add(
+                        ActivityFeedback(
+                            activityId = activityId,
+                            day = obj.int("day") ?: 0,
+                            createdAt = obj.long("createdAt") ?: 0L,
+                            mood = AfterMood.fromKey(obj.string("mood")) ?: AfterMood.IYI,
+                            difficulty = Difficulty.fromKey(obj.string("difficulty")) ?: Difficulty.TAM,
+                            repeatWanted = obj.bool("repeatWanted"),
+                            tags = tags
+                        )
+                    )
+                    if (size >= MAX_LOGS) break
+                }
+            },
             lastRotationDay = stateJson.int("lastRotationDay"),
             externalCatalogRaw = stateJson.string("externalCatalogRaw")
                 ?.takeIf { it.isNotBlank() }
