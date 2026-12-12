@@ -45,6 +45,8 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.media3.common.AudioAttributes
+import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
@@ -78,12 +80,22 @@ fun VideoScreen(vm: AppViewModel) {
 
     val player = remember {
         ExoPlayer.Builder(context).build().apply {
+            // Film seslidir: ses odağı iste, başka bir uygulama çalıyorsa onu duraklat.
+            setAudioAttributes(
+                AudioAttributes.Builder()
+                    .setUsage(C.USAGE_MEDIA)
+                    .setContentType(C.AUDIO_CONTENT_TYPE_MOVIE)
+                    .build(),
+                true
+            )
             val uri = Uri.parse("android.resource://${context.packageName}/${R.raw.ekran_yerine_sen}")
             setMediaItem(MediaItem.fromUri(uri))
             prepare()
             playWhenReady = true
         }
     }
+
+    var muted by remember { mutableStateOf(false) }
 
     var isPlaying by remember { mutableStateOf(false) }
     var ended by remember { mutableStateOf(false) }
@@ -215,11 +227,26 @@ fun VideoScreen(vm: AppViewModel) {
                         color = VideoCream
                     )
                     Text(
-                        text = "Ağlama anı · 24 saniyelik kısa film",
+                        text = "24 sn · sesli kısa film",
                         style = MaterialTheme.typography.bodySmall,
                         color = VideoCream.copy(alpha = 0.78f)
                     )
                 }
+                Surface(
+                    onClick = {
+                        muted = !muted
+                        player.volume = if (muted) 0f else 1f
+                    },
+                    shape = CircleShape,
+                    color = Color.White.copy(alpha = if (muted) 0.30f else 0.16f)
+                ) {
+                    Text(
+                        text = if (muted) "🔇" else "🔊",
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+                        fontSize = 15.sp
+                    )
+                }
+                Spacer(Modifier.width(8.dp))
                 Surface(
                     onClick = { showNotes = !showNotes },
                     shape = CircleShape,

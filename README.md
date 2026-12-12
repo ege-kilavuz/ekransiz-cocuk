@@ -5,7 +5,8 @@ Başlangıçtaki tek dosyalık HTML prototipi, tamamen Kotlin ve Jetpack Compose
 yeniden yazıldı; üstüne etkinlik keşfi, sayaç, ebeveyn alanı ve karne geliştirmeleri eklendi.
 Sürüm 4.6 ile ilk açılış tanıtımı, günlük hatırlatıcı, JSON yedekleme ve çevrimdışı
 görsel önbelleği eklendi. Sürüm 4.7 ile uygulama içi **“Ekran yerine sen”** kısa filmi
-geldi: ağlama anında ekran vermenin öğrettiği şeyi anlatan, cihazda saklı, sessiz bir video.
+geldi: ağlama anında ekran vermenin öğrettiği şeyi anlatan, cihazda saklı bir video.
+Sürüm 4.8 ile film **seslendirildi**: Türkçe anlatım ve özgün, telifsiz müzik eklendi.
 
 > KVKK anonim mod: isim, fotoğraf, konum veya hesap istenmez. Tüm veriler yalnızca
 > cihazdaki `SharedPreferences` alanında tutulur, sunucuya hiçbir şey gönderilmez.
@@ -179,7 +180,7 @@ app/src/main/java/com/ekransizcocuk/
 ```
 
 Ek kaynaklar: `res/mipmap-anydpi-v26/` adaptive icon, `res/drawable/ic_notification.xml`
-bildirim simgesi, `res/raw/ekran_yerine_sen.mp4` gömülü kısa film,
+bildirim simgesi, `res/raw/ekran_yerine_sen.mp4` gömülü sesli kısa film (~1,7 MB),
 `keystore.properties.example` release imza örneği.
 
 - **Tek yönlü durum akışı**: `AppViewModel` içindeki `mutableStateOf` alanları; ekranlar
@@ -243,16 +244,16 @@ Uzak kapak ve adım görselleri indirildikten sonra `cacheDir/covers` altında s
 internet yokken son görülen görseller açılmaya devam eder.
 
 ### Play Store hazırlığı
-Adaptive icon ve `roundIcon`, sürüm `4.6` / `versionCode 7`, isteğe bağlı
+Adaptive icon ve `roundIcon`, sürüm `4.8` / `versionCode 9`, isteğe bağlı
 `keystore.properties` tabanlı release imzası eklendi. Ayrıntılı kontrol listesi:
 **[docs/MAGAZA.md](docs/MAGAZA.md)** · gizlilik politikası:
 **[docs/GIZLILIK.md](docs/GIZLILIK.md)**.
 
 ---
 
-## 10. Sürüm 4.7: “Ekran yerine sen” kısa filmi
+## 10. Sürüm 4.7–4.8: “Ekran yerine sen” kısa filmi
 
-Kurtarıcı ekranındaki **🎬 Ekran yerine sen** kartı, uygulama içinde 24 saniyelik sessiz
+Kurtarıcı ekranındaki **🎬 Ekran yerine sen** kartı, uygulama içinde 24 saniyelik sesli
 bir video açar. Senaryo, her ağlamada ekran verildiğinde çocuğun sakinleşmeyi değil
 ekrana kaçmayı öğrendiğini; gerçek ihtiyacın ekran değil ebeveyn olduğunu anlatır:
 
@@ -260,15 +261,21 @@ ekrana kaçmayı öğrendiğini; gerçek ihtiyacın ekran değil ebeveyn olduğu
 → 4. gerçek ihtiyaç (sarılma, birlikte sakinleşme) → 5. birlikte oyun → kapanış kartı.
 
 - **Özgün içerik:** Video, ilham veren Reel'in kopyası değil; uygulamanın paletiyle
-  kodla üretilmiş özgün motion-graphic (1080×1920, 24 fps, H.264, ~1,1 MB). Türkçe
-  altyazılar videoya gömülüdür, ses kanalı yoktur.
+  kodla üretilmiş özgün motion-graphic (1080×1920, 24 fps, H.264). Türkçe altyazılar
+  videoya gömülüdür.
+- **Ses (4.8):** Türkçe seslendirme (Microsoft Edge nöral ses, `tr-TR-EmelNeural`)
+  sahne sahne üretim sırasında sentezlenip dosyaya gömüldü; müzik (F#m–D–Bm–A–E–A
+  akor yürüyüşü, yastık pad + arpej + kapanış çanı) tamamen kodla üretildi, telifsizdir.
+  Seslendirme sırasında müzik otomatik olarak alçalır. Ses kanalı AAC 44.1 kHz stereo,
+  toplam ses yüksekliği −16 LUFS.
 - **Çevrimdışı:** Dosya `res/raw/ekran_yerine_sen.mp4` içinde APK'ya gömülüdür;
-  internet gerekmez, izlenme verisi toplanmaz.
+  internet gerekmez, izlenme verisi toplanmaz. Ses de cihazdan çalar.
 - **Oynatıcı:** Media3 ExoPlayer + Compose denetimleri (oynat/duraklat, zaman çizelgesi,
-  tekrar izle). Uygulama arka plana geçince video durur; ekrandan çıkınca oynatıcı
+  tekrar izle, sesi kapat/aç). Ses odağı istenir; başka bir uygulama ses çalıyorsa
+  duraklatılır. Uygulama arka plana geçince video durur; ekrandan çıkınca oynatıcı
   kaynakları bırakır. Geri tuşu Kurtarıcı sekmesine döner.
-- **Video altı not:** Üç maddelik özet, videonun ana fikrini yazılı olarak da verir
-  (erişilebilirlik ve sessiz ortamlar için).
+- **Video altı not:** Üç maddelik özet, videonun ana fikrini yazılı olarak da verir;
+  sesi kapatan veya sessiz ortamda izleyen ebeveyn için altyazılar her zaman görünür.
 
 Yeniden üretmek gerekirse üretim betiği depo dışında tutuldu; video tamamen statik bir
 kaynak olduğu için uygulama derlemesi için gerekli değildir.
