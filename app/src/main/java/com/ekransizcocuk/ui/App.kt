@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.only
@@ -29,6 +30,7 @@ import com.ekransizcocuk.notification.ReminderScheduler
 import com.ekransizcocuk.ui.components.AppHeader
 import com.ekransizcocuk.ui.components.AppToast
 import com.ekransizcocuk.ui.components.BottomBar
+import com.ekransizcocuk.ui.components.QuickAccessMenu
 import com.ekransizcocuk.ui.screens.ActivitiesScreen
 import com.ekransizcocuk.ui.screens.CatalogSourceScreen
 import com.ekransizcocuk.ui.screens.DailyScreen
@@ -38,6 +40,7 @@ import com.ekransizcocuk.ui.screens.JournalScreen
 import com.ekransizcocuk.ui.screens.MaterialsScreen
 import com.ekransizcocuk.ui.screens.OnboardingScreen
 import com.ekransizcocuk.ui.screens.SafetyDetailScreen
+import com.ekransizcocuk.ui.screens.SafetyListScreen
 import com.ekransizcocuk.ui.screens.StatsScreen
 import com.ekransizcocuk.ui.screens.VideoScreen
 
@@ -107,6 +110,7 @@ fun App(vm: AppViewModel) {
                             Screen.CATALOG -> CatalogSourceScreen(vm)
                             Screen.VIDEO -> VideoScreen(vm)
                             Screen.SAFETY_DETAIL -> SafetyDetailScreen(vm)
+                            Screen.SAFETY_LIST -> SafetyListScreen(vm)
                         }
                     }
                 }
@@ -118,6 +122,25 @@ fun App(vm: AppViewModel) {
                         tabs = BottomTabs
                     )
                 }
+            }
+
+            val showBottomBar = vm.screen != Screen.VIDEO
+            // Adacık menüsü: form ve tam ekran akışlarında gizlenir.
+            val showQuickAccess = vm.screen in setOf(
+                Screen.HOME, Screen.ACTIVITIES, Screen.MATERIALS, Screen.DAILY,
+                Screen.STATS, Screen.CATALOG, Screen.SAFETY_LIST, Screen.SAFETY_DETAIL
+            )
+            if (showQuickAccess) {
+                QuickAccessMenu(
+                    vm = vm,
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .windowInsetsPadding(WindowInsets.navigationBars)
+                        .padding(
+                            end = 16.dp,
+                            bottom = if (showBottomBar) 92.dp else 20.dp
+                        )
+                )
             }
 
             Column(
