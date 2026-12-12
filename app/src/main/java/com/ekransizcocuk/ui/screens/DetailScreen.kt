@@ -161,43 +161,42 @@ fun DetailScreen(vm: AppViewModel) {
         }
 
         item {
-            SectionTitle("🎯 Kazanımlar")
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                activity.gains.forEach { gain ->
-                    Tag(
-                        text = "✓ $gain",
-                        bg = MaterialTheme.colorScheme.surface,
-                        fg = MaterialTheme.colorScheme.onSurface
-                    )
-                }
-            }
-            Spacer(Modifier.height(10.dp))
-            // Kök değer
+            SectionTitle("🎯 Kazanım")
             Surface(
-                shape = RoundedCornerShape(20.dp),
-                color = extra.bilBg,
+                shape = RoundedCornerShape(24.dp),
+                color = extra.successBg,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Row(
-                    modifier = Modifier.padding(14.dp),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text("🌟", fontSize = 28.sp)
-                    Column {
-                        Text(
-                            text = "Kök değer",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = extra.bilFg.copy(alpha = 0.8f)
-                        )
-                        Text(
-                            text = activity.value,
-                            style = MaterialTheme.typography.titleMedium,
-                            color = extra.bilFg
-                        )
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text(
+                        text = "Bu etkinlik şunları destekler",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Spacer(Modifier.height(5.dp))
+                    Text(
+                        text = gainSentence(activity.gains),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Spacer(Modifier.height(12.dp))
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text("🌟", fontSize = 24.sp)
+                        Column {
+                            Text(
+                                text = "Kök değer",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = extra.bilFg.copy(alpha = 0.8f)
+                            )
+                            Text(
+                                text = activity.value,
+                                style = MaterialTheme.typography.titleMedium,
+                                color = extra.bilFg
+                            )
+                        }
                     }
                 }
             }
@@ -235,6 +234,12 @@ fun DetailScreen(vm: AppViewModel) {
                 color = MaterialTheme.colorScheme.primary,
                 trackColor = MaterialTheme.colorScheme.outline
             )
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = "Adıma dokununca tamamlandı olarak işaretlenir.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
             Spacer(Modifier.height(10.dp))
         }
 
@@ -242,20 +247,21 @@ fun DetailScreen(vm: AppViewModel) {
             val done = index in vm.stepsDone
             Surface(
                 onClick = { vm.toggleStep(index) },
-                shape = RoundedCornerShape(18.dp),
-                color = MaterialTheme.colorScheme.surface,
+                shape = RoundedCornerShape(24.dp),
+                color = if (done) extra.successBg else MaterialTheme.colorScheme.surface,
+                shadowElevation = if (done) 0.dp else 1.dp,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 8.dp)
             ) {
                 Row(
-                    modifier = Modifier.padding(12.dp),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    modifier = Modifier.padding(16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(14.dp),
                     verticalAlignment = Alignment.Top
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(32.dp)
+                            .size(46.dp)
                             .background(
                                 if (done) MaterialTheme.colorScheme.primary
                                 else MaterialTheme.colorScheme.primaryContainer,
@@ -265,18 +271,30 @@ fun DetailScreen(vm: AppViewModel) {
                     ) {
                         Text(
                             text = if (done) "✓" else "${index + 1}",
-                            style = MaterialTheme.typography.labelLarge,
+                            fontSize = 20.sp,
+                            fontWeight = FontWeight.Bold,
                             color = if (done) MaterialTheme.colorScheme.onPrimary
                             else MaterialTheme.colorScheme.onPrimaryContainer
                         )
                     }
-                    Text(
-                        text = activity.steps[index],
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = if (done) MaterialTheme.colorScheme.onSurfaceVariant
-                        else MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.padding(top = 4.dp)
-                    )
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = activity.steps[index],
+                            style = MaterialTheme.typography.bodyLarge.copy(
+                                fontSize = 17.sp,
+                                lineHeight = 25.sp
+                            ),
+                            color = if (done) MaterialTheme.colorScheme.onSurfaceVariant
+                            else MaterialTheme.colorScheme.onSurface
+                        )
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            text = if (done) "Tamamlandı ✓" else "Tamamlamak için dokun",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = if (done) MaterialTheme.colorScheme.primary
+                            else MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                 }
             }
         }
@@ -327,7 +345,7 @@ fun DetailScreen(vm: AppViewModel) {
         item {
             Spacer(Modifier.height(14.dp))
             InfoCard(
-                title = "Ebeveyne psikolojik iletişim ipucu",
+                title = "Ebeveyn İpucu",
                 body = activity.tip,
                 bg = extra.indigoBg,
                 fg = extra.indigo,
@@ -579,4 +597,16 @@ private fun TimerCard(vm: AppViewModel, ageGroup: AgeGroup) {
             )
         }
     }
+}
+
+/** Kazanım maddelerini tek cümlede, doğal Türkçe bağlaçlarla birleştirir. */
+private fun gainSentence(gains: List<String>): String {
+    val items = gains.map { it.trim() }.filter { it.isNotEmpty() }
+    if (items.isEmpty()) return "Kazanım: Bu etkinlik çocuğun gelişimini destekler."
+    val joined = when (items.size) {
+        1 -> items[0]
+        2 -> "${items[0]} ve ${items[1]}"
+        else -> items.dropLast(1).joinToString(", ") + " ve " + items.last()
+    }
+    return "Kazanım: $joined."
 }

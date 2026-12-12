@@ -23,7 +23,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import com.ekransizcocuk.notification.ReminderScheduler
 import com.ekransizcocuk.ui.components.AppHeader
 import com.ekransizcocuk.ui.components.AppToast
 import com.ekransizcocuk.ui.components.BottomBar
@@ -34,7 +36,10 @@ import com.ekransizcocuk.ui.screens.DetailScreen
 import com.ekransizcocuk.ui.screens.HomeScreen
 import com.ekransizcocuk.ui.screens.JournalScreen
 import com.ekransizcocuk.ui.screens.MaterialsScreen
+import com.ekransizcocuk.ui.screens.OnboardingScreen
+import com.ekransizcocuk.ui.screens.SafetyDetailScreen
 import com.ekransizcocuk.ui.screens.StatsScreen
+import com.ekransizcocuk.ui.screens.VideoScreen
 
 @Composable
 fun App(vm: AppViewModel) {
@@ -42,6 +47,21 @@ fun App(vm: AppViewModel) {
 
     // Açılışta ve uygulama öne geldiğinde bulut kataloğunu kendiliğinden tazele.
     LaunchedEffect(Unit) { vm.maybeAutoSync() }
+
+    // Hatırlatıcı durumu değiştiğinde WorkManager işini eşitle.
+    val context = LocalContext.current
+    LaunchedEffect(vm.user.remindersEnabled, vm.user.reminderHour) {
+        ReminderScheduler.sync(
+            context = context,
+            enabled = vm.user.remindersEnabled,
+            hour = vm.user.reminderHour
+        )
+    }
+
+    if (!vm.user.onboardingDone) {
+        OnboardingScreen(vm)
+        return
+    }
 
     Surface(
         modifier = Modifier.fillMaxSize(),
@@ -56,7 +76,9 @@ fun App(vm: AppViewModel) {
                             androidx.compose.foundation.layout.WindowInsetsSides.Horizontal
                     ))
             ) {
-                AppHeader()
+                if (vm.screen != Screen.VIDEO) {
+                    AppHeader()
+                }
 
                 Box(modifier = Modifier.weight(1f)) {
                     AnimatedContent(
@@ -83,15 +105,19 @@ fun App(vm: AppViewModel) {
                             Screen.DETAIL -> DetailScreen(vm)
                             Screen.JOURNAL -> JournalScreen(vm)
                             Screen.CATALOG -> CatalogSourceScreen(vm)
+                            Screen.VIDEO -> VideoScreen(vm)
+                            Screen.SAFETY_DETAIL -> SafetyDetailScreen(vm)
                         }
                     }
                 }
 
-                BottomBar(
-                    current = vm.currentTab(),
-                    onSelect = vm::go,
-                    tabs = BottomTabs
-                )
+                if (vm.screen != Screen.VIDEO) {
+                    BottomBar(
+                        current = vm.currentTab(),
+                        onSelect = vm::go,
+                        tabs = BottomTabs
+                    )
+                }
             }
 
             Column(

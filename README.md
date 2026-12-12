@@ -1,8 +1,16 @@
-﻿# 🌱 EkransızÇocuk — Android (Kotlin + Jetpack Compose)
+# 🌱 EkransızÇocuk — Android (Kotlin + Jetpack Compose)
 
 6 ay – 6 yaş çocuğu olan ebeveynler için **ekransız etkinlik rehberi**.
 Başlangıçtaki tek dosyalık HTML prototipi, tamamen Kotlin ve Jetpack Compose ile
 yeniden yazıldı; üstüne etkinlik keşfi, sayaç, ebeveyn alanı ve karne geliştirmeleri eklendi.
+Sürüm 4.6 ile ilk açılış tanıtımı, günlük hatırlatıcı, JSON yedekleme ve çevrimdışı
+görsel önbelleği eklendi. Sürüm 4.7 ile uygulama içi **“Ekran yerine sen”** kısa filmi
+geldi: ağlama anında ekran vermenin öğrettiği şeyi anlatan, cihazda saklı bir video.
+Sürüm 4.8 ile film **seslendirildi**: Türkçe anlatım ve özgün, telifsiz müzik eklendi.
+Sürüm 4.9 ile film, sahibinin izniyle 65 saniyelik dikey sürümle değiştirildi; altındaki
+kullanıcı adı **“Ekransız Çocuk”** olarak düzenlendi. Sürüm 4.10 ile etkinlik kartları
+dokununca açıklama sayfasına gidiyor; adımlar büyük kartlara dönüştü ve Kurtarıcı
+sekmesine **6 konulu çocuk güvenliği rehberi** eklendi.
 
 > KVKK anonim mod: isim, fotoğraf, konum veya hesap istenmez. Tüm veriler yalnızca
 > cihazdaki `SharedPreferences` alanında tutulur, sunucuya hiçbir şey gönderilmez.
@@ -31,7 +39,7 @@ Testler:
 .\gradlew.bat :app:testDebugUnitTest
 ```
 
-51 birim testi (filtreler, güvenlik kuralı, günlük kaydı, seri/streak, CSV, geri navigasyon, katalog ayrıştırma/doğrulama, ruh hali notları, otomatik senkron ve yedek kaynak) geçiyor.
+84 birim testi (filtreler, güvenlik kuralı, günlük kaydı, seri/streak, CSV, geri navigasyon, katalog ayrıştırma/doğrulama, ruh hali notları, otomatik senkron, yedek kaynak, yedekleme/geri yükleme, tanıtım akışı, hatırlatıcı ve video gezinmesi) geçiyor.
 
 ---
 
@@ -39,12 +47,14 @@ Testler:
 
 | Sekme | Ne yapar |
 |---|---|
+| İlk açılış | 3 adımlı tanıtım: reklamsız/çevrimdışı/gizlilik özeti ve yaş grubu seçimi |
 | 🏠 **Ana ekran** | Yaş grubu + ruh hali seçimi, regülasyon modu, oyun listesi, sürpriz oyun, **günün etkinliği**, favoriler |
 | 🎯 **Etkinlikler** | Arama, 3 hızlı filtre, gelişim alanı + ruh hali filtresi, 4 sıralama modu, günün etkinliği, **liste/galeri görünümü**, dış katalog girişi |
 | 🧺 **Malzemeler** | "Evde ne var?" tersine filtre, "bir malzeme eksik" önerileri |
-| ⏱️ **Kurtarıcı** | Mutfak / ev işi / yol / yorgunluk oyunları, 60 sn nefes molası, güvenli keşif listesi, oyuncak rotasyonu, krizsiz kapatma rehberi |
-| 📊 **Karne** | Haftalık halka, süre/puan/seri kartları, **radar grafiği**, **oyun takvimi ısı haritası**, **günlük süre sütunları**, rozetler, CSV dışa aktarma |
-| Etkinlik detayı | Malzemeler, kazanımlar, kök değer, adım adım yönergeler (tiklenebilir), güvenlik notu, iletişim ipucu, **yaşa göre odaklanma sayacı**, WhatsApp'ta eşe gönder |
+| ⏱️ **Kurtarıcı** | Mutfak / ev işi / yol / yorgunluk oyunları, **“Ekran yerine sen” kısa filmi**, 60 sn nefes molası, **6 konulu çocuk güvenliği rehberi (dokununca açıklama)**, oyuncak rotasyonu, krizsiz kapatma rehberi |
+| 📊 **Karne** | Haftalık halka, süre/puan/seri kartları, **radar grafiği**, **oyun takvimi ısı haritası**, **günlük süre sütunları**, rozetler, CSV dışa aktarma, **JSON yedekleme/geri yükleme**, **günlük hatırlatıcı** |
+| Etkinlik detayı | Malzemeler, **büyük numaralı adım kartları**, **Kazanım** ve **Ebeveyn İpucu** kartları, kök değer, güvenlik notu, **yaşa göre odaklanma sayacı**, WhatsApp'ta eşe gönder |
+| Güvenlik detayı | Listeden dokununca açılan açıklama sayfası: başlıklar, **önemli güvenlik uyarısı**, kaynak notu ve “kontrolü tamamladım” işareti |
 | Etkinlik günlüğü | Ruh hali + tasarruf edilen dakika + etkileşim gözlemleri → +30 puan |
 | 📡 **Katalog** | Bulut kataloğu durumu + elle güncelle; ileri düzeyde URL/dosya/pano/şablon |
 
@@ -120,11 +130,13 @@ depodan** yüklenir:
 
 - Katalogdaki `images` haritası 119 etkinlik kimliğini görsele bağlar (yerleşikler dahil)
 - Kart ve detay ekranı görseli indirir; başarısızsa Canvas çizimine döner
+- **Çevrimdışı önbellek:** indirilen görseller `cacheDir/covers` altında saklanır
+  (en fazla 40 MB, en eski dosyalar temizlenir); internet kesilse de son görseller açılır
 - **Kullanıcı fotoğrafı:** detay ekranında “🖼 Kendi fotoğrafımı ekle” ile cihazdan
   fotoğraf seçilir, 1400 px'e küçültülüp JPEG olarak saklanır ve o cihazda öncelik alır
 - Görseli değiştirmek için aynı adla dosyayı güncellemek yeterli (6 saat içinde yansır)
 
-## 5. Görselleştirme
+## 6. Görselleştirme
 
 - **Canvas çizimleri:** her etkinliğin malzemesine/gelişim alanına göre çizilen 17 sahne
   (su, blok, fener, ayna, kâğıt, köpük, minder, kavanoz, kumaş, doğa, konuşma, yapboz…).
@@ -143,7 +155,7 @@ depodan** yüklenir:
 
 ---
 
-## 6. Mimari
+## 7. Mimari
 
 ```
 app/src/main/java/com/ekransizcocuk/
@@ -155,17 +167,26 @@ app/src/main/java/com/ekransizcocuk/
 │   ├── DefaultCatalogSources.kt # gömülü katalog adresleri (birincil + CDN yedeği)
 │   ├── CatalogImport.kt         # JSON/CSV ayrıştırma, doğrulama, şablon üretimi
 │   ├── RemoteCatalogClient.kt   # URL'den indirme (15 sn zaman aşımı, 2 MB sınır)
+│   ├── ReminderContent.kt       # günün hatırlatıcısı için deterministik etkinlik seçimi
+│   ├── UserBackup.kt            # sürümlü JSON yedek/geri yükleme, doğrulama ve sınırlar
 │   └── UserRepository.kt        # UserStateStore + SharedPreferences (JSON) — dış katalog dahil
+├── notification/
+│   └── ReminderScheduler.kt     # WorkManager günlük hatırlatıcı + kanal + bildirim
 └── ui/
-    ├── App.kt                   # iskelet: başlık, ekran geçişleri (AnimatedContent), alt bar, toast
-    ├── AppViewModel.kt          # durum + filtreleme + sayaç + karne + içe aktarma akışı
+    ├── App.kt                   # iskelet: onboarding kapısı, ekran geçişleri, hatırlatıcı eşitleme
+    ├── AppViewModel.kt          # durum + filtreleme + sayaç + karne + yedekleme + tanıtım
     ├── components/
     │   ├── Components.kt        # ActivityCard, MoodPicker, AgePicker, HeroCard, PrimaryButton...
     │   ├── ActivityArt.kt       # Canvas ile 17 etkinlik sahnesi + küçük görsel
+    │   ├── ActivityCover.kt     # uzak görsel + bellek/disk önbelleği + cihaz fotoğrafı
     │   └── Charts.kt            # radar, ısı haritası, sütun grafiği
     ├── theme/Theme.kt           # açık/koyu palet (HTML'deki renklerin Compose karşılığı)
-    └── screens/                 # Home, Activities, Materials, Daily, Stats, Detail, Journal, CatalogSource
+    └── screens/                 # Home, Activities, Materials, Daily, Stats, Detail, Journal, CatalogSource, Onboarding, Video
 ```
+
+Ek kaynaklar: `res/mipmap-anydpi-v26/` adaptive icon, `res/drawable/ic_notification.xml`
+bildirim simgesi, `res/raw/ekran_yerine_sen.mp4` gömülü sesli kısa film (~8,2 MB),
+`keystore.properties.example` release imza örneği.
 
 - **Tek yönlü durum akışı**: `AppViewModel` içindeki `mutableStateOf` alanları; ekranlar
   yalnızca olay gönderir (`vm.toggleMood(...)`), durumu okur.
@@ -176,7 +197,7 @@ app/src/main/java/com/ekransizcocuk/
 
 ---
 
-## 7. İçerik ekleme
+## 8. İçerik ekleme
 
 `data/ActivityCatalog.kt` içindeki listeye yeni blok eklemek yeterli:
 
@@ -198,3 +219,92 @@ Activity(
 ```
 
 Testler yeni içeriği otomatik doğrular (benzersiz id, boş adım/ipucu yok, geçerli yaş indeksi).
+
+---
+
+## 9. Sürüm 4.6 geliştirmeleri
+
+### İlk açılış tanıtımı
+Yeni kurulumlarda 3 adımlı tanıtım gösterilir: uygulamanın ne yaptığı, reklamsız /
+çevrimdışı çalıştığı ve verilerin cihazda kaldığı anlatılır; son adımda yaş grubu
+seçilir. Güncelleme alan eski kullanıcılar tanıtımı tekrar görmez
+(`UserState.onboardingDone`, eski kayıtlarda varsayılan `true`).
+
+### JSON yedekleme ve geri yükleme
+Karne ekranındaki **Yedekleme** bölümünden tüm kullanıcı verisi tek JSON dosyasına
+yazılır ve geri yüklenir. Yedek `schema`, `exportedAt` ve sürüm alanları içerir;
+4 MB sınırı, alan doğrulama ve güvenli aralığa çekme uygulanır. Geri yükleme önce
+onay diyaloğu gösterir; cihazdan eklenen kapak fotoğrafları korunur.
+
+### Günlük hatırlatıcı
+Karne ekranından açılıp kapatılır; saat 09:00 / 12:00 / 19:00 / 21:00 arasından
+seçilir. Android 13+ için bildirim izni istenir. Zamanlama WorkManager
+`PeriodicWorkRequest` ile yapılır; uygulama kapalıyken de günde bir kez, o günün
+yaşa uygun ve küçük parça güvenliği olan etkinliğini hatırlatır. Bildirimde reklam
+veya kişisel veri yoktur.
+
+### Çevrimdışı görsel önbelleği
+Uzak kapak ve adım görselleri indirildikten sonra `cacheDir/covers` altında saklanır.
+Önbellek 40 MB ile sınırlıdır; sınır aşılırsa en eski dosyalar silinir. Böylece
+internet yokken son görülen görseller açılmaya devam eder.
+
+### Play Store hazırlığı
+Adaptive icon ve `roundIcon`, sürüm `4.10` / `versionCode 11`, isteğe bağlı
+`keystore.properties` tabanlı release imzası eklendi. Ayrıntılı kontrol listesi:
+**[docs/MAGAZA.md](docs/MAGAZA.md)** · gizlilik politikası:
+**[docs/GIZLILIK.md](docs/GIZLILIK.md)**.
+
+---
+
+## 10. “Ekran yerine sen” filmi (4.7–4.9)
+
+Kurtarıcı ekranındaki **🎬 Ekran yerine sen** kartı, uygulama içinde sesli, dikey bir
+film açar. İçerik, her ağlamada ekran verildiğinde çocuğun sakinleşmeyi değil ekrana
+kaçmayı öğrendiğini; gerçek ihtiyacın ekran değil ebeveyn olduğunu anlatır.
+
+- **4.7:** Uygulamanın paletiyle kodla üretilmiş 24 sn'lik sessiz motion-graphic
+  (1080×1920, 24 fps, H.264); Türkçe altyazılar videoya gömülüydü.
+- **4.8:** Aynı film seslendirildi: `tr-TR-EmelNeural` ile Türkçe anlatım ve kodla
+  üretilen telifsiz müzik (F#m–D–Bm–A–E–A); anlatım sırasında müzik otomatik alçalır,
+  çıkış −16 LUFS.
+- **4.9:** Film, sahibinin izniyle 65 sn'lik dikey sürümle değiştirildi. Kaynak
+  WhatsApp kopyası olduğu için 360×640 çözünürlükteydi; 1080×1920'ye ölçeklendi
+  (hafif keskinleştirme ve gürültü azaltma). Alt-ortadaki `@createdbyderya` ibaresi
+  kapatılıp yerine **“Ekransız Çocuk”** rozeti yerleştirildi; ses −16 LUFS'a
+  normalize edildi.
+- **Çevrimdışı:** Dosya `res/raw/ekran_yerine_sen.mp4` içinde APK'ya gömülüdür;
+  internet gerekmez, izlenme verisi toplanmaz. Ses de cihazdan çalar.
+- **Oynatıcı:** Media3 ExoPlayer + Compose denetimleri (oynat/duraklat, zaman çizelgesi,
+  tekrar izle, sesi kapat/aç). Ses odağı istenir; başka bir uygulama ses çalıyorsa
+  duraklatılır. Uygulama arka plana geçince video durur; ekrandan çıkınca oynatıcı
+  kaynakları bırakır. Geri tuşu Kurtarıcı sekmesine döner.
+- **Video altı not:** Üç maddelik özet, videonun ana fikrini yazılı olarak da verir;
+  sesi kapatan veya sessiz ortamda izleyen ebeveyn için altyazılar her zaman görünür.
+
+Yeniden üretmek gerekirse üretim betiği depo dışında tutuldu; video tamamen statik bir
+kaynak olduğu için uygulama derlemesi için gerekli değildir.
+
+---
+
+## 11. Etkinlik açıklamaları ve güvenlik rehberi (4.10)
+
+Kartlar artık “Açıklamayı gör ›” ipucuyla, dokununca ne olacağını açıkça söyler.
+Etkinlik detayı üç görseldeki okuma düzenine yaklaştırıldı:
+
+- **Büyük adım kartları:** her adım 46 dp numaralı daire, 17 sp metin ve
+  “tamamlamak için dokun” durumu ile gösterilir; tamamlanan adım yumuşak yeşil zemine
+  geçer ve ilerleme çubuğu güncellenir.
+- **Kazanım kartı:** kazanımlar “Kazanım: … ve …” cümlesine dönüştürülür; kök değer
+  aynı kartta vurgulanır.
+- **Ebeveyn İpucu kartı:** iletişim ipucu, etkinliğin sonunda tek parça hâlinde okunur.
+- **Güvenlik rehberi:** Kurtarıcı sekmesindeki liste 6 konuya dönüştürüldü —
+  Evde Güvenli Oyun Alanı, Küçük Parça ve Boğulma Riski, Su ve Duyusal Oyun Güvenliği,
+  Oyuncak ve Malzeme Güvenliği, Güvenli Keşif Kontrol Listesi, Yetişkin Gözetimi.
+- **Dokununca açıklama:** her konu kendi sayfasında numaralı başlıklara ayrılır;
+  “Önemli güvenlik uyarısı” kutusu ve kaynak notu gösterilir. Sayfa sonundaki düğme
+  maddeyi kontrol listesinde tamamlandı olarak işaretler; listedeki ilerleme ve ✓
+  işareti cihazda saklanır.
+- **Çevrimdışı ve reklamsız:** tüm metinler uygulama içindedir; güvenlik rehberi
+  internet gerektirmez, hiçbir veri toplamaz.
+- **Navigasyon:** güvenlik detayından geri tuşu Kurtarıcı sekmesine döner; alt sekme
+  çubuğu Kurtarıcı’yı seçili tutar.

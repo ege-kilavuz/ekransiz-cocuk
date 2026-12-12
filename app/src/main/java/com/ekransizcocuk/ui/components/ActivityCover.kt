@@ -1,5 +1,6 @@
 package com.ekransizcocuk.ui.components
 
+import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import androidx.compose.animation.Crossfade
@@ -28,6 +29,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
+import java.security.MessageDigest
 
 /** İndirilen görseller için küçük bellek önbelleği (uygulama oturumu boyunca). */
 private object BitmapCache {
@@ -46,38 +48,109 @@ private object BitmapCache {
     }
 }
 
-/**
- * Görseli indirir ve belleği korumak için en fazla [maxSide] piksele küçültür.
- * 600x600 kaynak, kartlarda 360 px olarak çözülür.
- */
-private suspend fun download(url: String, maxSide: Int): Bitmap? = withContext(Dispatchers.IO) {
-    runCatching {
-        val connection = URL(url).openConnection() as HttpURLConnection
-        connection.connectTimeout = 12_000
-        connection.readTimeout = 15_000
-        connection.instanceFollowRedirects = true
-        connection.setRequestProperty("User-Agent", "EkransizCocuk/4.4 (Android)")
-        try {
-            if (connection.responseCode !in 200..299) return@runCatching null
-            val bytes = connection.inputStream.use { it.readBytes() }
-            if (bytes.size > 3_000_000) return@runCatching null
+/** Disk önbelleği üst sınırı: 40 MB. Aşılırsa en eski dosyalar silinir. */
+private const val MAX_DISK_CACHE_BYTES = 40L * 1024 * 1024
+private const val DISK_CACHE_DIR = "covers"
 
-            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-            BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
-            val longest = maxOf(bounds.outWidth, bounds.outHeight).coerceAtLeast(1)
-            var sample = 1
-            while (longest / (sample * 2) >= maxSide) sample *= 2
+private fun coverCacheDir(context: Context): File =
+    File(context.cacheDir, DISK_CACHE_DIR).apply { mkdirs() }
 
-            val options = BitmapFactory.Options().apply {
-                inSampleSize = sample
-                inPreferredConfig = Bitmap.Config.ARGB_8888
-            }
-            BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options)
-        } finally {
-            connection.disconnect()
-        }
-    }.getOrNull()
+/** URL + çözünürlükten kararlı bir dosya adı üretir. */
+private fun coverCacheKey(url: String, maxSide: Int): String {
+    val digest = MessageDigest.getInstance("SHA-1")
+        .digest("$url@$maxSide".toByteArray(Charsets.UTF_8))
+    return digest.joinToString("") { "%02x".format(it) } + ".img"
 }
+
+private fun decodeSampled(bytes: ByteArray, maxSide: Int): Bitmap? {
+    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+    BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+    val longest = maxOf(bounds.outWidth, bounds.outHeight).coerceAtLeast(1)
+    var sample = 1
+    while (longest / (sample * 2) >= maxSide) sample *= 2
+
+    val options = BitmapFactory.Options().apply {
+        inSampleSize = sample
+        inPreferredConfig = Bitmap.Config.ARGB_8888
+    }
+    return BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options)
+}
+
+private fun decodeSampled(file: File, maxSide: Int): Bitmap? {
+    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+    BitmapFactory.decodeFile(file.absolutePath, bounds)
+    val longest = maxOf(bounds.outWidth, bounds.outHeight).coerceAtLeast(1)
+    var sample = 1
+    while (longest / (sample * 2) >= maxSide) sample *= 2
+
+    val options = BitmapFactory.Options().apply {
+        inSampleSize = sample
+        inPreferredConfig = Bitmap.Config.ARGB_8888
+    }
+    return BitmapFactory.decodeFile(file.absolutePath, options)
+}
+
+/** Toplam boyut sınırı aşılırsa en eski dosyaları siler. */
+private fun trimDiskCache(dir: File) {
+    val files = dir.listFiles()?.filter { it.isFile } ?: return
+    var total = files.sumOf { it.length() }
+    if (total <= MAX_DISK_CACHE_BYTES) return
+    files.sortedBy { it.lastModified() }.forEach { file ->
+        if (total <= MAX_DISK_CACHE_BYTES) return@forEach
+        val length = file.length()
+        if (file.delete()) total -= length
+    }
+}
+
+private fun fetchBytes(url: String): ByteArray? {
+    val connection = URL(url).openConnection() as HttpURLConnection
+    connection.connectTimeout = 12_000
+    connection.readTimeout = 15_000
+    connection.instanceFollowRedirects = true
+    connection.setRequestProperty("User-Agent", "EkransizCocuk/4.6 (Android)")
+    return try {
+        if (connection.responseCode !in 200..299) return null
+        val bytes = connection.inputStream.use { it.readBytes() }
+        if (bytes.size > 3_000_000) null else bytes
+    } finally {
+        connection.disconnect()
+    }
+}
+
+/**
+ * Görseli diskten okur; yoksa indirir, diske yazar ve belleği korumak için en fazla
+ * [maxSide] piksele küçültür. Böylece internet kesildiğinde son görülen kapaklar açılır.
+ */
+private suspend fun loadCover(context: Context, url: String, maxSide: Int): Bitmap? =
+    withContext(Dispatchers.IO) {
+        runCatching {
+            val dir = coverCacheDir(context)
+            val file = File(dir, coverCacheKey(url, maxSide))
+
+            if (file.exists() && file.length() > 0) {
+                val cached = decodeSampled(file, maxSide)
+                if (cached != null) {
+                    file.setLastModified(System.currentTimeMillis())
+                    return@runCatching cached
+                }
+                file.delete()
+            }
+
+            val bytes = fetchBytes(url) ?: return@runCatching null
+            val bitmap = decodeSampled(bytes, maxSide) ?: return@runCatching null
+
+            runCatching {
+                val temp = File(dir, "${file.name}.tmp")
+                temp.writeBytes(bytes)
+                if (!temp.renameTo(file)) {
+                    file.writeBytes(bytes)
+                    temp.delete()
+                }
+                trimDiskCache(dir)
+            }
+            bitmap
+        }.getOrNull()
+    }
 
 /**
  * Etkinlik kapağı.
@@ -137,12 +210,13 @@ private fun RemoteCover(
     contentScale: ContentScale = ContentScale.Crop
 ) {
     val key = "$url@$maxSide"
+    val context = LocalContext.current
     var bitmap by remember(key) { mutableStateOf(BitmapCache.get(key)) }
     var failed by remember(key) { mutableStateOf(false) }
 
     LaunchedEffect(key) {
         if (bitmap == null) {
-            val loaded = download(url, maxSide)
+            val loaded = loadCover(context, url, maxSide)
             if (loaded != null) {
                 BitmapCache.put(key, loaded)
                 bitmap = loaded

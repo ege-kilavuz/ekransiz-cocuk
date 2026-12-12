@@ -3,6 +3,10 @@
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.Manifest
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
@@ -20,11 +24,15 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -39,10 +47,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
 import com.ekransizcocuk.data.AfterMood
 import com.ekransizcocuk.data.Domain
 import com.ekransizcocuk.data.Catalog
 import com.ekransizcocuk.data.formatClock
+import com.ekransizcocuk.notification.ReminderScheduler
 import com.ekransizcocuk.ui.AppViewModel
 import com.ekransizcocuk.ui.components.ContentPadding
 import com.ekransizcocuk.ui.components.ActivityHeatmap
@@ -51,9 +62,14 @@ import com.ekransizcocuk.ui.components.DomainRadarChart
 import com.ekransizcocuk.ui.components.EmptyCard
 import com.ekransizcocuk.ui.components.GhostButton
 import com.ekransizcocuk.ui.components.InfoCard
+import com.ekransizcocuk.ui.components.PrimaryButton
 import com.ekransizcocuk.ui.components.SectionTitle
+import com.ekransizcocuk.ui.components.SelectChip
 import com.ekransizcocuk.ui.components.Tag
 import com.ekransizcocuk.ui.theme.LocalExtraColors
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -61,7 +77,77 @@ import kotlin.math.roundToInt
 fun StatsScreen(vm: AppViewModel) {
     val extra = LocalExtraColors.current
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val stats = vm.stats()
+
+    val exportBackup = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument("application/json")
+    ) { uri ->
+        if (uri != null) {
+            scope.launch {
+                val ok = runCatching {
+                    withContext(Dispatchers.IO) {
+                        context.contentResolver.openOutputStream(uri)?.use { output ->
+                            output.write(vm.backupJson().toByteArray(Charsets.UTF_8))
+                        } ?: error("Dosya açılamadı")
+                    }
+                }.isSuccess
+                vm.showToast(if (ok) "Yedek dosyası kaydedildi 📤" else "Yedek kaydedilemedi")
+            }
+        }
+    }
+
+    val importBackup = rememberLauncherForActivityResult(
+        ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null) {
+            scope.launch {
+                val text = runCatching {
+                    withContext(Dispatchers.IO) {
+                        context.contentResolver.openInputStream(uri)
+                            ?.bufferedReader(Charsets.UTF_8)
+                            ?.use { it.readText() }
+                    }
+                }.getOrNull()
+                if (text.isNullOrBlank()) {
+                    vm.showToast("Yedek dosyası okunamadı")
+                } else {
+                    vm.prepareRestore(text)
+                }
+            }
+        }
+    }
+
+    val requestNotifications = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) {
+            vm.setRemindersEnabled(true)
+            vm.showToast("Günlük hatırlatıcı açıldı 🔔")
+        } else {
+            vm.setRemindersEnabled(false)
+            vm.showToast("Bildirim izni verilmedi; hatırlatıcı kapalı kaldı")
+        }
+    }
+
+    fun enableReminders() {
+        val needsRuntimePermission = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(
+                context,
+                Manifest.permission.POST_NOTIFICATIONS
+            ) != android.content.pm.PackageManager.PERMISSION_GRANTED
+        when {
+            needsRuntimePermission -> requestNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
+            !NotificationManagerCompat.from(context).areNotificationsEnabled() ->
+                vm.showToast("Bildirimler sistem ayarlarından kapalı; izin verip tekrar deneyin")
+            else -> {
+                ReminderScheduler.ensureChannel(context)
+                vm.setRemindersEnabled(true)
+                vm.showToast("Günlük hatırlatıcı açıldı 🔔")
+            }
+        }
+    }
+
     val weekCount = stats.weekLogs.size
     val weekPercent = ((weekCount * 100f) / 7f).roundToInt().coerceIn(0, 100)
 
@@ -319,6 +405,119 @@ fun StatsScreen(vm: AppViewModel) {
         }
 
         item {
+            SectionTitle("Yedekleme", trailing = "JSON")
+            InfoCard(
+                title = "Verileriniz yalnızca bu cihazda",
+                body = "Telefon değiştirmeden önce yedek alın: yaş grubu, favoriler, günlük " +
+                    "kayıtları ve listeler tek dosyada saklanır. Cihazdan eklediğiniz kapak " +
+                    "fotoğrafları yedeğe dahil değildir.",
+                bg = extra.indigoBg,
+                fg = extra.indigo,
+                emoji = "🗂"
+            )
+            Spacer(Modifier.height(4.dp))
+            PrimaryButton(
+                text = "📤 Yedek dosyası oluştur",
+                onClick = { exportBackup.launch(vm.backupFileName()) }
+            )
+            GhostButton(
+                text = "📥 Yedekten geri yükle",
+                onClick = {
+                    vm.cancelRestore()
+                    importBackup.launch(
+                        arrayOf("application/json", "text/plain", "application/octet-stream")
+                    )
+                }
+            )
+            vm.restoreError?.let { message ->
+                Text(
+                    text = message,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error
+                )
+            }
+        }
+
+        item {
+            SectionTitle(
+                "Günlük hatırlatıcı",
+                trailing = if (vm.user.remindersEnabled) "Açık" else "Kapalı"
+            )
+            InfoCard(
+                title = "Ekranı bırakmayı kolaylaştırın",
+                body = "Her gün seçtiğiniz saatte bugünün ekransız oyununu hatırlatan tek bir " +
+                    "bildirim gönderilir. Bildirimler reklam içermez; tercihinizi istediğiniz " +
+                    "an kapatabilirsiniz.",
+                bg = MaterialTheme.colorScheme.surfaceVariant,
+                fg = MaterialTheme.colorScheme.onSurfaceVariant,
+                emoji = "🔔"
+            )
+            Spacer(Modifier.height(6.dp))
+            Surface(
+                shape = RoundedCornerShape(20.dp),
+                color = MaterialTheme.colorScheme.surface,
+                shadowElevation = 1.dp
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 14.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "Günlük hatırlat",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                        Text(
+                            text = if (vm.user.remindersEnabled) {
+                                "Saat ${"%02d".format(vm.user.reminderHour)}:00 · yalnızca cihazda"
+                            } else {
+                                "Kapalıyken hiçbir bildirim gönderilmez"
+                            },
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Switch(
+                        checked = vm.user.remindersEnabled,
+                        onCheckedChange = { enabled ->
+                            if (enabled) {
+                                enableReminders()
+                            } else {
+                                vm.setRemindersEnabled(false)
+                                vm.showToast("Hatırlatıcı kapatıldı")
+                            }
+                        }
+                    )
+                }
+            }
+            if (vm.user.remindersEnabled) {
+                Spacer(Modifier.height(10.dp))
+                Text(
+                    text = "Hatırlatma saati",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(Modifier.height(6.dp))
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    listOf(9, 12, 19, 21).forEach { hour ->
+                        SelectChip(
+                            label = "%02d:00".format(hour),
+                            selected = vm.user.reminderHour == hour,
+                            onClick = { vm.setReminderHour(hour) }
+                        )
+                    }
+                }
+            }
+            Spacer(Modifier.height(14.dp))
+        }
+
+        item {
             Spacer(Modifier.height(14.dp))
             GhostButton(
                 text = if (vm.showCsv) "Veri tablosunu gizle"
@@ -372,6 +571,28 @@ fun StatsScreen(vm: AppViewModel) {
             )
             Spacer(Modifier.height(12.dp))
         }
+    }
+
+    val pending = vm.pendingRestore
+    val pendingState = pending?.state
+    if (pendingState != null) {
+        AlertDialog(
+            onDismissRequest = vm::cancelRestore,
+            title = { Text("Yedek geri yüklensin mi?") },
+            text = {
+                Text(
+                    "${pending.logCount} günlük kaydı ve ${pending.favoriteCount} favori " +
+                        "mevcut kayıtların yerine geçecek. Cihazınızdaki kapak fotoğrafları korunur. " +
+                        "Bu işlem geri alınamaz."
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = vm::applyRestore) { Text("Geri yükle") }
+            },
+            dismissButton = {
+                TextButton(onClick = vm::cancelRestore) { Text("Vazgeç") }
+            }
+        )
     }
 }
 

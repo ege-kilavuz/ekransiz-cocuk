@@ -71,7 +71,12 @@ class UserRepository(context: Context) : UserStateStore {
                 externalSourceUrl = json.optString("externalSourceUrl").takeIf { it.isNotBlank() },
                 externalSyncedAt = if (json.has("externalSyncedAt")) json.optLong("externalSyncedAt") else null,
                 autoSyncAt = if (json.has("autoSyncAt")) json.optLong("autoSyncAt") else null,
-                remoteRev = if (json.has("remoteRev")) json.optInt("remoteRev") else null
+                remoteRev = if (json.has("remoteRev")) json.optInt("remoteRev") else null,
+                // Eski sürümden gelen kayıtlarda anahtar yoktur; kullanıcıyı tanıtımla
+                // tekrar karşılamamak için varsayılan "tamamlandı" kabul edilir.
+                onboardingDone = if (json.has("onboardingDone")) json.optBoolean("onboardingDone") else true,
+                remindersEnabled = json.optBoolean("remindersEnabled", false),
+                reminderHour = json.optInt("reminderHour", 19).coerceIn(0, 23)
             )
         }.getOrDefault(UserState())
     }
@@ -93,6 +98,9 @@ class UserRepository(context: Context) : UserStateStore {
             state.externalSyncedAt?.let { put("externalSyncedAt", it) }
             state.autoSyncAt?.let { put("autoSyncAt", it) }
             state.remoteRev?.let { put("remoteRev", it) }
+            put("onboardingDone", state.onboardingDone)
+            put("remindersEnabled", state.remindersEnabled)
+            put("reminderHour", state.reminderHour)
 
             val logs = JSONArray()
             state.logs.forEach { e ->
