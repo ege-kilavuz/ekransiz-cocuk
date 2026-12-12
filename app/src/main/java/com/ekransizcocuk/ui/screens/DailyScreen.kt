@@ -37,13 +37,13 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import com.ekransizcocuk.data.BreathingTips
 import com.ekransizcocuk.data.Context
 import com.ekransizcocuk.data.SafeHomeChecklist
+import com.ekransizcocuk.data.SafetyGuides
 import com.ekransizcocuk.data.SoftScreenOffSteps
 import com.ekransizcocuk.data.ToyRotationHint
 import com.ekransizcocuk.ui.AppViewModel
@@ -206,7 +206,7 @@ fun DailyScreen(vm: AppViewModel) {
             }
         }
 
-        // Güvenli keşif kontrol listesi
+        // Çocuk güvenliği rehberi: listeye dokununca açıklama sayfası açılır.
         item {
             Spacer(Modifier.height(12.dp))
             Surface(
@@ -220,36 +220,62 @@ fun DailyScreen(vm: AppViewModel) {
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("🛡 Güvenli keşif alanı", style = MaterialTheme.typography.titleMedium)
+                        Text("🛡 Çocuk güvenliği", style = MaterialTheme.typography.titleMedium)
                         Text(
-                            text = "$checklistCount/${SafeHomeChecklist.size}",
+                            text = "$checklistCount/${SafetyGuides.size}",
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.primary
                         )
                     }
                     Text(
-                        text = "Siz mutfaktayken çocuğun güvenle oynayabilmesi için 5 madde:",
+                        text = "Güvenli oyun, mutlu keşif. Etkinliklere başlamadan önce " +
+                            "ortamı ve malzemeleri kontrol edin. Açıklamak için dokunun.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 2.dp, bottom = 6.dp)
+                        modifier = Modifier.padding(top = 2.dp, bottom = 4.dp)
                     )
-                    SafeHomeChecklist.forEach { item ->
-                        val checked = item in vm.user.checklist
+                    SafetyGuides.forEach { guide ->
+                        val done = guide.checkKey in vm.user.checklist
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clickable { vm.toggleChecklist(item) }
-                                .padding(vertical = 7.dp),
+                                .clickable { vm.openSafetyGuide(guide.id) }
+                                .padding(vertical = 8.dp),
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
-                            Text(if (checked) "✅" else "⬜", fontSize = 18.sp)
+                            Box(
+                                modifier = Modifier
+                                    .size(42.dp)
+                                    .background(
+                                        if (done) extra.successBg
+                                        else MaterialTheme.colorScheme.surfaceVariant,
+                                        RoundedCornerShape(14.dp)
+                                    ),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(guide.emoji, fontSize = 20.sp)
+                            }
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = guide.title,
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                                Text(
+                                    text = guide.subtitle,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 2,
+                                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                                )
+                            }
                             Text(
-                                text = item,
-                                style = MaterialTheme.typography.bodyMedium,
-                                textDecoration = if (checked) TextDecoration.LineThrough else null,
-                                color = if (checked) MaterialTheme.colorScheme.onSurfaceVariant
-                                else MaterialTheme.colorScheme.onSurface
+                                text = if (done) "✓" else "›",
+                                fontSize = 18.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = if (done) MaterialTheme.colorScheme.primary
+                                else MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                     }

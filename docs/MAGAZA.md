@@ -10,7 +10,7 @@ ve mağaza formlarında verilecek yanıtları özetler.
 | Alan | Değer |
 |---|---|
 | Uygulama kimliği | `com.ekransizcocuk` |
-| Sürüm | `4.9` (versionCode `10`) |
+| Sürüm | `4.10` (versionCode `11`) |
 | minSdk / targetSdk | 24 / 35 |
 | Dil | Türkçe |
 | Fiyat | Ücretsiz |
@@ -121,6 +121,7 @@ Uygulama yalnızca iki izin kullanır:
 > • 119 etkinlik: motor, dil ve bilişsel gelişim alanlarına göre
 > • “Evde ne var?” tersine malzeme filtresi
 > • Adım adım yönergeler ve ebeveyne iletişim ipuçları
+> • Dokununca açılan etkinlik açıklamaları ve 6 konulu güvenlik rehberi
 > • Yaşa göre odaklanma sayacı
 > • Haftalık gelişim karnesi ve oyun takvimi
 > • Mutfak, yolculuk ve yorgunluk anları için kurtarıcı oyunlar
@@ -165,6 +166,12 @@ $env:JAVA_HOME = "C:\Program Files\Microsoft\jdk-17.0.21.21-hotspot"
 ---
 
 ## 6. Sürüm notu şablonu
+
+> **4.10**
+> • Etkinlik detayı yenilendi: büyük numaralı adım kartları, Kazanım ve Ebeveyn İpucu kartları
+> • Kartlara “Açıklamayı gör ›” ipucu eklendi; dokununca açıklama açılıyor
+> • Kurtarıcı sekmesine 6 konulu çocuk güvenliği rehberi eklendi
+> • Her güvenlik konusu kendi açıklama sayfasını açıyor: başlıklar, uyarı kutusu, kaynak ve “kontrolü tamamladım”
 
 > **4.9**
 > • “Ekran yerine sen” filmi, sahibinin izniyle 65 sn'lik dikey sürümle değiştirildi

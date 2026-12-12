@@ -37,6 +37,7 @@ import com.ekransizcocuk.ui.screens.HomeScreen
 import com.ekransizcocuk.ui.screens.JournalScreen
 import com.ekransizcocuk.ui.screens.MaterialsScreen
 import com.ekransizcocuk.ui.screens.OnboardingScreen
+import com.ekransizcocuk.ui.screens.SafetyDetailScreen
 import com.ekransizcocuk.ui.screens.StatsScreen
 import com.ekransizcocuk.ui.screens.VideoScreen
 
@@ -105,6 +106,7 @@ fun App(vm: AppViewModel) {
                             Screen.JOURNAL -> JournalScreen(vm)
                             Screen.CATALOG -> CatalogSourceScreen(vm)
                             Screen.VIDEO -> VideoScreen(vm)
+                            Screen.SAFETY_DETAIL -> SafetyDetailScreen(vm)
                         }
                     }
                 }

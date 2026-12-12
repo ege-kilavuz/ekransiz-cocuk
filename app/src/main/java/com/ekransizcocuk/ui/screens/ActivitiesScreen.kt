@@ -481,6 +481,12 @@ private fun GalleryCard(
                         )
                     }
                 }
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text = "Açıkla  ›",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.primary
+                )
             }
         }
     }

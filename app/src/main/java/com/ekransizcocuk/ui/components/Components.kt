@@ -406,6 +406,12 @@ fun ActivityCard(
                         fg = extra.indigo
                     )
                 }
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    text = "Açıklamayı gör  ›",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = colors.primary
+                )
             }
         }
     }

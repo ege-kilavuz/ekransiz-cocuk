@@ -22,6 +22,8 @@ import com.ekransizcocuk.data.LogEntry
 import com.ekransizcocuk.data.Mood
 import com.ekransizcocuk.data.RemoteCatalogClient
 import com.ekransizcocuk.data.RemoteFetch
+import com.ekransizcocuk.data.SafetyGuide
+import com.ekransizcocuk.data.SafetyGuides
 import com.ekransizcocuk.data.SampleExternalActivities
 import com.ekransizcocuk.data.UserState
 import com.ekransizcocuk.data.UserStateStore
@@ -37,7 +39,9 @@ import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
 
-enum class Screen { HOME, ACTIVITIES, MATERIALS, DAILY, STATS, DETAIL, JOURNAL, CATALOG, VIDEO }
+enum class Screen {
+    HOME, ACTIVITIES, MATERIALS, DAILY, STATS, DETAIL, JOURNAL, CATALOG, VIDEO, SAFETY_DETAIL
+}
 
 enum class QuickFilter(val label: String) {
     ALL("Tümü"),
@@ -118,6 +122,10 @@ class AppViewModel(
 
     private var returnScreen by mutableStateOf(Screen.HOME)
     var selectedActivityId by mutableStateOf<String?>(null)
+        private set
+
+    /** Güvenlik rehberi detayında gösterilen madde. */
+    var selectedSafetyGuideId by mutableStateOf<String?>(null)
         private set
 
     var mood by mutableStateOf<Mood?>(null)
@@ -257,6 +265,8 @@ class AppViewModel(
     val ageIndex: Int get() = user.ageIndex
     val ageGroup: AgeGroup get() = AgeGroup.entries[user.ageIndex]
     val selectedActivity: Activity? get() = findActivity(selectedActivityId)
+    val selectedSafetyGuide: SafetyGuide?
+        get() = SafetyGuides.firstOrNull { it.id == selectedSafetyGuideId }
     val targetSeconds: Int get() = ageGroup.focusMinutes * 60
     val remainingSeconds: Int get() = (targetSeconds - elapsedSeconds).coerceAtLeast(0)
     val timerProgress: Float
@@ -282,12 +292,21 @@ class AppViewModel(
         screen = Screen.DETAIL
     }
 
+    /** Güvenlik rehberi maddesinin açıklama sayfasını açar. */
+    fun openSafetyGuide(id: String) {
+        returnScreen = if (screen == Screen.SAFETY_DETAIL) returnScreen else screen
+        selectedSafetyGuideId = id
+        stopTimer()
+        screen = Screen.SAFETY_DETAIL
+    }
+
     fun back() {
         when (screen) {
             Screen.DETAIL -> go(returnScreen)
             Screen.JOURNAL -> go(Screen.DETAIL)
             Screen.CATALOG -> go(Screen.ACTIVITIES)
             Screen.VIDEO -> go(Screen.DAILY)
+            Screen.SAFETY_DETAIL -> go(returnScreen)
             Screen.HOME -> Unit
             else -> go(Screen.HOME)
         }
@@ -300,6 +319,7 @@ class AppViewModel(
         Screen.JOURNAL -> returnScreen
         Screen.CATALOG -> Screen.ACTIVITIES
         Screen.VIDEO -> Screen.DAILY
+        Screen.SAFETY_DETAIL -> Screen.DAILY
         else -> screen
     }
 
