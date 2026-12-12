@@ -53,8 +53,8 @@ Testler:
 | 🧺 **Malzemeler** | "Evde ne var?" tersine filtre, "bir malzeme eksik" önerileri |
 | ⏱️ **Kurtarıcı** | Mutfak / ev işi / yol / yorgunluk oyunları, **“Ekran yerine sen” kısa filmi**, 60 sn nefes molası, **6 konulu çocuk güvenliği rehberi (dokununca açıklama)**, oyuncak rotasyonu, krizsiz kapatma rehberi |
 | 📊 **Karne** | Haftalık halka, süre/puan/seri kartları, **radar grafiği**, **oyun takvimi ısı haritası**, **günlük süre sütunları**, rozetler, CSV dışa aktarma, **JSON yedekleme/geri yükleme**, **günlük hatırlatıcı** |
-| Etkinlik detayı | Malzemeler, **büyük numaralı adım kartları**, **Kazanım** ve **Ebeveyn İpucu** kartları, kök değer, güvenlik notu, **yaşa göre odaklanma sayacı**, WhatsApp'ta eşe gönder |
-| Güvenlik detayı | Listeden dokununca açılan açıklama sayfası: başlıklar, **önemli güvenlik uyarısı**, kaynak notu ve “kontrolü tamamladım” işareti |
+| Etkinlik detayı | Malzemeler, **büyük numaralı adım kartları**, sayfa sonunda **Kazanım** ve **Ebeveyn İpucu** kartları, kök değer, güvenlik notu, **yaşa göre odaklanma sayacı**, WhatsApp'ta eşe gönder |
+| Güvenlik detayı | Listeden dokununca açılan açıklama sayfası: konuya özel **Canvas çizimi**, başlıklar, **önemli güvenlik uyarısı**, kaynak notu ve “kontrolü tamamladım” işareti |
 | Etkinlik günlüğü | Ruh hali + tasarruf edilen dakika + etkileşim gözlemleri → +30 puan |
 | 📡 **Katalog** | Bulut kataloğu durumu + elle güncelle; ileri düzeyde URL/dosya/pano/şablon |
 
@@ -294,16 +294,17 @@ Etkinlik detayı üç görseldeki okuma düzenine yaklaştırıldı:
 - **Büyük adım kartları:** her adım 46 dp numaralı daire, 17 sp metin ve
   “tamamlamak için dokun” durumu ile gösterilir; tamamlanan adım yumuşak yeşil zemine
   geçer ve ilerleme çubuğu güncellenir.
-- **Kazanım kartı:** kazanımlar “Kazanım: … ve …” cümlesine dönüştürülür; kök değer
-  aynı kartta vurgulanır.
-- **Ebeveyn İpucu kartı:** iletişim ipucu, etkinliğin sonunda tek parça hâlinde okunur.
+- **Etkinlik özeti:** sayfanın sonunda yan yana **Kazanım** ve **Ebeveyn İpucu**
+  kartları; kazanımlar tek cümlede birleştirilir, kök değer ve dayanak altlarında kalır.
 - **Güvenlik rehberi:** Kurtarıcı sekmesindeki liste 6 konuya dönüştürüldü —
   Evde Güvenli Oyun Alanı, Küçük Parça ve Boğulma Riski, Su ve Duyusal Oyun Güvenliği,
   Oyuncak ve Malzeme Güvenliği, Güvenli Keşif Kontrol Listesi, Yetişkin Gözetimi.
-- **Dokununca açıklama:** her konu kendi sayfasında numaralı başlıklara ayrılır;
-  “Önemli güvenlik uyarısı” kutusu ve kaynak notu gösterilir. Sayfa sonundaki düğme
-  maddeyi kontrol listesinde tamamlandı olarak işaretler; listedeki ilerleme ve ✓
-  işareti cihazda saklanır.
+- **Dokununca açıklama:** her konu kendi sayfasında başlıklara ayrılır; üstte konuya
+  özel çizim, “Önemli güvenlik uyarısı” kutusu ve kaynak notu gösterilir. Sayfa
+  sonundaki düğme maddeyi kontrol listesinde tamamlandı olarak işaretler; listedeki
+  ilerleme ve ✓ işareti cihazda saklanır.
+- **Çizimler cihazda:** güvenlik görselleri fotoğraf değil, Compose Canvas ile çizilir;
+  internet, izin veya ek dosya gerektirmez.
 - **Çevrimdışı ve reklamsız:** tüm metinler uygulama içindedir; güvenlik rehberi
   internet gerektirmez, hiçbir veri toplamaz.
 - **Navigasyon:** güvenlik detayından geri tuşu Kurtarıcı sekmesine döner; alt sekme
