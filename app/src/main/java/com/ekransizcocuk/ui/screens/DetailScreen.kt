@@ -160,48 +160,6 @@ fun DetailScreen(vm: AppViewModel) {
             }
         }
 
-        item {
-            SectionTitle("🎯 Kazanım")
-            Surface(
-                shape = RoundedCornerShape(24.dp),
-                color = extra.successBg,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(modifier = Modifier.padding(16.dp)) {
-                    Text(
-                        text = "Bu etkinlik şunları destekler",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                    Spacer(Modifier.height(5.dp))
-                    Text(
-                        text = gainSentence(activity.gains),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    Spacer(Modifier.height(12.dp))
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text("🌟", fontSize = 24.sp)
-                        Column {
-                            Text(
-                                text = "Kök değer",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = extra.bilFg.copy(alpha = 0.8f)
-                            )
-                            Text(
-                                text = activity.value,
-                                style = MaterialTheme.typography.titleMedium,
-                                color = extra.bilFg
-                            )
-                        }
-                    }
-                }
-            }
-        }
-
         if (hasStepImage(activity)) {
             item {
                 SectionTitle("🖼 Aşama aşama", trailing = "4 adım")
@@ -343,14 +301,49 @@ fun DetailScreen(vm: AppViewModel) {
         }
 
         item {
-            Spacer(Modifier.height(14.dp))
-            InfoCard(
-                title = "Ebeveyn İpucu",
-                body = activity.tip,
-                bg = extra.indigoBg,
-                fg = extra.indigo,
-                emoji = "💬"
-            )
+            Spacer(Modifier.height(16.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalAlignment = Alignment.Top
+            ) {
+                SummaryCard(
+                    label = "Kazanım",
+                    glyph = "🎯",
+                    body = gainSentence(activity.gains),
+                    bg = extra.successBg,
+                    fg = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.weight(1f)
+                )
+                SummaryCard(
+                    label = "Ebeveyn İpucu",
+                    glyph = "💬",
+                    body = activity.tip,
+                    bg = extra.indigoBg,
+                    fg = extra.indigo,
+                    modifier = Modifier.weight(1f)
+                )
+            }
+            Spacer(Modifier.height(8.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("🌟", fontSize = 20.sp)
+                Column {
+                    Text(
+                        text = "Kök değer",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Text(
+                        text = activity.value,
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                }
+            }
             activity.evidence?.let { evidence ->
                 Spacer(Modifier.height(6.dp))
                 Text(
@@ -602,11 +595,50 @@ private fun TimerCard(vm: AppViewModel, ageGroup: AgeGroup) {
 /** Kazanım maddelerini tek cümlede, doğal Türkçe bağlaçlarla birleştirir. */
 private fun gainSentence(gains: List<String>): String {
     val items = gains.map { it.trim() }.filter { it.isNotEmpty() }
-    if (items.isEmpty()) return "Kazanım: Bu etkinlik çocuğun gelişimini destekler."
+    if (items.isEmpty()) return "Bu etkinlik çocuğun gelişimini destekler."
     val joined = when (items.size) {
         1 -> items[0]
         2 -> "${items[0]} ve ${items[1]}"
         else -> items.dropLast(1).joinToString(", ") + " ve " + items.last()
     }
-    return "Kazanım: $joined."
+    return joined.replaceFirstChar { char ->
+        if (char.isLowerCase()) char.titlecase() else char.toString()
+    } + "."
+}
+
+/** Görseldeki alt bilgi şeridi gibi: başlık, simge ve kısa açıklama. */
+@Composable
+private fun SummaryCard(
+    label: String,
+    glyph: String,
+    body: String,
+    bg: Color,
+    fg: Color,
+    modifier: Modifier = Modifier
+) {
+    Surface(
+        shape = RoundedCornerShape(20.dp),
+        color = bg,
+        modifier = modifier
+    ) {
+        Column(modifier = Modifier.padding(14.dp)) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(7.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(glyph, fontSize = 18.sp)
+                Text(
+                    text = label,
+                    style = MaterialTheme.typography.titleSmall,
+                    color = fg
+                )
+            }
+            Spacer(Modifier.height(6.dp))
+            Text(
+                text = body,
+                style = MaterialTheme.typography.bodySmall.copy(lineHeight = 18.sp),
+                color = MaterialTheme.colorScheme.onSurface
+            )
+        }
+    }
 }

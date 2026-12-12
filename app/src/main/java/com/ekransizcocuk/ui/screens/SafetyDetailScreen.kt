@@ -13,9 +13,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -29,13 +29,14 @@ import androidx.compose.ui.unit.sp
 import com.ekransizcocuk.ui.AppViewModel
 import com.ekransizcocuk.ui.components.ContentPadding
 import com.ekransizcocuk.ui.components.PrimaryButton
+import com.ekransizcocuk.ui.components.SafetyIllustration
 import com.ekransizcocuk.ui.theme.LocalExtraColors
 
 /**
  * Güvenlik rehberi maddesinin açıklama sayfası.
  *
- * Listede kısa görünen konu burada başlıklara ayrılır; uyarı kutusu ve kaynak
- * bilgisiyle birlikte okunur. Sayfa sonundaki düğme, maddeyi kontrol listesinde
+ * Üstte konunun çizimi, ardından numarasız başlıklar ve açıklamalar gelir. Uyarı
+ * kutusu ve kaynak notu sayfanın sonunda; düğme maddeyi kontrol listesinde
  * tamamlandı olarak işaretler.
  */
 @Composable
@@ -47,72 +48,62 @@ fun SafetyDetailScreen(vm: AppViewModel) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = ContentPadding(bottom = 24),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
+        verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
+        item { GuideTopBar(title = guide.title, done = done, onBack = vm::back) }
+
         item {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 4.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = "‹ Geri",
-                    modifier = Modifier
-                        .clickable { vm.back() }
-                        .padding(vertical = 10.dp, horizontal = 4.dp),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.primary
-                )
-                Text(
-                    text = "×",
-                    modifier = Modifier
-                        .clickable { vm.back() }
-                        .padding(vertical = 2.dp, horizontal = 10.dp),
-                    fontSize = 26.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        }
-
-        item { GuideHeader(emoji = guide.emoji, title = guide.title, subtitle = guide.subtitle) }
-
-        itemsIndexed(guide.sections) { index, section ->
             Surface(
-                shape = RoundedCornerShape(22.dp),
+                shape = RoundedCornerShape(24.dp),
                 color = MaterialTheme.colorScheme.surface,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Row(
-                    modifier = Modifier.padding(16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    verticalAlignment = Alignment.Top
-                ) {
-                    Box(
+                Column(modifier = Modifier.padding(10.dp)) {
+                    SafetyIllustration(
+                        guideId = guide.id,
                         modifier = Modifier
-                            .size(30.dp)
-                            .background(MaterialTheme.colorScheme.primaryContainer, CircleShape),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = "${index + 1}",
-                            style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer
-                        )
-                    }
-                    Column(modifier = Modifier.weight(1f)) {
+                            .fillMaxWidth()
+                            .height(196.dp)
+                    )
+                    Text(
+                        text = guide.subtitle,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 10.dp, bottom = 4.dp)
+                    )
+                }
+            }
+        }
+
+        item {
+            Surface(
+                shape = RoundedCornerShape(24.dp),
+                color = MaterialTheme.colorScheme.surface,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(modifier = Modifier.padding(18.dp)) {
+                    guide.sections.forEachIndexed { index, section ->
+                        if (index > 0) {
+                            Spacer(Modifier.height(20.dp))
+                            HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f))
+                            Spacer(Modifier.height(20.dp))
+                        }
                         Text(
                             text = section.heading,
-                            style = MaterialTheme.typography.titleSmall,
+                            style = MaterialTheme.typography.titleLarge,
                             color = MaterialTheme.colorScheme.onSurface
                         )
-                        Spacer(Modifier.height(4.dp))
+                        Spacer(Modifier.height(6.dp))
                         Text(
                             text = section.body,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                fontSize = 15.sp,
+                                lineHeight = 23.sp
+                            ),
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                     }
                 }
@@ -122,22 +113,36 @@ fun SafetyDetailScreen(vm: AppViewModel) {
         guide.warning?.let { warning ->
             item {
                 Surface(
-                    shape = RoundedCornerShape(22.dp),
+                    shape = RoundedCornerShape(20.dp),
                     color = extra.bilBg,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Column(modifier = Modifier.padding(16.dp)) {
-                        Text(
-                            text = "⚠️ Önemli güvenlik uyarısı",
-                            style = MaterialTheme.typography.titleSmall,
-                            color = extra.bilFg
-                        )
-                        Spacer(Modifier.height(4.dp))
-                        Text(
-                            text = warning,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = extra.bilFg.copy(alpha = 0.94f)
-                        )
+                    Row(
+                        modifier = Modifier.padding(16.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalAlignment = Alignment.Top
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(34.dp)
+                                .background(extra.bilFg.copy(alpha = 0.14f), CircleShape),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text("⚠", fontSize = 18.sp, color = extra.bilFg)
+                        }
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "Önemli güvenlik uyarısı",
+                                style = MaterialTheme.typography.titleSmall,
+                                color = extra.bilFg
+                            )
+                            Spacer(Modifier.height(4.dp))
+                            Text(
+                                text = warning,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = extra.bilFg.copy(alpha = 0.94f)
+                            )
+                        }
                     }
                 }
             }
@@ -145,12 +150,15 @@ fun SafetyDetailScreen(vm: AppViewModel) {
 
         guide.source?.let { source ->
             item {
-                Text(
-                    text = source,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp)
-                )
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.6f))
+                    Spacer(Modifier.height(10.dp))
+                    Text(
+                        text = source,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
         }
 
@@ -175,47 +183,45 @@ fun SafetyDetailScreen(vm: AppViewModel) {
                 textAlign = TextAlign.Center,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 6.dp, bottom = 8.dp)
+                    .padding(top = 2.dp, bottom = 8.dp)
             )
         }
     }
 }
 
 @Composable
-private fun GuideHeader(emoji: String, title: String, subtitle: String) {
-    val extra = LocalExtraColors.current
-    Surface(
-        shape = RoundedCornerShape(28.dp),
-        color = extra.successBg,
-        modifier = Modifier.fillMaxWidth()
+private fun GuideTopBar(title: String, done: Boolean, onBack: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        Column(modifier = Modifier.padding(18.dp)) {
+        Text(
+            text = "←",
+            modifier = Modifier
+                .clickable(onClick = onBack)
+                .padding(vertical = 4.dp, horizontal = 2.dp),
+            fontSize = 24.sp,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onSurface
+        )
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleLarge,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.weight(1f)
+        )
+        if (done) {
             Box(
                 modifier = Modifier
-                    .size(54.dp)
-                    .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(18.dp)),
+                    .size(30.dp)
+                    .background(MaterialTheme.colorScheme.primary, CircleShape),
                 contentAlignment = Alignment.Center
             ) {
-                Text(text = emoji, fontSize = 28.sp)
+                Text("✓", fontSize = 16.sp, color = MaterialTheme.colorScheme.onPrimary)
             }
-            Spacer(Modifier.height(12.dp))
-            Text(
-                text = "ÇOCUK GÜVENLİĞİ",
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.primary
-            )
-            Spacer(Modifier.height(3.dp))
-            Text(
-                text = title,
-                style = MaterialTheme.typography.headlineMedium,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-            Spacer(Modifier.height(4.dp))
-            Text(
-                text = subtitle,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
         }
     }
 }

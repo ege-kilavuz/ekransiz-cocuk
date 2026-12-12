@@ -52,11 +52,37 @@ class UserRepository(context: Context) : UserStateStore {
             }
 
             val age = json.optInt("ageIndex", 1).coerceIn(0, AgeGroup.entries.lastIndex)
+
+            val feedbackJson = json.optJSONArray("feedback") ?: JSONArray()
+            val feedback = buildList {
+                for (i in 0 until feedbackJson.length()) {
+                    val o = feedbackJson.optJSONObject(i) ?: continue
+                    val activityId = o.optString("activityId")
+                    if (activityId.isBlank()) continue
+                    val tags = o.optJSONArray("tags").toStringSet()
+                        .mapNotNull { FeedbackTag.fromKey(it) }
+                        .toSet()
+                    add(
+                        ActivityFeedback(
+                            activityId = activityId,
+                            day = o.optInt("day"),
+                            createdAt = o.optLong("createdAt"),
+                            mood = AfterMood.fromKey(o.optString("mood")) ?: AfterMood.IYI,
+                            difficulty = Difficulty.fromKey(o.optString("difficulty"))
+                                ?: Difficulty.TAM,
+                            repeatWanted = o.optBoolean("repeatWanted"),
+                            tags = tags
+                        )
+                    )
+                }
+            }
+
             UserState(
                 ageIndex = age,
                 favorites = favorites,
                 logs = logs,
                 checklist = checklist,
+                feedback = feedback,
                 lastRotationDay = if (json.has("lastRotationDay")) json.optInt("lastRotationDay") else null,
                 localCovers = json.optJSONObject("localCovers")?.let { obj ->
                     buildMap {
@@ -120,6 +146,24 @@ class UserRepository(context: Context) : UserStateStore {
                 )
             }
             put("logs", logs)
+
+            if (state.feedback.isNotEmpty()) {
+                val feedback = JSONArray()
+                state.feedback.forEach { f ->
+                    feedback.put(
+                        JSONObject().apply {
+                            put("activityId", f.activityId)
+                            put("day", f.day)
+                            put("createdAt", f.createdAt)
+                            put("mood", f.mood.key)
+                            put("difficulty", f.difficulty.key)
+                            put("repeatWanted", f.repeatWanted)
+                            put("tags", JSONArray(f.tags.map { it.key }))
+                        }
+                    )
+                }
+                put("feedback", feedback)
+            }
         }
         prefs.edit().putString(KEY_DATA, json.toString()).apply()
     }

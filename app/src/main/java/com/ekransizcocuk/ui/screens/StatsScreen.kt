@@ -405,6 +405,14 @@ fun StatsScreen(vm: AppViewModel) {
         }
 
         item {
+            SectionTitle(
+                text = "🧠 Öğrenen öneriler",
+                trailing = "${vm.feedbackCount()} geri bildirim"
+            )
+            LearnedSuggestions(vm)
+        }
+
+        item {
             SectionTitle("Yedekleme", trailing = "JSON")
             InfoCard(
                 title = "Verileriniz yalnızca bu cihazda",
@@ -672,5 +680,67 @@ private fun StatCard(title: String, value: String, modifier: Modifier = Modifier
                 color = MaterialTheme.colorScheme.primary
             )
         }
+    }
+}
+
+/** Ebeveyn geri bildirimlerinden öğrenilen önerileri gösterir. */
+@Composable
+private fun LearnedSuggestions(vm: AppViewModel) {
+    val extra = LocalExtraColors.current
+    val suggestions = vm.learnedSuggestions()
+    val insight = vm.learnedInsight
+
+    InfoCard(
+        title = if (vm.feedbackCount() == 0) "Henüz geri bildirim yok" else "Cihazınızda öğrenilenler",
+        body = insight ?: "Etkinlik sonunda verdiğiniz kısa yanıtlar bu listeyi kişiselleştirir. " +
+            "Hiçbir veri cihazdan çıkmaz.",
+        bg = extra.successBg,
+        fg = MaterialTheme.colorScheme.primary,
+        emoji = "🧠"
+    )
+
+    if (suggestions.isNotEmpty()) {
+        Spacer(Modifier.height(8.dp))
+        suggestions.forEach { suggestion ->
+            val activity = suggestion.activity
+            Surface(
+                onClick = { vm.openActivity(activity.id) },
+                shape = RoundedCornerShape(18.dp),
+                color = MaterialTheme.colorScheme.surface,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 8.dp)
+            ) {
+                Row(
+                    modifier = Modifier.padding(12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(activity.domain.emoji, fontSize = 24.sp)
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = activity.title,
+                            style = MaterialTheme.typography.titleSmall,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Text(
+                            text = suggestion.reason,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Text(
+                        text = "›",
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                }
+            }
+        }
+    } else if (vm.feedbackCount() > 0) {
+        Spacer(Modifier.height(6.dp))
+        EmptyCard("Bu yaş grubu için öneri bulunamadı.")
     }
 }

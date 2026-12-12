@@ -10,7 +10,10 @@ Sürüm 4.8 ile film **seslendirildi**: Türkçe anlatım ve özgün, telifsiz m
 Sürüm 4.9 ile film, sahibinin izniyle 65 saniyelik dikey sürümle değiştirildi; altındaki
 kullanıcı adı **“Ekransız Çocuk”** olarak düzenlendi. Sürüm 4.10 ile etkinlik kartları
 dokununca açıklama sayfasına gidiyor; adımlar büyük kartlara dönüştü ve Kurtarıcı
-sekmesine **6 konulu çocuk güvenliği rehberi** eklendi.
+sekmesine **6 konulu çocuk güvenliği rehberi** eklendi. Sürüm 4.11 ile etkinlik sonunda
+verilen **ebeveyn geri bildirimi** (zorluk, tekrar isteği, gözlemler) önerileri
+kişiselleştiriyor: karne ekranındaki “Öğrenen öneriler” ve etkinlik sıralaması bu
+yanıtlardan öğreniyor.
 
 > KVKK anonim mod: isim, fotoğraf, konum veya hesap istenmez. Tüm veriler yalnızca
 > cihazdaki `SharedPreferences` alanında tutulur, sunucuya hiçbir şey gönderilmez.
@@ -49,13 +52,13 @@ Testler:
 |---|---|
 | İlk açılış | 3 adımlı tanıtım: reklamsız/çevrimdışı/gizlilik özeti ve yaş grubu seçimi |
 | 🏠 **Ana ekran** | Yaş grubu + ruh hali seçimi, regülasyon modu, oyun listesi, sürpriz oyun, **günün etkinliği**, favoriler |
-| 🎯 **Etkinlikler** | Arama, 3 hızlı filtre, gelişim alanı + ruh hali filtresi, 4 sıralama modu, günün etkinliği, **liste/galeri görünümü**, dış katalog girişi |
+| 🎯 **Etkinlikler** | Arama, 3 hızlı filtre, gelişim alanı + ruh hali filtresi, **🧠 Sana özel** dahil 5 sıralama modu, günün etkinliği, **liste/galeri görünümü**, dış katalog girişi |
 | 🧺 **Malzemeler** | "Evde ne var?" tersine filtre, "bir malzeme eksik" önerileri |
 | ⏱️ **Kurtarıcı** | Mutfak / ev işi / yol / yorgunluk oyunları, **“Ekran yerine sen” kısa filmi**, 60 sn nefes molası, **6 konulu çocuk güvenliği rehberi (dokununca açıklama)**, oyuncak rotasyonu, krizsiz kapatma rehberi |
-| 📊 **Karne** | Haftalık halka, süre/puan/seri kartları, **radar grafiği**, **oyun takvimi ısı haritası**, **günlük süre sütunları**, rozetler, CSV dışa aktarma, **JSON yedekleme/geri yükleme**, **günlük hatırlatıcı** |
-| Etkinlik detayı | Malzemeler, **büyük numaralı adım kartları**, **Kazanım** ve **Ebeveyn İpucu** kartları, kök değer, güvenlik notu, **yaşa göre odaklanma sayacı**, WhatsApp'ta eşe gönder |
-| Güvenlik detayı | Listeden dokununca açılan açıklama sayfası: başlıklar, **önemli güvenlik uyarısı**, kaynak notu ve “kontrolü tamamladım” işareti |
-| Etkinlik günlüğü | Ruh hali + tasarruf edilen dakika + etkileşim gözlemleri → +30 puan |
+| 📊 **Karne** | Haftalık halka, süre/puan/seri kartları, **radar grafiği**, **oyun takvimi ısı haritası**, **günlük süre sütunları**, rozetler, **öğrenen öneriler**, CSV dışa aktarma, **JSON yedekleme/geri yükleme**, **günlük hatırlatıcı** |
+| Etkinlik detayı | Malzemeler, **büyük numaralı adım kartları**, sayfa sonunda **Kazanım** ve **Ebeveyn İpucu** kartları, kök değer, güvenlik notu, **yaşa göre odaklanma sayacı**, WhatsApp'ta eşe gönder |
+| Güvenlik detayı | Listeden dokununca açılan açıklama sayfası: konuya özel **Canvas çizimi**, başlıklar, **önemli güvenlik uyarısı**, kaynak notu ve “kontrolü tamamladım” işareti |
+| Etkinlik günlüğü | Ruh hali + tasarruf edilen dakika + etkileşim gözlemleri + **ebeveyn geri bildirimi (zorluk, tekrar, gözlem)** → +30 puan ve öneriler güncellenir |
 | 📡 **Katalog** | Bulut kataloğu durumu + elle güncelle; ileri düzeyde URL/dosya/pano/şablon |
 
 ---
@@ -249,7 +252,7 @@ Uzak kapak ve adım görselleri indirildikten sonra `cacheDir/covers` altında s
 internet yokken son görülen görseller açılmaya devam eder.
 
 ### Play Store hazırlığı
-Adaptive icon ve `roundIcon`, sürüm `4.10` / `versionCode 11`, isteğe bağlı
+Adaptive icon ve `roundIcon`, sürüm `4.11` / `versionCode 12`, isteğe bağlı
 `keystore.properties` tabanlı release imzası eklendi. Ayrıntılı kontrol listesi:
 **[docs/MAGAZA.md](docs/MAGAZA.md)** · gizlilik politikası:
 **[docs/GIZLILIK.md](docs/GIZLILIK.md)**.
@@ -294,17 +297,45 @@ Etkinlik detayı üç görseldeki okuma düzenine yaklaştırıldı:
 - **Büyük adım kartları:** her adım 46 dp numaralı daire, 17 sp metin ve
   “tamamlamak için dokun” durumu ile gösterilir; tamamlanan adım yumuşak yeşil zemine
   geçer ve ilerleme çubuğu güncellenir.
-- **Kazanım kartı:** kazanımlar “Kazanım: … ve …” cümlesine dönüştürülür; kök değer
-  aynı kartta vurgulanır.
-- **Ebeveyn İpucu kartı:** iletişim ipucu, etkinliğin sonunda tek parça hâlinde okunur.
+- **Etkinlik özeti:** sayfanın sonunda yan yana **Kazanım** ve **Ebeveyn İpucu**
+  kartları; kazanımlar tek cümlede birleştirilir, kök değer ve dayanak altlarında kalır.
 - **Güvenlik rehberi:** Kurtarıcı sekmesindeki liste 6 konuya dönüştürüldü —
   Evde Güvenli Oyun Alanı, Küçük Parça ve Boğulma Riski, Su ve Duyusal Oyun Güvenliği,
   Oyuncak ve Malzeme Güvenliği, Güvenli Keşif Kontrol Listesi, Yetişkin Gözetimi.
-- **Dokununca açıklama:** her konu kendi sayfasında numaralı başlıklara ayrılır;
-  “Önemli güvenlik uyarısı” kutusu ve kaynak notu gösterilir. Sayfa sonundaki düğme
-  maddeyi kontrol listesinde tamamlandı olarak işaretler; listedeki ilerleme ve ✓
-  işareti cihazda saklanır.
+- **Dokununca açıklama:** her konu kendi sayfasında başlıklara ayrılır; üstte konuya
+  özel çizim, “Önemli güvenlik uyarısı” kutusu ve kaynak notu gösterilir. Sayfa
+  sonundaki düğme maddeyi kontrol listesinde tamamlandı olarak işaretler; listedeki
+  ilerleme ve ✓ işareti cihazda saklanır.
+- **Çizimler cihazda:** güvenlik görselleri fotoğraf değil, Compose Canvas ile çizilir;
+  internet, izin veya ek dosya gerektirmez.
 - **Çevrimdışı ve reklamsız:** tüm metinler uygulama içindedir; güvenlik rehberi
   internet gerektirmez, hiçbir veri toplamaz.
 - **Navigasyon:** güvenlik detayından geri tuşu Kurtarıcı sekmesine döner; alt sekme
   çubuğu Kurtarıcı’yı seçili tutar.
+
+---
+
+## 12. Ebeveyn geri bildiriminden öğrenme (4.11)
+
+Etkinlik günlüğünün sonuna **“Ebeveyn geri bildirimi”** bölümü eklendi. Kayıt
+sırasında verilen yanıtlar cihazda saklanır ve öneri motorunu besler:
+
+- **Zorluk:** “Çok kolay geldi / Tam kararında / Zorlandı”. Zorlanılan etkinlikler
+  geri plana düşer, tam kararında olanlar öne çıkar.
+- **Tekrar isteği:** “🔁 Bu etkinliği tekrar oynarız” işareti güçlü olumlu sinyaldir.
+- **Gözlemler:** Çok sevdi, sakinleşti, kendiliğinden başladı, malzeme zorladı,
+  dikkati kısa sürdü.
+- **Puanlama:** her yanıt küçük bir puan üretir; etkinlik puanı −10…15 arasında
+  sınırlandırılır. Tek bir kötü deneyim etkinliği silmez, tekrarlanan olumlu
+  deneyim öne çıkarır.
+- **Alan ve malzeme eğilimi:** olumlu geçen etkinliklerin gelişim alanı ve
+  malzemeleri, benzer etkinliklere küçük bir avantaj taşır.
+- **Öğrenen öneriler:** Karne ekranında en uygun 3 etkinlik, nedeniyle birlikte
+  listelenir (“Tekrar oynamak istediğiniz bir etkinlik”, “Motor etkinliklerinde iyi
+  sonuç alıyorsunuz” gibi). Karta dokununca etkinlik açılır.
+- **Sıralama:** Etkinlikler ekranına **🧠 Sana özel** sıralaması eklendi; “Akıllı
+  sıra” ve “Günün etkinliği” de öğrenilen puanı kullanır. Bugün oynanan etkinlikler
+  önerilerde geri plana atılır.
+- **Gizlilik:** Geri bildirimler yalnızca cihazdaki `SharedPreferences` alanında
+  tutulur, JSON yedeğine dahildir; hiçbir sunucuya gönderilmez. Öneri motoru
+  uygulamanın içinde, açıklanabilir kurallarla çalışır; indirilen model yoktur.

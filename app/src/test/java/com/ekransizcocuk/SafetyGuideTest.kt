@@ -6,6 +6,8 @@ import com.ekransizcocuk.data.UserState
 import com.ekransizcocuk.data.UserStateStore
 import com.ekransizcocuk.ui.AppViewModel
 import com.ekransizcocuk.ui.Screen
+import com.ekransizcocuk.ui.components.SafetyScene
+import com.ekransizcocuk.ui.components.safetySceneFor
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -106,5 +108,30 @@ class SafetyGuideTest {
     fun `bilinmeyen guvenlik kimligi secili madde dondurmez`() {
         vm.openSafetyGuide("olmayan-konu")
         assertNull(vm.selectedSafetyGuide)
+    }
+
+    @Test
+    fun `her rehber maddesinin kendi cizimi vardir`() {
+        val expected = mapOf(
+            "ev" to SafetyScene.HOME,
+            "kucuk-parca" to SafetyScene.SMALL_PART,
+            "su" to SafetyScene.WATER,
+            "oyuncak" to SafetyScene.TOY,
+            "kesif" to SafetyScene.CHECK,
+            "gozetim" to SafetyScene.SUPERVISION
+        )
+        expected.forEach { (id, scene) ->
+            assertEquals(scene, safetySceneFor(id))
+        }
+        assertEquals(
+            "rehber maddeleri tek bir cizime dusmemeli",
+            6,
+            SafetyGuides.map { safetySceneFor(it.id) }.toSet().size
+        )
+    }
+
+    @Test
+    fun `bilinmeyen rehber kimligi yetiskin gozetimi cizimine duser`() {
+        assertEquals(SafetyScene.SUPERVISION, safetySceneFor("bilinmeyen"))
     }
 }
