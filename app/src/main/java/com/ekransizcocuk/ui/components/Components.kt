@@ -442,6 +442,54 @@ fun InfoCard(
     }
 }
 
+/**
+ * “⚠ Önemli güvenlik uyarısı” kutusu.
+ *
+ * Güvenlik rehberi ve etkinlik detayında aynı görünümü kullanır: yumuşak zemin,
+ * daire içinde uyarı simgesi, kalın başlık ve açıklama.
+ */
+@Composable
+fun SafetyWarningCard(
+    text: String,
+    modifier: Modifier = Modifier,
+    title: String = "Önemli güvenlik uyarısı"
+) {
+    val extra = LocalExtraColors.current
+    Surface(
+        shape = RoundedCornerShape(20.dp),
+        color = extra.bilBg,
+        modifier = modifier.fillMaxWidth()
+    ) {
+        Row(
+            modifier = Modifier.padding(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.Top
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(34.dp)
+                    .background(extra.bilFg.copy(alpha = 0.14f), CircleShape),
+                contentAlignment = Alignment.Center
+            ) {
+                Text("⚠", fontSize = 18.sp, color = extra.bilFg)
+            }
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleSmall,
+                    color = extra.bilFg
+                )
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text = text,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = extra.bilFg.copy(alpha = 0.94f)
+                )
+            }
+        }
+    }
+}
+
 @Composable
 fun PrimaryButton(
     text: String,

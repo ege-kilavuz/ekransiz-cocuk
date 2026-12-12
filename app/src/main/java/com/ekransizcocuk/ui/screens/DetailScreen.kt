@@ -39,6 +39,7 @@ import com.ekransizcocuk.data.Activity
 import com.ekransizcocuk.data.AgeGroup
 import com.ekransizcocuk.data.Domain
 import com.ekransizcocuk.data.Material
+import com.ekransizcocuk.data.SafetyWarnings
 import com.ekransizcocuk.ui.AppViewModel
 import com.ekransizcocuk.ui.components.ContentPadding
 import com.ekransizcocuk.ui.components.ActivityArt
@@ -53,6 +54,7 @@ import com.ekransizcocuk.ui.components.DomainTag
 import com.ekransizcocuk.ui.components.GhostButton
 import com.ekransizcocuk.ui.components.InfoCard
 import com.ekransizcocuk.ui.components.PrimaryButton
+import com.ekransizcocuk.ui.components.SafetyWarningCard
 import com.ekransizcocuk.ui.components.SectionTitle
 import com.ekransizcocuk.ui.components.Tag
 import com.ekransizcocuk.ui.components.ValueTag
@@ -71,6 +73,7 @@ fun DetailScreen(vm: AppViewModel) {
     val totalSteps = activity.steps.size
     val effectiveAge = if (activity.isAgeAppropriate(vm.ageIndex)) vm.ageIndex else activity.ages.first()
     val ageGroup = AgeGroup.entries[effectiveAge]
+    val warnings = SafetyWarnings.forActivity(activity, effectiveAge)
     val progress = if (totalSteps == 0) 0f else doneSteps.toFloat() / totalSteps
     // Ana ekranda seçilen ruh hali: detayda o ruh haline özgü yorum gösterilir.
     val selectedMood = vm.activeMood
@@ -258,33 +261,17 @@ fun DetailScreen(vm: AppViewModel) {
             }
         }
 
-        if (effectiveAge < 2) {
+        if (warnings.isNotEmpty()) {
             item {
-                Spacer(Modifier.height(14.dp))
-                InfoCard(
-                    title = "6-24 ay güvenlik notu",
-                    body = "Küçük parçaları çocuğun ağzına ulaşamayacağı yerde tutun ve oyunu " +
-                        "hep yanında izleyin." +
-                        if (activity.materials.any { it == Material.SU }) {
-                            " Su yüksekliği 2-3 cm’yi geçmemelidir."
-                        } else "",
-                    bg = extra.successBg,
-                    fg = MaterialTheme.colorScheme.primary,
-                    emoji = "🛡"
-                )
+                SectionTitle("⚠ Güvenlik", trailing = "${warnings.size} uyarı")
             }
-        } else if (activity.hasSmallPart) {
-            item {
-                Spacer(Modifier.height(14.dp))
-                InfoCard(
-                    title = "Güvenlik notu",
-                    body = "Küçük parçaları (nohut, mandal vb.) ağza götürme riskine karşı " +
-                        "çocuğu yakından izleyin.",
-                    bg = extra.successBg,
-                    fg = MaterialTheme.colorScheme.primary,
-                    emoji = "🛡"
-                )
-            }
+        }
+
+        items(warnings.size) { index ->
+            SafetyWarningCard(
+                text = warnings[index],
+                modifier = Modifier.padding(top = 6.dp)
+            )
         }
 
         // Ruh haline özgü yorum: bu etkinlik seçili ruh hâlinde neden işe yarar, nasıl ayarlanır.

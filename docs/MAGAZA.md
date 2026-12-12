@@ -10,7 +10,7 @@ ve mağaza formlarında verilecek yanıtları özetler.
 | Alan | Değer |
 |---|---|
 | Uygulama kimliği | `com.ekransizcocuk` |
-| Sürüm | `4.12` (versionCode `13`) |
+| Sürüm | `4.13` (versionCode `14`) |
 | minSdk / targetSdk | 24 / 35 |
 | Dil | Türkçe |
 | Fiyat | Ücretsiz |
@@ -166,6 +166,12 @@ $env:JAVA_HOME = "C:\Program Files\Microsoft\jdk-17.0.21.21-hotspot"
 ---
 
 ## 6. Sürüm notu şablonu
+
+> **4.13**
+> • Etkinlik detayında malzeme ve yaşa göre "⚠ Önemli güvenlik uyarısı" kutuları
+> • Su, küçük parça, ip, yastık, fener, ayna ve top için ayrı uyarı metinleri
+> • Güvenlik rehberi ve etkinlik uyarıları aynı görünümü kullanıyor
+> • Riskli malzeme yoksa genel gözetim uyarısı gösteriliyor
 
 > **4.12**
 > • Ebeveyn dili sadeleştirildi: "regülasyon" yerine "sakinleşme önerisi", "katalog" yerine günlük anlatım

@@ -15,7 +15,8 @@ verilen **ebeveyn geri bildirimi** (zorluk, tekrar isteği, gözlemler) önerile
 kişiselleştiriyor: karne ekranındaki “Öğrenen öneriler” ve etkinlik sıralaması bu
 yanıtlardan öğreniyor. Sürüm 4.12 arayüzü ebeveynler için sadeleştirir: günlük dört
 kısa soruya bölündü, jargonlu etiketler günlük dile çevrildi ve yazılı adımlar
-görselden öne alındı.
+görselden öne alındı. Sürüm 4.13, etkinlik detayına malzemeye ve yaşa göre değişen
+**güvenlik uyarısı kutuları** ekler.
 
 > KVKK anonim mod: isim, fotoğraf, konum veya hesap istenmez. Tüm veriler yalnızca
 > cihazdaki `SharedPreferences` alanında tutulur, sunucuya hiçbir şey gönderilmez.
@@ -58,7 +59,7 @@ Testler:
 | 🧺 **Malzemeler** | "Evde ne var?" tersine filtre, "bir malzeme eksik" önerileri |
 | ⏱️ **Kurtarıcı** | Mutfak / ev işi / yol / yorgunluk oyunları, **“Ekran yerine sen” kısa filmi**, 60 sn nefes molası, **6 konulu çocuk güvenliği rehberi (dokununca açıklama)**, oyuncak rotasyonu, krizsiz kapatma rehberi |
 | 📊 **Karne** | Haftalık halka, süre/puan/seri kartları, **radar grafiği**, **oyun takvimi ısı haritası**, **günlük süre sütunları**, rozetler, **öğrenen öneriler**, CSV dışa aktarma, **JSON yedekleme/geri yükleme**, **günlük hatırlatıcı** |
-| Etkinlik detayı | Malzemeler, **büyük numaralı adım kartları**, sayfa sonunda **Kazanım** ve **Ebeveyn İpucu** kartları, kök değer, güvenlik notu, **yaşa göre odaklanma sayacı**, WhatsApp'ta eşe gönder |
+| Etkinlik detayı | Malzemeler, **büyük numaralı adım kartları**, **malzeme ve yaşa göre güvenlik uyarıları**, sayfa sonunda **Kazanım** ve **Ebeveyn İpucu** kartları, kök değer, **yaşa göre odaklanma sayacı**, WhatsApp'ta eşe gönder |
 | Güvenlik detayı | Listeden dokununca açılan açıklama sayfası: konuya özel **Canvas çizimi**, başlıklar, **önemli güvenlik uyarısı**, kaynak notu ve “kontrolü tamamladım” işareti |
 | Etkinlik günlüğü | Ruh hali + tasarruf edilen dakika + etkileşim gözlemleri + **ebeveyn geri bildirimi (zorluk, tekrar, gözlem)** → +30 puan ve öneriler güncellenir |
 | 📡 **Katalog** | Bulut kataloğu durumu + elle güncelle; ileri düzeyde URL/dosya/pano/şablon |
@@ -254,7 +255,7 @@ Uzak kapak ve adım görselleri indirildikten sonra `cacheDir/covers` altında s
 internet yokken son görülen görseller açılmaya devam eder.
 
 ### Play Store hazırlığı
-Adaptive icon ve `roundIcon`, sürüm `4.12` / `versionCode 13`, isteğe bağlı
+Adaptive icon ve `roundIcon`, sürüm `4.13` / `versionCode 14`, isteğe bağlı
 `keystore.properties` tabanlı release imzası eklendi. Ayrıntılı kontrol listesi:
 **[docs/MAGAZA.md](docs/MAGAZA.md)** · gizlilik politikası:
 **[docs/GIZLILIK.md](docs/GIZLILIK.md)**.
@@ -361,3 +362,27 @@ Uygulamayı çoğunlukla yorgun, eli meşgul ebeveynler kullanıyor. Bu sürümd
   yokken davranış önceki akıllı sırayla aynıdır.
 - **Daha büyük dokunma alanları:** günlükteki gözlem satırları ve güvenlik kartları
   tüm satır üzerinden dokunulabilir.
+
+---
+
+## 14. Güvenlik uyarıları (4.13)
+
+Etkinlik detayında, “Nasıl oynanır?” adımlarının hemen ardından **⚠ Güvenlik**
+bölümü gelir. Uyarılar etkinliğin malzemelerine ve çocuğun yaşına göre üretilir;
+güvenlik rehberindeki uyarı kutusuyla aynı görünümü kullanır.
+
+- **Küçük parça:** nohut, mandal gibi malzemelerde 3 yaş altı için daha güçlü
+  boğulma uyarısı; daha büyük yaşlarda “yakından izleyin, oyun sonunda toplayın”.
+- **Su:** 2-3 cm sınırı ve “asla yalnız bırakmayın” uyarısı.
+- **Sabun köpüğü:** göze kaçma ve kaygan zemin riski.
+- **Kuru bakliyat:** ağza götürme riski ve oyun sonunda eksiksiz toplama.
+- **İp / kâğıt bant:** boyna veya parmağa dolanma riski.
+- **Yastık / battaniye:** yüz kapanması; 1 yaş altı için daha güçlü uyarı.
+- **El feneri:** doğrudan göze tutmama.
+- **Ayna:** kırılabilir yüzey kullanmama.
+- **Top:** cam eşyaları kaldırma.
+- **Genel:** riskli malzeme yoksa “çocuğu görüş ve işitme alanınızda tutun”
+  gözetim uyarısı gösterilir.
+
+Uyarılar `SafetyWarnings` nesnesinde tek yerde tanımlıdır; testler her yerleşik
+etkinliğin en az bir uyarı ürettiğini doğrular.
