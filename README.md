@@ -7,6 +7,8 @@ Sürüm 4.6 ile ilk açılış tanıtımı, günlük hatırlatıcı, JSON yedekl
 görsel önbelleği eklendi. Sürüm 4.7 ile uygulama içi **“Ekran yerine sen”** kısa filmi
 geldi: ağlama anında ekran vermenin öğrettiği şeyi anlatan, cihazda saklı bir video.
 Sürüm 4.8 ile film **seslendirildi**: Türkçe anlatım ve özgün, telifsiz müzik eklendi.
+Sürüm 4.9 ile film, sahibinin izniyle 65 saniyelik dikey sürümle değiştirildi; altındaki
+kullanıcı adı **“Ekransız Çocuk”** olarak düzenlendi.
 
 > KVKK anonim mod: isim, fotoğraf, konum veya hesap istenmez. Tüm veriler yalnızca
 > cihazdaki `SharedPreferences` alanında tutulur, sunucuya hiçbir şey gönderilmez.
@@ -180,7 +182,7 @@ app/src/main/java/com/ekransizcocuk/
 ```
 
 Ek kaynaklar: `res/mipmap-anydpi-v26/` adaptive icon, `res/drawable/ic_notification.xml`
-bildirim simgesi, `res/raw/ekran_yerine_sen.mp4` gömülü sesli kısa film (~1,7 MB),
+bildirim simgesi, `res/raw/ekran_yerine_sen.mp4` gömülü sesli kısa film (~8,2 MB),
 `keystore.properties.example` release imza örneği.
 
 - **Tek yönlü durum akışı**: `AppViewModel` içindeki `mutableStateOf` alanları; ekranlar
@@ -244,30 +246,29 @@ Uzak kapak ve adım görselleri indirildikten sonra `cacheDir/covers` altında s
 internet yokken son görülen görseller açılmaya devam eder.
 
 ### Play Store hazırlığı
-Adaptive icon ve `roundIcon`, sürüm `4.8` / `versionCode 9`, isteğe bağlı
+Adaptive icon ve `roundIcon`, sürüm `4.9` / `versionCode 10`, isteğe bağlı
 `keystore.properties` tabanlı release imzası eklendi. Ayrıntılı kontrol listesi:
 **[docs/MAGAZA.md](docs/MAGAZA.md)** · gizlilik politikası:
 **[docs/GIZLILIK.md](docs/GIZLILIK.md)**.
 
 ---
 
-## 10. Sürüm 4.7–4.8: “Ekran yerine sen” kısa filmi
+## 10. “Ekran yerine sen” filmi (4.7–4.9)
 
-Kurtarıcı ekranındaki **🎬 Ekran yerine sen** kartı, uygulama içinde 24 saniyelik sesli
-bir video açar. Senaryo, her ağlamada ekran verildiğinde çocuğun sakinleşmeyi değil
-ekrana kaçmayı öğrendiğini; gerçek ihtiyacın ekran değil ebeveyn olduğunu anlatır:
+Kurtarıcı ekranındaki **🎬 Ekran yerine sen** kartı, uygulama içinde sesli, dikey bir
+film açar. İçerik, her ağlamada ekran verildiğinde çocuğun sakinleşmeyi değil ekrana
+kaçmayı öğrendiğini; gerçek ihtiyacın ekran değil ebeveyn olduğunu anlatır.
 
-1. Ağlama anı → 2. kolay çözüm (telefon) → 3. fark edilmeyen bedel (ekrana kilitlenme)
-→ 4. gerçek ihtiyaç (sarılma, birlikte sakinleşme) → 5. birlikte oyun → kapanış kartı.
-
-- **Özgün içerik:** Video, ilham veren Reel'in kopyası değil; uygulamanın paletiyle
-  kodla üretilmiş özgün motion-graphic (1080×1920, 24 fps, H.264). Türkçe altyazılar
-  videoya gömülüdür.
-- **Ses (4.8):** Türkçe seslendirme (Microsoft Edge nöral ses, `tr-TR-EmelNeural`)
-  sahne sahne üretim sırasında sentezlenip dosyaya gömüldü; müzik (F#m–D–Bm–A–E–A
-  akor yürüyüşü, yastık pad + arpej + kapanış çanı) tamamen kodla üretildi, telifsizdir.
-  Seslendirme sırasında müzik otomatik olarak alçalır. Ses kanalı AAC 44.1 kHz stereo,
-  toplam ses yüksekliği −16 LUFS.
+- **4.7:** Uygulamanın paletiyle kodla üretilmiş 24 sn'lik sessiz motion-graphic
+  (1080×1920, 24 fps, H.264); Türkçe altyazılar videoya gömülüydü.
+- **4.8:** Aynı film seslendirildi: `tr-TR-EmelNeural` ile Türkçe anlatım ve kodla
+  üretilen telifsiz müzik (F#m–D–Bm–A–E–A); anlatım sırasında müzik otomatik alçalır,
+  çıkış −16 LUFS.
+- **4.9:** Film, sahibinin izniyle 65 sn'lik dikey sürümle değiştirildi. Kaynak
+  WhatsApp kopyası olduğu için 360×640 çözünürlükteydi; 1080×1920'ye ölçeklendi
+  (hafif keskinleştirme ve gürültü azaltma). Alt-ortadaki `@createdbyderya` ibaresi
+  kapatılıp yerine **“Ekransız Çocuk”** rozeti yerleştirildi; ses −16 LUFS'a
+  normalize edildi.
 - **Çevrimdışı:** Dosya `res/raw/ekran_yerine_sen.mp4` içinde APK'ya gömülüdür;
   internet gerekmez, izlenme verisi toplanmaz. Ses de cihazdan çalar.
 - **Oynatıcı:** Media3 ExoPlayer + Compose denetimleri (oynat/duraklat, zaman çizelgesi,

@@ -10,7 +10,7 @@ ve mağaza formlarında verilecek yanıtları özetler.
 | Alan | Değer |
 |---|---|
 | Uygulama kimliği | `com.ekransizcocuk` |
-| Sürüm | `4.8` (versionCode `9`) |
+| Sürüm | `4.9` (versionCode `10`) |
 | minSdk / targetSdk | 24 / 35 |
 | Dil | Türkçe |
 | Fiyat | Ücretsiz |
@@ -165,6 +165,11 @@ $env:JAVA_HOME = "C:\Program Files\Microsoft\jdk-17.0.21.21-hotspot"
 ---
 
 ## 6. Sürüm notu şablonu
+
+> **4.9**
+> • “Ekran yerine sen” filmi, sahibinin izniyle 65 sn'lik dikey sürümle değiştirildi
+> • Filmin altındaki kullanıcı adı “Ekransız Çocuk” olarak düzenlendi
+> • Ses -16 LUFS'a normalize edildi; oynatıcıdaki sesi kapat/aç düğmesi korundu
 
 > **4.8**
 > • “Ekran yerine sen” filmi seslendirildi: Türkçe anlatım + özgün müzik

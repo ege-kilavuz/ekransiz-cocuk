@@ -59,6 +59,9 @@ import kotlinx.coroutines.delay
 private val VideoCream = Color(0xFFFFFCF5)
 private val VideoTeal = Color(0xFF0F766E)
 
+/** Uygulamaya gömülü filmin süresi; kart ve oynatıcı etiketlerinde kullanılır. */
+const val VIDEO_DURATION_LABEL = "65 sn"
+
 /** Videonun ana fikri; hem oynatıcı içinde hem ekranın sonunda gösterilir. */
 private val VideoTakeaways = listOf(
     "Her ağlamada ekran vermek, sakinleşmeyi değil ekrana kaçmayı öğretir.",
@@ -227,7 +230,7 @@ fun VideoScreen(vm: AppViewModel) {
                         color = VideoCream
                     )
                     Text(
-                        text = "24 sn · sesli kısa film",
+                        text = "$VIDEO_DURATION_LABEL · sesli kısa film",
                         style = MaterialTheme.typography.bodySmall,
                         color = VideoCream.copy(alpha = 0.78f)
                     )

@@ -103,13 +103,13 @@ fun DailyScreen(vm: AppViewModel) {
                             color = MaterialTheme.colorScheme.onPrimary
                         )
                         Text(
-                            text = "Ağlama anında ekran yerine ne yapmalı? Sesli 24 saniyelik kısa film",
+                            text = "Ağlama anında ekran yerine ne yapmalı? Sesli 65 saniyelik kısa film",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.85f)
                         )
                     }
                     Tag(
-                        text = "🔊 24 sn",
+                        text = "🔊 $VIDEO_DURATION_LABEL",
                         bg = Color.White.copy(alpha = 0.18f),
                         fg = Color.White
                     )
