@@ -159,6 +159,47 @@ enum class AfterMood(val key: String, val emoji: String, val label: String) {
     }
 }
 
+/** Etkinliğin çocuğa zorluk derecesi: ebeveynin geri bildirimi. */
+enum class Difficulty(val key: String, val emoji: String, val label: String) {
+    KOLAY("kolay", "🟢", "Çok kolay geldi"),
+    TAM("tam", "🟡", "Tam kararında"),
+    ZOR("zor", "🔴", "Zorlandı");
+
+    companion object {
+        fun fromKey(key: String?): Difficulty? = entries.firstOrNull { it.key == key }
+    }
+}
+
+/**
+ * Etkinlik sonrası ebeveyn gözlemi. Öneri motoru bu işaretlerden öğrenir;
+ * yanıtlar yalnızca cihazda saklanır, hiçbir yere gönderilmez.
+ */
+enum class FeedbackTag(val key: String, val emoji: String, val label: String) {
+    SEVDI("sevdi", "❤️", "Çok sevdi"),
+    SAKINLESTI("sakinlesti", "🌿", "Sakinleşti"),
+    KENDI_BASLADI("kendi", "🙌", "Kendiliğinden başladı"),
+    MALZEME_ZOR("malzeme", "🧺", "Malzeme zorladı"),
+    KISA_DIKKAT("dikkat", "⏳", "Dikkati kısa sürdü");
+
+    companion object {
+        fun fromKey(key: String?): FeedbackTag? = entries.firstOrNull { it.key == key }
+    }
+}
+
+/** Etkinlik sonrası tek bir ebeveyn geri bildirimi. */
+data class ActivityFeedback(
+    val activityId: String,
+    /** Günlük sayı (epoch gün). */
+    val day: Int,
+    val createdAt: Long,
+    val mood: AfterMood,
+    val difficulty: Difficulty,
+    /** “Bu etkinliği tekrar oynarız” işareti. */
+    val repeatWanted: Boolean,
+    val tags: Set<FeedbackTag> = emptySet()
+)
+
+
 /** Cihazda saklanan tüm kullanıcı verisi. Sunucuya hiçbir şey gönderilmez. */
 data class UserState(
     val ageIndex: Int = 1,
@@ -185,7 +226,9 @@ data class UserState(
     /** Hatırlatıcı saati (0-23). Varsayılan 19:00. */
     val reminderHour: Int = 19,
     /** Kullanıcının cihazdan eklediği kapak fotoğrafları: etkinlik kimliği → dosya adı. */
-    val localCovers: Map<String, String> = emptyMap()
+    val localCovers: Map<String, String> = emptyMap(),
+    /** Etkinlik sonrası ebeveyn geri bildirimleri; öneri motoru buradan öğrenir. */
+    val feedback: List<ActivityFeedback> = emptyList()
 )
 
 /** Güvenlik rehberindeki tek bir başlık ve açıklaması. */

@@ -23,6 +23,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ekransizcocuk.data.AfterMood
+import com.ekransizcocuk.data.Difficulty
+import com.ekransizcocuk.data.FeedbackTag
 import com.ekransizcocuk.ui.AppViewModel
 import com.ekransizcocuk.ui.components.ContentPadding
 import com.ekransizcocuk.ui.components.EmptyCard
@@ -145,9 +147,85 @@ fun JournalScreen(vm: AppViewModel) {
         }
 
         item {
+            Spacer(Modifier.height(18.dp))
+            SectionTitle("4. Ebeveyn geri bildirimi", topPadding = 0)
+            Text(
+                text = "Bu yanıtlar önerileri kişiselleştirir ve yalnızca bu cihazda saklanır.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+
+        item {
+            Text(
+                text = "Etkinlik zorluğu",
+                style = MaterialTheme.typography.labelMedium,
+                modifier = Modifier.padding(top = 12.dp, bottom = 6.dp)
+            )
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Difficulty.entries.forEach { difficulty ->
+                    SelectChip(
+                        label = "${difficulty.emoji} ${difficulty.label}",
+                        selected = vm.journalDifficulty == difficulty,
+                        onClick = { vm.chooseJournalDifficulty(difficulty) }
+                    )
+                }
+            }
+        }
+
+        item {
+            Surface(
+                onClick = vm::toggleJournalRepeat,
+                shape = RoundedCornerShape(16.dp),
+                color = if (vm.journalRepeatWanted) MaterialTheme.colorScheme.primaryContainer
+                else MaterialTheme.colorScheme.surface,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 10.dp)
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Checkbox(
+                        checked = vm.journalRepeatWanted,
+                        onCheckedChange = null
+                    )
+                    Text(
+                        text = "🔁 Bu etkinliği tekrar oynarız",
+                        style = MaterialTheme.typography.bodyLarge
+                    )
+                }
+            }
+        }
+
+        item {
+            Text(
+                text = "Ne gözlemlediniz?",
+                style = MaterialTheme.typography.labelMedium,
+                modifier = Modifier.padding(top = 14.dp, bottom = 6.dp)
+            )
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                FeedbackTag.entries.forEach { tag ->
+                    SelectChip(
+                        label = "${tag.emoji} ${tag.label}",
+                        selected = tag in vm.journalTags,
+                        onClick = { vm.toggleJournalTag(tag) }
+                    )
+                }
+            }
+        }
+
+        item {
             Spacer(Modifier.height(16.dp))
             PrimaryButton(
-                text = "💾 Karneye ekle (+30 puan)",
+                text = "💾 Karneye ekle ve önerileri güncelle (+30 puan)",
                 onClick = vm::saveJournal,
                 enabled = vm.journalMood != null && activity != null
             )

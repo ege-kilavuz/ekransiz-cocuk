@@ -7,6 +7,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ekransizcocuk.data.Activity
+import com.ekransizcocuk.data.ActivityFeedback
 import com.ekransizcocuk.data.ActivityRegistry
 import com.ekransizcocuk.data.ActivityRegistryBuilder
 import com.ekransizcocuk.data.AfterMood
@@ -15,7 +16,10 @@ import com.ekransizcocuk.data.Catalog
 import com.ekransizcocuk.data.CatalogImport
 import com.ekransizcocuk.data.Context
 import com.ekransizcocuk.data.DefaultCatalogSources
+import com.ekransizcocuk.data.Difficulty
 import com.ekransizcocuk.data.Domain
+import com.ekransizcocuk.data.FeedbackLearning
+import com.ekransizcocuk.data.FeedbackTag
 import com.ekransizcocuk.data.ImportIssue
 import com.ekransizcocuk.data.ImportResult
 import com.ekransizcocuk.data.LogEntry
@@ -50,6 +54,7 @@ enum class QuickFilter(val label: String) {
 }
 
 enum class ActivitySort(val label: String) {
+    FOR_YOU("🧠 Sana özel"),
     SMART("Akıllı sıra"),
     SHORTEST_PREP("En kısa hazırlık"),
     MOST_PLAYED("En çok oynanan"),
@@ -167,6 +172,12 @@ class AppViewModel(
     var journalMinutes by mutableIntStateOf(30)
         private set
     var journalObservations by mutableStateOf<Set<String>>(emptySet())
+        private set
+    var journalDifficulty by mutableStateOf(Difficulty.TAM)
+        private set
+    var journalRepeatWanted by mutableStateOf(false)
+        private set
+    var journalTags by mutableStateOf<Set<FeedbackTag>>(emptySet())
         private set
 
     var toast by mutableStateOf<String?>(null)
@@ -364,14 +375,50 @@ class AppViewModel(
     /** Ruh haline uygun oyunlar; tam eşleşme yoksa yaş grubunun tamamı döner. */
     fun homeActivities(): Pair<List<Activity>, Boolean> {
         val eligible = ageActivities()
-        val selected = mood ?: return eligible to false
+        val selected = mood
+            ?: return eligible.sortedByDescending { learningScore(it.id) } to false
         val filtered = eligible.filter { selected in it.moods }
-        return if (filtered.isNotEmpty()) filtered to false else eligible to true
+        return if (filtered.isNotEmpty()) {
+            filtered.sortedByDescending { learningScore(it.id) } to false
+        } else {
+            eligible.sortedByDescending { learningScore(it.id) } to true
+        }
     }
 
     fun ageActivities(): List<Activity> = allActivities.filter {
         it.context == null && it.isAgeAppropriate(ageIndex) && it.isSafeFor(ageIndex)
     }
+
+    // ---------------------------------------------------------------- öğrenen öneriler
+
+    /** Geçmiş geri bildirimlerden bir etkinliğin öğrenilen puanı. */
+    fun learningScore(activityId: String): Float {
+        val activity = findActivity(activityId) ?: return 0f
+        return FeedbackLearning.boostFor(
+            activity = activity,
+            feedback = user.feedback,
+            activities = allActivities
+        )
+    }
+
+    /** Ebeveyn geri bildirimlerinden çıkarılan kısa içgörü. */
+    val learnedInsight: String?
+        get() = FeedbackLearning.insight(user.feedback, allActivities)
+
+    /** Karne ekranında gösterilen öğrenen öneriler. */
+    fun learnedSuggestions(limit: Int = 3): List<FeedbackLearning.Suggestion> =
+        FeedbackLearning.suggest(
+            activities = ageActivities(),
+            feedback = user.feedback,
+            playedToday = ageActivities().filter { playedToday(it.id) }.map { it.id }.toSet(),
+            limit = limit
+        )
+
+    /** Bir etkinlik için kayıtlı son geri bildirim. */
+    fun lastFeedback(activityId: String): ActivityFeedback? =
+        FeedbackLearning.lastFor(user.feedback, activityId)
+
+    fun feedbackCount(): Int = user.feedback.size
 
     /** Detayda kullanılacak ruh hali: ana ekranda veya etkinlik filtresinde seçilen. */
     val activeMood: Mood? get() = mood ?: activityMood
@@ -385,8 +432,15 @@ class AppViewModel(
     fun activityOfTheDay(): Activity? {
         val pool = ageActivities()
         if (pool.isEmpty()) return null
-        val index = Math.floorMod(today, pool.size)
-        return pool[index]
+        // Geri bildirim varsa günün etkinliği öğrenilen tercihlere göre döner;
+        // yoksa eski davranış korunur (katalog sırası).
+        val ordered = if (user.feedback.isEmpty()) {
+            pool
+        } else {
+            pool.sortedByDescending { learningScore(it.id) }.take(minOf(pool.size, 12))
+        }
+        val index = Math.floorMod(today, ordered.size)
+        return ordered[index]
     }
 
     // ---------------------------------------------------------------- etkinlikler
@@ -446,8 +500,17 @@ class AppViewModel(
         }
 
         return when (activitySort) {
+            ActivitySort.FOR_YOU -> list
+                .filter { learningScore(it.id) > -4f }
+                .sortedWith(
+                    compareByDescending<Activity> { learningScore(it.id) }
+                        .thenByDescending { activityMood?.let { m -> m in it.moods } == true }
+                        .thenBy { it.prepMinutes }
+                        .thenBy { it.title }
+                )
             ActivitySort.SMART -> list.sortedWith(
                 compareByDescending<Activity> { activity -> activityMood?.let { it in activity.moods } == true }
+                    .thenByDescending { learningScore(it.id) }
                     .thenByDescending { playCount(it.id) }
                     .thenBy { it.prepMinutes }
                     .thenBy { it.title }
@@ -790,6 +853,9 @@ class AppViewModel(
         journalMood = null
         journalMinutes = 30
         journalObservations = emptySet()
+        journalDifficulty = Difficulty.TAM
+        journalRepeatWanted = false
+        journalTags = emptySet()
         stopTimer()
         screen = Screen.JOURNAL
     }
@@ -800,6 +866,18 @@ class AppViewModel(
 
     fun chooseJournalMinutes(minutes: Int) {
         journalMinutes = minutes
+    }
+
+    fun chooseJournalDifficulty(difficulty: Difficulty) {
+        journalDifficulty = difficulty
+    }
+
+    fun toggleJournalRepeat() {
+        journalRepeatWanted = !journalRepeatWanted
+    }
+
+    fun toggleJournalTag(tag: FeedbackTag) {
+        journalTags = if (tag in journalTags) journalTags - tag else journalTags + tag
     }
 
     fun toggleObservation(key: String) {
@@ -826,6 +904,17 @@ class AppViewModel(
             wasHircin = Mood.HIRCIN in activity.moods
         )
         user = user.copy(logs = user.logs + entry)
+        // Ebeveyn geri bildirimi: öneri motoru bir sonraki listede bunu kullanır.
+        val feedback = ActivityFeedback(
+            activityId = activity.id,
+            day = today,
+            createdAt = System.currentTimeMillis(),
+            mood = moodAfter,
+            difficulty = journalDifficulty,
+            repeatWanted = journalRepeatWanted,
+            tags = journalTags
+        )
+        user = user.copy(feedback = user.feedback + feedback)
         persist()
         showToast("+30 puan! Karneye eklendi 🎉")
         screen = Screen.STATS

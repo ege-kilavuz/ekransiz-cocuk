@@ -10,7 +10,7 @@ ve mağaza formlarında verilecek yanıtları özetler.
 | Alan | Değer |
 |---|---|
 | Uygulama kimliği | `com.ekransizcocuk` |
-| Sürüm | `4.10` (versionCode `11`) |
+| Sürüm | `4.11` (versionCode `12`) |
 | minSdk / targetSdk | 24 / 35 |
 | Dil | Türkçe |
 | Fiyat | Ücretsiz |
@@ -166,6 +166,12 @@ $env:JAVA_HOME = "C:\Program Files\Microsoft\jdk-17.0.21.21-hotspot"
 ---
 
 ## 6. Sürüm notu şablonu
+
+> **4.11**
+> • Etkinlik sonunda ebeveyn geri bildirimi: zorluk, "tekrar oynarız" ve gözlem etiketleri
+> • Karne ekranına "Öğrenen öneriler": her öneri nedeniyle birlikte gösterilir
+> • Etkinliklerde "🧠 Sana özel" sıralaması; akıllı sıra ve günün etkinliği geri bildirimden öğrenir
+> • Tüm geri bildirimler yalnızca cihazda saklanır ve JSON yedeğine dahildir
 
 > **4.10**
 > • Etkinlik detayı yenilendi: büyük numaralı adım kartları, Kazanım ve Ebeveyn İpucu kartları
