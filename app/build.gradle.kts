@@ -34,6 +34,11 @@ android {
                 storePassword = keystoreProperties.getProperty("storePassword")
                 keyAlias = keystoreProperties.getProperty("keyAlias")
                 keyPassword = keystoreProperties.getProperty("keyPassword")
+                // Eski cihaz ve üçüncü parti dosya yöneticileri için JAR imzası da
+                // üretilir. v1+v2+v3 birlikte en geniş kurulum uyumluluğunu verir.
+                enableV1Signing = true
+                enableV2Signing = true
+                enableV3Signing = true
             }
         }
     }
