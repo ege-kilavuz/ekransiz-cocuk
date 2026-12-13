@@ -16,7 +16,9 @@ kişiselleştiriyor: karne ekranındaki “Öğrenen öneriler” ve etkinlik s�
 yanıtlardan öğreniyor. Sürüm 4.12 arayüzü ebeveynler için sadeleştirir: günlük dört
 kısa soruya bölündü, jargonlu etiketler günlük dile çevrildi ve yazılı adımlar
 görselden öne alındı. Sürüm 4.13, etkinlik detayına malzemeye ve yaşa göre değişen
-**güvenlik uyarısı kutuları** ekler.
+**güvenlik uyarısı kutuları** ekler. Sürüm 4.14, sağ alt köşeye **“Hızlı” adacık
+menüsü** koyar: güvenlik rehberi, günlük kurtarıcılar, kısa film ve karnaya tek
+dokunuşla ulaşılır.
 
 > KVKK anonim mod: isim, fotoğraf, konum veya hesap istenmez. Tüm veriler yalnızca
 > cihazdaki `SharedPreferences` alanında tutulur, sunucuya hiçbir şey gönderilmez.
@@ -255,7 +257,7 @@ Uzak kapak ve adım görselleri indirildikten sonra `cacheDir/covers` altında s
 internet yokken son görülen görseller açılmaya devam eder.
 
 ### Play Store hazırlığı
-Adaptive icon ve `roundIcon`, sürüm `4.13` / `versionCode 14`, isteğe bağlı
+Adaptive icon ve `roundIcon`, sürüm `4.14` / `versionCode 15`, isteğe bağlı
 `keystore.properties` tabanlı release imzası eklendi. Ayrıntılı kontrol listesi:
 **[docs/MAGAZA.md](docs/MAGAZA.md)** · gizlilik politikası:
 **[docs/GIZLILIK.md](docs/GIZLILIK.md)**.
@@ -386,3 +388,26 @@ güvenlik rehberindeki uyarı kutusuyla aynı görünümü kullanır.
 
 Uyarılar `SafetyWarnings` nesnesinde tek yerde tanımlıdır; testler her yerleşik
 etkinliğin en az bir uyarı ürettiğini doğrular.
+
+---
+
+## 15. Hızlı erişim adacığı (4.14)
+
+Sağ alt köşede, alt menü çubuğunun üzerinde duran **“✦ Hızlı”** hap düğmesi
+uygulamanın her ana ekranında görünür. Dokununca yukarı doğru dört kısayol açılır:
+
+| Kısayol | Ne açar? |
+|---|---|
+| 🛡 **Güvenlik rehberi** | Tam ekran “Çocuk Güvenliği” listesi: 6 konu, ilerleme sayacı, her konuya özel açıklama sayfası |
+| ⏱ **Günlük kurtarıcılar** | Kurtarıcı sekmesi (mutfak, yol, yorgunluk oyunları) |
+| 🎬 **Ekran yerine sen** | 65 saniyelik kısa film |
+| 💾 **Karne ve yedekleme** | Gelişim karnesi, yedekleme ve hatırlatıcı ayarları |
+
+- **Davranış:** menü açıkken geri tuşu kapatır; ekran değişince kendiliğinden
+  kapanır. Günlük formunda, etkinlik detayında ve tam ekran filmde gizlenir, böylece
+  formu veya oynatıcıyı kapatmaz.
+- **Görünüm:** kapalıyken yalnızca “✦ Hızlı” yazar; açıkken “✦” simgesi 45° döner ve
+  “Kapat” olur. Kısayollar yumuşak fade + slide animasyonuyla belirir.
+- **Ortak bileşenler:** güvenlik başlığı ve satırları (`SafetyGuideBanner`,
+  `SafetyTopicRow`) hem Kurtarıcı sekmesinde hem tam ekran listede kullanılır; metin
+  ve ilerleme tek yerden yönetilir.

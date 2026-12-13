@@ -134,4 +134,33 @@ class SafetyGuideTest {
     fun `bilinmeyen rehber kimligi yetiskin gozetimi cizimine duser`() {
         assertEquals(SafetyScene.SUPERVISION, safetySceneFor("bilinmeyen"))
     }
+
+    @Test
+    fun `adacik menusu guvenlik listesini acar ve geri doner`() {
+        vm.go(Screen.HOME)
+        vm.openSafetyList()
+
+        assertEquals(Screen.SAFETY_LIST, vm.screen)
+        assertEquals(Screen.DAILY, vm.currentTab())
+
+        vm.openSafetyGuide("su")
+        assertEquals(Screen.SAFETY_DETAIL, vm.screen)
+
+        vm.back()
+        assertEquals(Screen.SAFETY_LIST, vm.screen)
+
+        vm.back()
+        assertEquals(Screen.HOME, vm.screen)
+    }
+
+    @Test
+    fun `guvenlik listesi zaten acikken yeniden acmak geri donus ekranini bozmaz`() {
+        vm.go(Screen.MATERIALS)
+        vm.openSafetyList()
+        vm.openSafetyList()
+
+        assertEquals(Screen.SAFETY_LIST, vm.screen)
+        vm.back()
+        assertEquals(Screen.MATERIALS, vm.screen)
+    }
 }

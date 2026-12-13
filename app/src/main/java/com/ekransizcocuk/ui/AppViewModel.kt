@@ -44,7 +44,8 @@ import java.util.Locale
 import java.util.TimeZone
 
 enum class Screen {
-    HOME, ACTIVITIES, MATERIALS, DAILY, STATS, DETAIL, JOURNAL, CATALOG, VIDEO, SAFETY_DETAIL
+    HOME, ACTIVITIES, MATERIALS, DAILY, STATS, DETAIL, JOURNAL, CATALOG, VIDEO, SAFETY_DETAIL,
+    SAFETY_LIST
 }
 
 enum class QuickFilter(val label: String) {
@@ -126,6 +127,9 @@ class AppViewModel(
         private set
 
     private var returnScreen by mutableStateOf(Screen.HOME)
+
+    /** Güvenlik listesinin geri döneceği sekme; detay dönüşünden bağımsızdır. */
+    private var safetyListReturn by mutableStateOf(Screen.HOME)
     var selectedActivityId by mutableStateOf<String?>(null)
         private set
 
@@ -311,6 +315,16 @@ class AppViewModel(
         screen = Screen.SAFETY_DETAIL
     }
 
+    /** Adacık menüsünden açılan tam ekran güvenlik listesini gösterir. */
+    fun openSafetyList() {
+        if (screen == Screen.SAFETY_LIST) return
+        // Liste, detaydan dönüşte kullanılan [returnScreen]'den bağımsız çalışır;
+        // aksi hâlde detaya girmek listenin dönüş hedefini ezer.
+        safetyListReturn = if (screen == Screen.SAFETY_DETAIL) safetyListReturn else screen
+        stopTimer()
+        screen = Screen.SAFETY_LIST
+    }
+
     fun back() {
         when (screen) {
             Screen.DETAIL -> go(returnScreen)
@@ -318,6 +332,7 @@ class AppViewModel(
             Screen.CATALOG -> go(Screen.ACTIVITIES)
             Screen.VIDEO -> go(Screen.DAILY)
             Screen.SAFETY_DETAIL -> go(returnScreen)
+            Screen.SAFETY_LIST -> go(safetyListReturn)
             Screen.HOME -> Unit
             else -> go(Screen.HOME)
         }
@@ -331,6 +346,7 @@ class AppViewModel(
         Screen.CATALOG -> Screen.ACTIVITIES
         Screen.VIDEO -> Screen.DAILY
         Screen.SAFETY_DETAIL -> Screen.DAILY
+        Screen.SAFETY_LIST -> Screen.DAILY
         else -> screen
     }
 

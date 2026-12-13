@@ -10,7 +10,7 @@ ve mağaza formlarında verilecek yanıtları özetler.
 | Alan | Değer |
 |---|---|
 | Uygulama kimliği | `com.ekransizcocuk` |
-| Sürüm | `4.13` (versionCode `14`) |
+| Sürüm | `4.14` (versionCode `15`) |
 | minSdk / targetSdk | 24 / 35 |
 | Dil | Türkçe |
 | Fiyat | Ücretsiz |
@@ -166,6 +166,12 @@ $env:JAVA_HOME = "C:\Program Files\Microsoft\jdk-17.0.21.21-hotspot"
 ---
 
 ## 6. Sürüm notu şablonu
+
+> **4.14**
+> • Sağ alt köşede "Hızlı" adacık menüsü: Güvenlik rehberi, Günlük kurtarıcılar, film ve Karne
+> • Adacıktan açılan tam ekran "Çocuk Güvenliği" listesi: 6 konu, ilerleme ve her konuya özel sayfa
+> • Menü ekran değişince kendiliğinden kapanır; geri tuşu da kapatır
+> • Kurtarıcı sekmesi ile güvenlik listesi aynı başlık ve satır bileşenlerini paylaşır
 
 > **4.13**
 > • Etkinlik detayında malzeme ve yaşa göre "⚠ Önemli güvenlik uyarısı" kutuları
