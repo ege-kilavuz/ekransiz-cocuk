@@ -10,7 +10,7 @@ ve mağaza formlarında verilecek yanıtları özetler.
 | Alan | Değer |
 |---|---|
 | Uygulama kimliği | `com.ekransizcocuk` |
-| Sürüm | `4.14` (versionCode `15`) |
+| Sürüm | `4.15` (versionCode `16`) |
 | minSdk / targetSdk | 24 / 35 |
 | Dil | Türkçe |
 | Fiyat | Ücretsiz |
@@ -166,6 +166,12 @@ $env:JAVA_HOME = "C:\Program Files\Microsoft\jdk-17.0.21.21-hotspot"
 ---
 
 ## 6. Sürüm notu şablonu
+
+> **4.15**
+> • Ebeveynler uygulama içindeki formla kendi etkinliğini ekleyebiliyor
+> • Başlık, yaş grubu, malzeme, adımlar, kazanım, kök değer ve ebeveyn ipucu alanları
+> • Kendi etkinliklerini düzenleme ve silme; 1 yaş altında küçük parçalar otomatik çıkarılır
+> • Kendi etkinlikleri cihazda saklanır ve JSON yedeğine dahildir
 
 > **4.14**
 > • Sağ alt köşede "Hızlı" adacık menüsü: Güvenlik rehberi, Günlük kurtarıcılar, film ve Karne

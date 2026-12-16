@@ -81,6 +81,10 @@ object UserBackup {
                     put("checklist", buildJsonArray { state.checklist.forEach { add(JsonPrimitive(it)) } })
                     put("logs", logs)
                     put(
+                        "customActivities",
+                        CustomActivities.toJsonArray(state.customActivities)
+                    )
+                    put(
                         "feedback",
                         buildJsonArray {
                             state.feedback.forEach { f ->
@@ -215,6 +219,10 @@ object UserBackup {
                     if (size >= MAX_LOGS) break
                 }
             },
+            customActivities = (stateJson["customActivities"] as? JsonArray)
+                ?.let { CustomActivities.fromJsonArray(it) }
+                ?.take(MAX_ITEMS)
+                .orEmpty(),
             lastRotationDay = stateJson.int("lastRotationDay"),
             externalCatalogRaw = stateJson.string("externalCatalogRaw")
                 ?.takeIf { it.isNotBlank() }

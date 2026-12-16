@@ -33,6 +33,7 @@ import com.ekransizcocuk.ui.components.BottomBar
 import com.ekransizcocuk.ui.components.QuickAccessMenu
 import com.ekransizcocuk.ui.screens.ActivitiesScreen
 import com.ekransizcocuk.ui.screens.CatalogSourceScreen
+import com.ekransizcocuk.ui.screens.CustomActivityScreen
 import com.ekransizcocuk.ui.screens.DailyScreen
 import com.ekransizcocuk.ui.screens.DetailScreen
 import com.ekransizcocuk.ui.screens.HomeScreen
@@ -111,6 +112,7 @@ fun App(vm: AppViewModel) {
                             Screen.VIDEO -> VideoScreen(vm)
                             Screen.SAFETY_DETAIL -> SafetyDetailScreen(vm)
                             Screen.SAFETY_LIST -> SafetyListScreen(vm)
+                            Screen.CUSTOM_ACTIVITY -> CustomActivityScreen(vm)
                         }
                     }
                 }

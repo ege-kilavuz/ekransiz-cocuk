@@ -90,7 +90,10 @@ enum class ActivityOrigin {
     BUILT_IN,
 
     /** Dış kaynaktan (URL, dosya, pano) içe aktarılan katalog. */
-    EXTERNAL
+    EXTERNAL,
+
+    /** Ebeveynin uygulama içindeki formla kendi eklediği etkinlik. */
+    CUSTOM
 }
 
 data class Activity(
@@ -228,7 +231,9 @@ data class UserState(
     /** Kullanıcının cihazdan eklediği kapak fotoğrafları: etkinlik kimliği → dosya adı. */
     val localCovers: Map<String, String> = emptyMap(),
     /** Etkinlik sonrası ebeveyn geri bildirimleri; öneri motoru buradan öğrenir. */
-    val feedback: List<ActivityFeedback> = emptyList()
+    val feedback: List<ActivityFeedback> = emptyList(),
+    /** Ebeveynin kendi eklediği etkinlikler (cihazda saklanır, yedeğe dahildir). */
+    val customActivities: List<Activity> = emptyList()
 )
 
 /** Güvenlik rehberindeki tek bir başlık ve açıklaması. */

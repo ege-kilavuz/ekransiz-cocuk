@@ -13,7 +13,8 @@ package com.ekransizcocuk.data
 class ActivityRegistry(
     val activities: List<Activity>,
     val hiddenIds: Set<String> = emptySet(),
-    val externalIds: Set<String> = emptySet()
+    val externalIds: Set<String> = emptySet(),
+    val customIds: Set<String> = emptySet()
 ) {
     private val byId: Map<String, Activity> = activities.associateBy { it.id }
 
@@ -21,7 +22,9 @@ class ActivityRegistry(
 
     val externalCount: Int get() = activities.count { it.id in externalIds }
 
-    val builtInCount: Int get() = activities.size - externalCount
+    val customCount: Int get() = activities.count { it.id in customIds }
+
+    val builtInCount: Int get() = activities.size - externalCount - customCount
 }
 
 object ActivityRegistryBuilder {
@@ -31,15 +34,21 @@ object ActivityRegistryBuilder {
         external: List<Activity>,
         hiddenIds: Set<String> = emptySet(),
         images: Map<String, String> = emptyMap(),
-        stepImages: Map<String, String> = emptyMap()
+        stepImages: Map<String, String> = emptyMap(),
+        custom: List<Activity> = emptyList()
     ): ActivityRegistry {
         val externalById = external.associateBy { it.id }
-        val merged = LinkedHashMap<String, Activity>(builtIn.size + external.size)
+        val merged = LinkedHashMap<String, Activity>(builtIn.size + external.size + custom.size)
 
         builtIn.forEach { activity ->
             merged[activity.id] = externalById[activity.id] ?: activity
         }
         external.forEach { activity ->
+            if (!merged.containsKey(activity.id)) merged[activity.id] = activity
+        }
+        // Ebeveynin kendi etkinlikleri her zaman en sonda, kendi sırasıyla gelir;
+        // yerleşik veya dış katalogdaki bir kaydı ezmez.
+        custom.forEach { activity ->
             if (!merged.containsKey(activity.id)) merged[activity.id] = activity
         }
 
@@ -58,7 +67,8 @@ object ActivityRegistryBuilder {
         return ActivityRegistry(
             activities = visible,
             hiddenIds = hiddenIds,
-            externalIds = external.map { it.id }.toSet()
+            externalIds = external.map { it.id }.toSet(),
+            customIds = custom.map { it.id }.toSet()
         )
     }
 }

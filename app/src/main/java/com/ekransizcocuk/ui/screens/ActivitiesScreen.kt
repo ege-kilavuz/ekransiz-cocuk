@@ -168,6 +168,8 @@ fun ActivitiesScreen(vm: AppViewModel) {
         item {
             Spacer(Modifier.height(16.dp))
             ExternalCatalogCard(vm)
+            Spacer(Modifier.height(10.dp))
+            CustomActivityCard(vm)
         }
 
         if (!filtersActive && daily != null) {
@@ -291,6 +293,56 @@ fun ActivitiesScreen(vm: AppViewModel) {
                 emoji = "🛡"
             )
             Spacer(Modifier.height(8.dp))
+        }
+    }
+}
+
+@Composable
+private fun CustomActivityCard(vm: AppViewModel) {
+    val extra = LocalExtraColors.current
+    Surface(
+        onClick = { vm.openCustomForm() },
+        shape = RoundedCornerShape(20.dp),
+        color = MaterialTheme.colorScheme.surface,
+        shadowElevation = 1.dp,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Row(
+            modifier = Modifier.padding(14.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(42.dp)
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(extra.successBg),
+                contentAlignment = Alignment.Center
+            ) {
+                Text("➕", fontSize = 20.sp)
+            }
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = "Kendi etkinliğini ekle",
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Text(
+                    text = if (vm.customCount == 0) {
+                        "Evde yaptığınız bir oyunu tarif edin, listeye eklensin"
+                    } else {
+                        "${vm.customCount} kendi etkinliğin · yenisini ekle veya düzenle"
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            Text(
+                text = "›",
+                fontSize = 20.sp,
+                fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary
+            )
         }
     }
 }
