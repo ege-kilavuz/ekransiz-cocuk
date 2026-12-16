@@ -1,4 +1,4 @@
-﻿package com.ekransizcocuk.ui
+package com.ekransizcocuk.ui
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -15,6 +15,7 @@ import com.ekransizcocuk.data.AgeGroup
 import com.ekransizcocuk.data.Catalog
 import com.ekransizcocuk.data.CatalogImport
 import com.ekransizcocuk.data.Context
+import com.ekransizcocuk.data.CustomActivities
 import com.ekransizcocuk.data.DefaultCatalogSources
 import com.ekransizcocuk.data.Difficulty
 import com.ekransizcocuk.data.Domain
@@ -45,7 +46,7 @@ import java.util.TimeZone
 
 enum class Screen {
     HOME, ACTIVITIES, MATERIALS, DAILY, STATS, DETAIL, JOURNAL, CATALOG, VIDEO, SAFETY_DETAIL,
-    SAFETY_LIST
+    SAFETY_LIST, CUSTOM_ACTIVITY
 }
 
 enum class QuickFilter(val label: String) {
@@ -189,6 +190,34 @@ class AppViewModel(
     private var toastJob: Job? = null
     private var timerJob: Job? = null
 
+    // ---------------------------------------------------------------- kendi etkinliğim
+
+    /** Form hangi ekrandan açıldıysa oraya dönülür. */
+    private var customReturn by mutableStateOf(Screen.ACTIVITIES)
+    private var editingCustomId by mutableStateOf<String?>(null)
+
+    var customTitle by mutableStateOf("")
+        private set
+    var customAges by mutableStateOf<Set<Int>>(emptySet())
+        private set
+    var customDomain by mutableStateOf(Domain.MOTOR)
+        private set
+    var customMaterials by mutableStateOf<Set<com.ekransizcocuk.data.Material>>(emptySet())
+        private set
+    var customSteps by mutableStateOf("")
+        private set
+    var customGains by mutableStateOf("")
+        private set
+    var customValue by mutableStateOf("")
+        private set
+    var customTip by mutableStateOf("")
+        private set
+    var customError by mutableStateOf<String?>(null)
+        private set
+
+    val editingCustom: Boolean get() = editingCustomId != null
+    val customCount: Int get() = user.customActivities.size
+
     // ---------------------------------------------------------------- dış katalog
 
     /** Yerleşik + dış katalog birleşimi. Tüm ekranlar buradan beslenir. */
@@ -246,7 +275,8 @@ class AppViewModel(
             external = external.activities,
             hiddenIds = external.hiddenIds,
             images = external.images,
-            stepImages = external.stepImages
+            stepImages = external.stepImages,
+            custom = user.customActivities
         )
     }
 
@@ -261,6 +291,137 @@ class AppViewModel(
     val cloudSourceLabel: String get() = DefaultCatalogSources.DISPLAY_LABEL
 
     fun findActivity(id: String?): Activity? = registry.find(id)
+
+    // ---------------------------------------------------------------- kendi etkinliğim
+
+    /** Kendi etkinliğini ekleme/düzenleme formunu açar; [id] verilirse düzenler. */
+    fun openCustomForm(id: String? = null) {
+        val existing = id?.let { registry.find(it) }
+        fillCustomForm(existing)
+        customReturn = if (screen == Screen.CUSTOM_ACTIVITY) customReturn else screen
+        stopTimer()
+        screen = Screen.CUSTOM_ACTIVITY
+    }
+
+    private fun fillCustomForm(existing: Activity?) {
+        customError = null
+        editingCustomId = existing?.id
+        customTitle = existing?.title.orEmpty()
+        customAges = existing?.ages?.toSet() ?: setOf(ageIndex)
+        customDomain = existing?.domain ?: Domain.MOTOR
+        customMaterials = existing?.materials?.toSet() ?: emptySet()
+        customSteps = existing?.steps?.joinToString("\n").orEmpty()
+        customGains = existing?.gains?.joinToString(", ").orEmpty()
+        customValue = existing?.value.orEmpty()
+        customTip = existing?.tip.orEmpty()
+    }
+
+    fun updateCustomTitle(value: String) {
+        customTitle = value.take(80)
+        customError = null
+    }
+
+    fun updateCustomSteps(value: String) {
+        customSteps = value.take(1500)
+        customError = null
+    }
+
+    fun updateCustomGains(value: String) {
+        customGains = value.take(200)
+    }
+
+    fun updateCustomValue(value: String) {
+        customValue = value.take(40)
+    }
+
+    fun updateCustomTip(value: String) {
+        customTip = value.take(400)
+    }
+
+    fun toggleCustomAge(index: Int) {
+        if (index !in AgeGroup.entries.indices) return
+        customAges = if (index in customAges) customAges - index else customAges + index
+        // 1 yaş altı seçildiyse küçük parçalı malzemeleri formdan da kaldır.
+        if (0 in customAges) {
+            customMaterials = customMaterials.filterNot { it.smallPart }.toSet()
+        }
+        customError = null
+    }
+
+    fun chooseCustomDomain(domain: Domain) {
+        customDomain = domain
+    }
+
+    fun toggleCustomMaterial(material: com.ekransizcocuk.data.Material) {
+        if (0 in customAges && material.smallPart) return
+        customMaterials = if (material in customMaterials) {
+            customMaterials - material
+        } else {
+            customMaterials + material
+        }
+    }
+
+    /** Formu doğrular ve etkinliği kaydeder. Hata varsa [customError] dolar, `null` döner. */
+    fun saveCustomActivity(): String? {
+        val existing = editingCustomId?.let { registry.find(it) }
+        val id = existing?.id ?: CustomActivities.newId(
+            existingIds = allActivities.map { it.id }.toSet() + user.customActivities.map { it.id }
+        )
+        val built = CustomActivities.build(
+            id = id,
+            title = customTitle,
+            ages = customAges,
+            domain = customDomain,
+            materials = customMaterials,
+            stepsText = customSteps,
+            gainsText = customGains,
+            value = customValue,
+            tip = customTip
+        )
+        if (built == null) {
+            customError = when {
+                customTitle.isBlank() -> "Etkinliğe bir başlık verin."
+                customAges.isEmpty() -> "En az bir yaş grubu seçin."
+                else -> "En az bir adım yazın (her satır ayrı adım)."
+            }
+            return null
+        }
+        val list = user.customActivities.toMutableList()
+        val index = list.indexOfFirst { it.id == built.id }
+        if (index >= 0) list[index] = built else list += built
+        user = user.copy(customActivities = list)
+        // 1 yaş altı seçildiyse küçük parçalı malzeme güvenlik için çıkarılmış olabilir.
+        val removedSmallParts = built.materials.size < customMaterials.size
+        reloadExternalCatalog()
+        persist()
+        editingCustomId = null
+        customError = null
+        showToast(
+            if (existing != null) "Etkinlik güncellendi"
+            else if (removedSmallParts) "Etkinlik eklendi · küçük parçalar güvenlik için çıkarıldı"
+            else "Etkinlik eklendi 🎉"
+        )
+        // Detaydan düzenleme yapıldıysa detail dönüş hedefi korunur; aksi hâlde
+        // form ekranı geri yığınında kalmamalı.
+        if (customReturn != Screen.DETAIL) screen = customReturn
+        openActivity(built.id)
+        return built.id
+    }
+
+    /** Kullanıcının kendi eklediği etkinliği siler. Yerleşik/dış etkinlikler silinemez. */
+    fun deleteCustomActivity(id: String): Boolean {
+        if (user.customActivities.none { it.id == id }) return false
+        user = user.copy(
+            customActivities = user.customActivities.filterNot { it.id == id },
+            favorites = user.favorites - id
+        )
+        reloadExternalCatalog()
+        persist()
+        if (selectedActivityId == id) selectedActivityId = null
+        showToast("Etkinlik silindi")
+        go(Screen.ACTIVITIES)
+        return true
+    }
 
     /** Kullanıcının cihazdan eklediği kapak dosyasının adı (varsa). */
     fun localCoverName(activityId: String?): String? =
@@ -333,6 +494,7 @@ class AppViewModel(
             Screen.VIDEO -> go(Screen.DAILY)
             Screen.SAFETY_DETAIL -> go(returnScreen)
             Screen.SAFETY_LIST -> go(safetyListReturn)
+            Screen.CUSTOM_ACTIVITY -> go(customReturn)
             Screen.HOME -> Unit
             else -> go(Screen.HOME)
         }
@@ -347,6 +509,7 @@ class AppViewModel(
         Screen.VIDEO -> Screen.DAILY
         Screen.SAFETY_DETAIL -> Screen.DAILY
         Screen.SAFETY_LIST -> Screen.DAILY
+        Screen.CUSTOM_ACTIVITY -> Screen.ACTIVITIES
         else -> screen
     }
 

@@ -83,6 +83,9 @@ class UserRepository(context: Context) : UserStateStore {
                 logs = logs,
                 checklist = checklist,
                 feedback = feedback,
+                customActivities = CustomActivities.decode(
+                    json.optString("customActivities").takeIf { it.isNotBlank() }
+                ),
                 lastRotationDay = if (json.has("lastRotationDay")) json.optInt("lastRotationDay") else null,
                 localCovers = json.optJSONObject("localCovers")?.let { obj ->
                     buildMap {
@@ -163,6 +166,9 @@ class UserRepository(context: Context) : UserStateStore {
                     )
                 }
                 put("feedback", feedback)
+            }
+            if (state.customActivities.isNotEmpty()) {
+                put("customActivities", CustomActivities.encode(state.customActivities))
             }
         }
         prefs.edit().putString(KEY_DATA, json.toString()).apply()

@@ -18,7 +18,8 @@ kısa soruya bölündü, jargonlu etiketler günlük dile çevrildi ve yazılı 
 görselden öne alındı. Sürüm 4.13, etkinlik detayına malzemeye ve yaşa göre değişen
 **güvenlik uyarısı kutuları** ekler. Sürüm 4.14, sağ alt köşeye **“Hızlı” adacık
 menüsü** koyar: güvenlik rehberi, günlük kurtarıcılar, kısa film ve karnaya tek
-dokunuşla ulaşılır.
+dokunuşla ulaşılır. Sürüm 4.15 ile ebeveynler uygulama içindeki formla **kendi
+etkinliklerini ekleyebilir**, düzenleyebilir ve silebilir.
 
 > KVKK anonim mod: isim, fotoğraf, konum veya hesap istenmez. Tüm veriler yalnızca
 > cihazdaki `SharedPreferences` alanında tutulur, sunucuya hiçbir şey gönderilmez.
@@ -57,7 +58,7 @@ Testler:
 |---|---|
 | İlk açılış | 3 adımlı tanıtım: reklamsız/çevrimdışı/gizlilik özeti ve yaş grubu seçimi |
 | 🏠 **Ana ekran** | Yaş grubu + ruh hali seçimi, regülasyon modu, oyun listesi, sürpriz oyun, **günün etkinliği**, favoriler |
-| 🎯 **Etkinlikler** | Arama, 3 hızlı filtre, gelişim alanı + ruh hali filtresi, **🧠 Sana özel** dahil 5 sıralama modu, günün etkinliği, **liste/galeri görünümü**, dış katalog girişi |
+| 🎯 **Etkinlikler** | Arama, 3 hızlı filtre, gelişim alanı + ruh hali filtresi, **🧠 Sana özel** dahil 5 sıralama modu, günün etkinliği, **liste/galeri görünümü**, dış katalog girişi, **kendi etkinliğini ekleme** |
 | 🧺 **Malzemeler** | "Evde ne var?" tersine filtre, "bir malzeme eksik" önerileri |
 | ⏱️ **Kurtarıcı** | Mutfak / ev işi / yol / yorgunluk oyunları, **“Ekran yerine sen” kısa filmi**, 60 sn nefes molası, **6 konulu çocuk güvenliği rehberi (dokununca açıklama)**, oyuncak rotasyonu, krizsiz kapatma rehberi |
 | 📊 **Karne** | Haftalık halka, süre/puan/seri kartları, **radar grafiği**, **oyun takvimi ısı haritası**, **günlük süre sütunları**, rozetler, **öğrenen öneriler**, CSV dışa aktarma, **JSON yedekleme/geri yükleme**, **günlük hatırlatıcı** |
@@ -257,7 +258,7 @@ Uzak kapak ve adım görselleri indirildikten sonra `cacheDir/covers` altında s
 internet yokken son görülen görseller açılmaya devam eder.
 
 ### Play Store hazırlığı
-Adaptive icon ve `roundIcon`, sürüm `4.14` / `versionCode 15`, isteğe bağlı
+Adaptive icon ve `roundIcon`, sürüm `4.15` / `versionCode 16`, isteğe bağlı
 `keystore.properties` tabanlı release imzası eklendi. Ayrıntılı kontrol listesi:
 **[docs/MAGAZA.md](docs/MAGAZA.md)** · gizlilik politikası:
 **[docs/GIZLILIK.md](docs/GIZLILIK.md)**.
@@ -411,3 +412,25 @@ uygulamanın her ana ekranında görünür. Dokununca yukarı doğru dört kısa
 - **Ortak bileşenler:** güvenlik başlığı ve satırları (`SafetyGuideBanner`,
   `SafetyTopicRow`) hem Kurtarıcı sekmesinde hem tam ekran listede kullanılır; metin
   ve ilerleme tek yerden yönetilir.
+
+---
+
+## 16. Kendi etkinliğini ekleme (4.15)
+
+Ebeveynler, evde yaptıkları bir oyunu uygulama içindeki formla kütüphaneye ekleyebilir.
+Etkinlikler ekranındaki **“➕ Kendi etkinliğini ekle”** kartıyla açılır.
+
+- **Form alanları:** başlık (zorunlu), yaş grupları (çoklu seçim, zorunlu), gelişim
+  alanı, malzemeler (çoklu seçim), adımlar (her satır bir adım, en az bir adım
+  zorunlu), kazanımlar (virgülle), kök değer ve ebeveyn ipucu.
+- **Akıllı varsayılanlar:** kazanım, kök değer ve ipucu boş bırakılırsa çocuğa uygun
+  sade metinler atanır.
+- **Güvenlik:** 1 yaş altı seçildiğinde küçük parçalı malzemeler formdan gizlenir ve
+  kayıtta dışarıda bırakılır. Malzemeye göre uyarılar (su, ip, bakliyat vb.) kendi
+  etkinliklerinde de otomatik gösterilir.
+- **Kullanım:** kaydedilen etkinlik listede, günün etkinliğinde, favorilerde,
+  günlükte ve öğrenen önerilerde yer alır. Detayda **“✏️ Kendi etkinliğin”** etiketi,
+  **düzenle** ve **sil** düğmeleri bulunur.
+- **Cihazda kalır:** `custom-` önekli kimliklerle `SharedPreferences` alanında
+  saklanır, JSON yedeğine dahildir; silinen etkinlik favorilerden de temizlenir.
+  Yerleşik ve dış katalog etkinlikleri silinemez.

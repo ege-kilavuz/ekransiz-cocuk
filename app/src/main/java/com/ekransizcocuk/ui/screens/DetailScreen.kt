@@ -391,6 +391,17 @@ fun DetailScreen(vm: AppViewModel) {
                 text = "🎲 Başka bir oyun seç",
                 onClick = vm::randomActivity
             )
+            if (activity.origin == com.ekransizcocuk.data.ActivityOrigin.CUSTOM) {
+                Spacer(Modifier.height(4.dp))
+                GhostButton(
+                    text = "✏️ Etkinliği düzenle",
+                    onClick = { vm.openCustomForm(activity.id) }
+                )
+                GhostButton(
+                    text = "🗑 Etkinliği sil",
+                    onClick = { vm.deleteCustomActivity(activity.id) }
+                )
+            }
             Spacer(Modifier.height(8.dp))
             Text(
                 text = "Bu etkinlik ${activity.ageLabel} için uygundur. " +
@@ -451,6 +462,10 @@ private fun DetailHero(activity: Activity, playCount: Int, localCoverPath: Strin
             if (activity.origin == com.ekransizcocuk.data.ActivityOrigin.EXTERNAL) {
                 Spacer(Modifier.height(6.dp))
                 Tag(text = "📡 Dış katalogdan eklendi", bg = fg.copy(alpha = 0.18f), fg = fg)
+            }
+            if (activity.origin == com.ekransizcocuk.data.ActivityOrigin.CUSTOM) {
+                Spacer(Modifier.height(6.dp))
+                Tag(text = "✏️ Kendi etkinliğin", bg = fg.copy(alpha = 0.18f), fg = fg)
             }
             Spacer(Modifier.height(10.dp))
             FlowRow(
