@@ -128,6 +128,9 @@ Kendi kaynağını yayınlamak isteyenler için “İleri düzey” bölümü: U
 katalog, şablon. Bir adres girildiğinde otomatik güncelleme durur ve o kaynak kullanılır.
 Şema ve yayınlama seçenekleri: **[docs/KATALOG.md](docs/KATALOG.md)**.
 
+Yerleşik 59 etkinliğin tamamının açıklaması, malzemeleri, adımları ve güvenlik uyarıları
+tek dosyada: **[docs/ETKINLIKLER.md](docs/ETKINLIKLER.md)**.
+
 ---
 
 ## 5. Etkinlik görselleri (uzaktan)
