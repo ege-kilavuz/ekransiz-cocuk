@@ -131,7 +131,9 @@ katalog, şablon. Bir adres girildiğinde otomatik güncelleme durur ve o kaynak
 Şema ve yayınlama seçenekleri: **[docs/KATALOG.md](docs/KATALOG.md)**.
 
 Yerleşik 59 etkinliğin tamamının açıklaması, malzemeleri, adımları ve güvenlik uyarıları
-tek dosyada: **[docs/ETKINLIKLER.md](docs/ETKINLIKLER.md)**.
+tek dosyada: **[docs/ETKINLIKLER.md](docs/ETKINLIKLER.md)**. Aynı içeriğin arama ve
+filtreli HTML sürümü: **[docs/etkinlikler.html](docs/etkinlikler.html)**
+(çevrimiçi: https://omurdinez.github.io/ekransiz-cocuk/etkinlikler.html).
 
 ---
 
