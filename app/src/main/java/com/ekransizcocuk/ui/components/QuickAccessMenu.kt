@@ -157,8 +157,13 @@ private fun QuickActionPill(action: QuickAction, onClick: () -> Unit) {
     }
 }
 
-/** Menüdeki varsayılan dört kısayol. */
+/** Menüdeki varsayılan kısayollar. */
 private fun defaultActions(vm: AppViewModel): List<QuickAction> = listOf(
+    QuickAction(
+        emoji = "📚",
+        label = "Tüm etkinlikler",
+        hint = "Ara, filtrele · malzeme ve adımlar"
+    ) { vm.openAllActivities() },
     QuickAction(
         emoji = "🛡",
         label = "Güvenlik rehberi",
