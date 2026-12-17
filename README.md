@@ -19,7 +19,9 @@ görselden öne alındı. Sürüm 4.13, etkinlik detayına malzemeye ve yaşa g�
 **güvenlik uyarısı kutuları** ekler. Sürüm 4.14, sağ alt köşeye **“Hızlı” adacık
 menüsü** koyar: güvenlik rehberi, günlük kurtarıcılar, kısa film ve karnaya tek
 dokunuşla ulaşılır. Sürüm 4.15 ile ebeveynler uygulama içindeki formla **kendi
-etkinliklerini ekleyebilir**, düzenleyebilir ve silebilir.
+etkinliklerini ekleyebilir**, düzenleyebilir ve silebilir. Sürüm 4.16, kendi
+etkinliklerini **paylaşım koduyla** başka velilerle paylaşmayı ve gelen kodu
+içe aktarmayı ekler.
 
 > KVKK anonim mod: isim, fotoğraf, konum veya hesap istenmez. Tüm veriler yalnızca
 > cihazdaki `SharedPreferences` alanında tutulur, sunucuya hiçbir şey gönderilmez.
@@ -261,7 +263,7 @@ Uzak kapak ve adım görselleri indirildikten sonra `cacheDir/covers` altında s
 internet yokken son görülen görseller açılmaya devam eder.
 
 ### Play Store hazırlığı
-Adaptive icon ve `roundIcon`, sürüm `4.15` / `versionCode 16`, isteğe bağlı
+Adaptive icon ve `roundIcon`, sürüm `4.16` / `versionCode 17`, isteğe bağlı
 `keystore.properties` tabanlı release imzası eklendi. Ayrıntılı kontrol listesi:
 **[docs/MAGAZA.md](docs/MAGAZA.md)** · gizlilik politikası:
 **[docs/GIZLILIK.md](docs/GIZLILIK.md)**.
@@ -437,3 +439,28 @@ Etkinlikler ekranındaki **“➕ Kendi etkinliğini ekle”** kartıyla açıl�
 - **Cihazda kalır:** `custom-` önekli kimliklerle `SharedPreferences` alanında
   saklanır, JSON yedeğine dahildir; silinen etkinlik favorilerden de temizlenir.
   Yerleşik ve dış katalog etkinlikleri silinemez.
+
+---
+
+## 17. Paylaşım koduyla etkinlik paylaşma (4.16)
+
+Bir veli kendi etkinliğini başka bir veliyle **sunucusuz** paylaşabilir:
+
+- **Kod üretme:** Kendi etkinliğinizin detayında **“📤 Etkinliği paylaş (kod)”** veya
+  **“📋 Paylaşım kodunu kopyala”** düğmesi kullanılır. Kod biçimi:
+  `EC-ETKINLIK1:` + URL-güvenli base64 (etkinliğin JSON'u). WhatsApp, e-posta, SMS
+  gibi herhangi bir mesajlaşma uygulamasıyla gönderilebilir.
+- **İçe aktarma:** Etkinlikler ekranındaki **“📥 Paylaşılan etkinlik kodunu içe aktar”**
+  bağlantısı yapıştırma ekranını açar. **“Panodan yapıştır”** düğmesi panoyu okur;
+  **“Etkinliği içe aktar”** kodu çözer, doğrular ve yeni bir `custom-` kimliğiyle
+  cihazın kişisel etkinliklerine ekler.
+- **Kabul edilen biçimler:** `EC-ETKINLIK1:...` kodu (satır sonu/boşluk toleranslı),
+  öneksiz base64, ham JSON nesnesi veya tek elemanlı JSON dizisi.
+- **Tekrar koruması:** Başlık ve adımları aynı olan bir etkinlik zaten varsa içe
+  aktarma reddedilir ve hangi etkinlik olduğu söylenir.
+- **Gizlilik:** Kodun içinde yalnızca etkinlik içeriği vardır; kimlik, cihaz veya
+  kişisel veri taşınmaz. Paylaşım için sunucu, hesap ya da internet gerekmez; kod
+  kullanıcının seçtiği uygulamayla iletilir.
+- **Güvenlik:** İçe aktarılan etkinlik de en az başlık, yaş grubu ve adım ister;
+  1 yaş altı için küçük parçalı malzemeler otomatik çıkarılır, güvenlik uyarıları
+  uygulamanın kendi kurallarıyla üretilir.

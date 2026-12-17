@@ -22,6 +22,9 @@ object CustomActivities {
 
     const val ID_PREFIX = "custom-"
 
+    /** Paylaşım kodunun başındaki imza; kodun etkinlik kodu olduğunu anlamayı sağlar. */
+    const val SHARE_PREFIX = "EC-ETKINLIK1:"
+
     private val json = Json { ignoreUnknownKeys = true; isLenient = true }
     private val pretty = Json { prettyPrint = true; prettyPrintIndent = "  " }
 
@@ -199,4 +202,104 @@ object CustomActivities {
     /** Yedek dosyasındaki tekil etkinlik nesnesi. */
     fun toJsonElement(activity: Activity): JsonElement =
         toJsonArray(listOf(activity)).first()
+
+    // ------------------------------------------------------------------ paylaşım kodu
+
+    private const val B64_ALPHABET =
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
+
+    /** URL-güvenli, dolgusuz base64 kodlama (Android sürümünden bağımsız, saf Kotlin). */
+    private fun base64UrlEncode(bytes: ByteArray): String {
+        val out = StringBuilder((bytes.size * 4 + 2) / 3)
+        var i = 0
+        while (i < bytes.size) {
+            val b0 = bytes[i].toInt() and 0xFF
+            val b1 = if (i + 1 < bytes.size) bytes[i + 1].toInt() and 0xFF else 0
+            val b2 = if (i + 2 < bytes.size) bytes[i + 2].toInt() and 0xFF else 0
+            out.append(B64_ALPHABET[b0 shr 2])
+            out.append(B64_ALPHABET[((b0 and 0x03) shl 4) or (b1 shr 4)])
+            if (i + 1 < bytes.size) out.append(B64_ALPHABET[((b1 and 0x0F) shl 2) or (b2 shr 6)])
+            if (i + 2 < bytes.size) out.append(B64_ALPHABET[b2 and 0x3F])
+            i += 3
+        }
+        return out.toString()
+    }
+
+    /** base64url çözme; geçersiz karakter veya uzunlukta `null`. */
+    private fun base64UrlDecode(text: String): ByteArray? {
+        val clean = text.trim().trimEnd('=')
+        if (clean.isEmpty()) return ByteArray(0)
+        val out = java.io.ByteArrayOutputStream(clean.length * 3 / 4 + 2)
+        var buffer = 0
+        var bits = 0
+        for (ch in clean) {
+            val value = B64_ALPHABET.indexOf(ch)
+            if (value < 0) return null
+            buffer = (buffer shl 6) or value
+            bits += 6
+            if (bits >= 8) {
+                bits -= 8
+                out.write((buffer shr bits) and 0xFF)
+            }
+        }
+        return out.toByteArray()
+    }
+
+    /**
+     * Etkinliği başka bir veliyle paylaşmak için kısa metin kodu üretir.
+     *
+     * Biçim: `EC-ETKINLIK1:<base64url>` — JSON'un UTF-8 baytlarının URL-güvenli,
+     * dolgusuz base64 hâli. Mesaj uygulamalarında bozulmadan taşınır.
+     */
+    fun encodeShareCode(activity: Activity): String {
+        val raw = json.encodeToString(JsonElement.serializer(), toJsonElement(activity))
+        return SHARE_PREFIX + base64UrlEncode(raw.toByteArray(Charsets.UTF_8))
+    }
+
+    /**
+     * Paylaşım kodunu veya ham JSON'u etkinliğe çevirir.
+     *
+     * Kabul edilenler:
+     *  - `EC-ETKINLIK1:...` kodu (araya giren boşluk/satır sonları yok sayılır)
+     *  - Ham JSON nesnesi (`{"id":...}`) veya tek elemanlı JSON dizisi
+     *  - Başka bir uygulamada bozulmuş kodlarda yaygın olan baştaki `EC-ETKINLIK`
+     *    öneki olmadan salt base64url metni
+     *
+     * Geçersiz veya eksik içerikte `null` döner.
+     */
+    fun decodeShareCode(text: String?): Activity? {
+        val trimmed = text?.trim().orEmpty()
+        if (trimmed.isEmpty()) return null
+
+        // 1) Ham JSON
+        if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
+            val element = runCatching { json.parseToJsonElement(trimmed) }.getOrNull() ?: return null
+            val array = when (element) {
+                is JsonArray -> element
+                is JsonObject -> JsonArray(listOf(element))
+                else -> return null
+            }
+            return fromJsonArray(array).firstOrNull()
+        }
+
+        // 2) Kod veya çıplak base64
+        var body = trimmed
+        val upper = body.uppercase()
+        val prefixIndex = upper.indexOf("EC-ETKINLIK")
+        if (prefixIndex >= 0) {
+            val colon = body.indexOf(':', prefixIndex)
+            if (colon < 0) return null
+            body = body.substring(colon + 1)
+        }
+        body = body.filterNot { it.isWhitespace() }
+        if (body.isEmpty()) return null
+        val bytes = base64UrlDecode(body) ?: return null
+        val raw = String(bytes, Charsets.UTF_8)
+        return if (raw.startsWith("{") || raw.startsWith("[")) decodeShareCode(raw) else null
+    }
+
+    /** İki etkinliğin aynı içerikte olup olmadığını söyler (başlık + adımlar). */
+    fun isSameContent(a: Activity, b: Activity): Boolean =
+        a.title.trim().equals(b.title.trim(), ignoreCase = true) &&
+            a.steps.map { it.trim() } == b.steps.map { it.trim() }
 }

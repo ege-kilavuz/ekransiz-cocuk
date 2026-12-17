@@ -220,4 +220,103 @@ class CustomActivityTest {
         assertEquals("Duygu kavanozu", restored.state!!.customActivities.first().title)
         assertEquals(ActivityOrigin.CUSTOM, restored.state!!.customActivities.first().origin)
     }
+
+    // ---------------------------------------------------------------- paylaşım kodu
+
+    @Test
+    fun `paylasim kodu etkinlik icerigini korur`() {
+        val activity = drafts()
+        val code = CustomActivities.encodeShareCode(activity)
+        assertTrue(code.startsWith(CustomActivities.SHARE_PREFIX))
+        val decoded = CustomActivities.decodeShareCode(code)!!
+        assertEquals(activity.title, decoded.title)
+        assertEquals(activity.ages, decoded.ages)
+        assertEquals(activity.domain, decoded.domain)
+        assertEquals(activity.materials, decoded.materials)
+        assertEquals(activity.steps, decoded.steps)
+        assertEquals(activity.gains, decoded.gains)
+        assertEquals(activity.value, decoded.value)
+        assertEquals(activity.tip, decoded.tip)
+        assertEquals(ActivityOrigin.CUSTOM, decoded.origin)
+    }
+
+    @Test
+    fun `paylasim kodu bosluk ve on eksiz de okunur`() {
+        val byte = drafts()
+        val code = CustomActivities.encodeShareCode(byte)
+        val bare = code.removePrefix(CustomActivities.SHARE_PREFIX)
+        assertEquals(byte.title, CustomActivities.decodeShareCode(bare)?.title)
+        val spaced = "  " + code.chunked(20).joinToString("\n") + "  "
+        assertEquals(byte.title, CustomActivities.decodeShareCode(spaced)?.title)
+    }
+
+    @Test
+    fun `ham json etkinlik olarak cozulur`() {
+        val json = CustomActivities.encode(listOf(drafts()))
+        val single = json.trim().removePrefix("[").removeSuffix("]").trim().trimEnd(',')
+        assertEquals("Duygu kavanozu", CustomActivities.decodeShareCode(single)?.title)
+        assertEquals("Duygu kavanozu", CustomActivities.decodeShareCode(json)?.title)
+    }
+
+    @Test
+    fun `gecersiz paylasim kodu null doner`() {
+        assertNull(CustomActivities.decodeShareCode(null))
+        assertNull(CustomActivities.decodeShareCode(""))
+        assertNull(CustomActivities.decodeShareCode("EC-ETKINLIK1:"))
+        assertNull(CustomActivities.decodeShareCode("EC-ETKINLIK1:!!!bozuk!!!"))
+        assertNull(CustomActivities.decodeShareCode("rastgele metin"))
+    }
+
+    @Test
+    fun `paylasilan etkinlik iceri aktarilir ve yeni kimlik alir`() {
+        vm.setAge(2)
+        vm.openCustomForm()
+        vm.updateCustomTitle("Kod ile gelen oyun")
+        vm.updateCustomSteps("Bir adım\nİkinci adım")
+        val id = vm.saveCustomActivity()!!
+        val code = vm.shareCodeFor(id)!!
+
+        assertTrue(vm.deleteCustomActivity(id))
+        assertTrue(vm.user.customActivities.isEmpty())
+
+        vm.go(Screen.ACTIVITIES)
+        vm.openCustomImport()
+        assertEquals(Screen.CUSTOM_IMPORT, vm.screen)
+        vm.updateCustomImportText(code)
+        val imported = vm.importCustomActivity()
+        assertNotNull(imported)
+        assertEquals(Screen.DETAIL, vm.screen)
+        assertEquals(1, vm.user.customActivities.size)
+        val activity = vm.findActivity(imported)!!
+        assertEquals("Kod ile gelen oyun", activity.title)
+        assertEquals(listOf("Bir adım", "İkinci adım"), activity.steps)
+        assertEquals(ActivityOrigin.CUSTOM, activity.origin)
+    }
+
+    @Test
+    fun `ayni etkinlik iki kez ice aktarilmaz`() {
+        val activity = drafts()
+        val code = CustomActivities.encodeShareCode(activity)
+        vm.go(Screen.ACTIVITIES)
+        vm.openCustomImport()
+        vm.updateCustomImportText(code)
+        assertNotNull(vm.importCustomActivity())
+        vm.openCustomImport()
+        vm.updateCustomImportText(code)
+        assertNull(vm.importCustomActivity())
+        assertNotNull(vm.customImportError)
+        assertEquals(1, vm.user.customActivities.size)
+    }
+
+    @Test
+    fun `bozuk kod ice aktarilmaz ve hata gosterir`() {
+        vm.go(Screen.ACTIVITIES)
+        vm.openCustomImport()
+        vm.updateCustomImportText("EC-ETKINLIK1:bozuk")
+        assertNull(vm.importCustomActivity())
+        assertNotNull(vm.customImportError)
+        assertEquals(Screen.CUSTOM_IMPORT, vm.screen)
+        vm.back()
+        assertEquals(Screen.ACTIVITIES, vm.screen)
+    }
 }

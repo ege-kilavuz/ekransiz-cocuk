@@ -46,7 +46,7 @@ import java.util.TimeZone
 
 enum class Screen {
     HOME, ACTIVITIES, MATERIALS, DAILY, STATS, DETAIL, JOURNAL, CATALOG, VIDEO, SAFETY_DETAIL,
-    SAFETY_LIST, CUSTOM_ACTIVITY
+    SAFETY_LIST, CUSTOM_ACTIVITY, CUSTOM_IMPORT
 }
 
 enum class QuickFilter(val label: String) {
@@ -213,6 +213,11 @@ class AppViewModel(
     var customTip by mutableStateOf("")
         private set
     var customError by mutableStateOf<String?>(null)
+        private set
+
+    var customImportText by mutableStateOf("")
+        private set
+    var customImportError by mutableStateOf<String?>(null)
         private set
 
     val editingCustom: Boolean get() = editingCustomId != null
@@ -423,6 +428,79 @@ class AppViewModel(
         return true
     }
 
+    // ---------------------------------------------------------------- paylaşım kodu
+
+    /** Başka bir velinin paylaştığı etkinlik kodunu yapıştırma ekranını açar. */
+    fun openCustomImport() {
+        customImportText = ""
+        customImportError = null
+        customReturn = if (screen == Screen.CUSTOM_IMPORT || screen == Screen.CUSTOM_ACTIVITY) {
+            customReturn
+        } else {
+            screen
+        }
+        stopTimer()
+        screen = Screen.CUSTOM_IMPORT
+    }
+
+    fun updateCustomImportText(value: String) {
+        customImportText = value.take(20_000)
+        customImportError = null
+    }
+
+    /** Bir etkinliğin paylaşım kodunu üretir (paylaşma, kopyalama için). */
+    fun shareCodeFor(activityId: String): String? {
+        val activity = findActivity(activityId) ?: return null
+        return CustomActivities.encodeShareCode(activity)
+    }
+
+    /**
+     * Yapıştırılan paylaşım kodunu (veya ham JSON'u) yeni bir kişisel etkinlik olarak ekler.
+     *
+     * Aynı başlık ve adımlara sahip bir etkinlik zaten varsa tekrar eklenmez.
+     * Başarıda etkinliğin yeni kimliğini döndürür; hata durumunda [customImportError] dolar.
+     */
+    fun importCustomActivity(): String? {
+        val decoded = CustomActivities.decodeShareCode(customImportText)
+        if (decoded == null) {
+            customImportError = "Kod okunamadı. Paylaşılan etkinlik kodunun tamamını " +
+                "yapıştırdığınızdan emin olun."
+            return null
+        }
+        val duplicate = allActivities.firstOrNull { CustomActivities.isSameContent(it, decoded) }
+        if (duplicate != null) {
+            customImportError = "Bu etkinlik zaten kütüphanenizde var: “${duplicate.title}”."
+            return null
+        }
+        val id = CustomActivities.newId(
+            existingIds = allActivities.map { it.id }.toSet() + user.customActivities.map { it.id }
+        )
+        val built = CustomActivities.build(
+            id = id,
+            title = decoded.title,
+            ages = decoded.ages.toSet(),
+            domain = decoded.domain,
+            materials = decoded.materials.toSet(),
+            stepsText = decoded.steps.joinToString("\n"),
+            gainsText = decoded.gains.joinToString(", "),
+            value = decoded.value,
+            tip = decoded.tip
+        )
+        if (built == null) {
+            customImportError = "Kodda eksik bilgi var; etkinlik başlığı, yaş grubu ve adımlar bulunmalı."
+            return null
+        }
+        user = user.copy(customActivities = user.customActivities + built)
+        reloadExternalCatalog()
+        persist()
+        customImportText = ""
+        customImportError = null
+        showToast("Etkinlik içe aktarıldı 🎉")
+        if (customReturn != Screen.DETAIL) screen = customReturn
+        openActivity(built.id)
+        return built.id
+    }
+
     /** Kullanıcının cihazdan eklediği kapak dosyasının adı (varsa). */
     fun localCoverName(activityId: String?): String? =
         activityId?.let { user.localCovers[it] }
@@ -495,6 +573,7 @@ class AppViewModel(
             Screen.SAFETY_DETAIL -> go(returnScreen)
             Screen.SAFETY_LIST -> go(safetyListReturn)
             Screen.CUSTOM_ACTIVITY -> go(customReturn)
+            Screen.CUSTOM_IMPORT -> go(customReturn)
             Screen.HOME -> Unit
             else -> go(Screen.HOME)
         }
@@ -510,6 +589,7 @@ class AppViewModel(
         Screen.SAFETY_DETAIL -> Screen.DAILY
         Screen.SAFETY_LIST -> Screen.DAILY
         Screen.CUSTOM_ACTIVITY -> Screen.ACTIVITIES
+        Screen.CUSTOM_IMPORT -> Screen.ACTIVITIES
         else -> screen
     }
 
