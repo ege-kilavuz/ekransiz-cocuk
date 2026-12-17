@@ -46,7 +46,7 @@ import java.util.TimeZone
 
 enum class Screen {
     HOME, ACTIVITIES, MATERIALS, DAILY, STATS, DETAIL, JOURNAL, CATALOG, VIDEO, SAFETY_DETAIL,
-    SAFETY_LIST, CUSTOM_ACTIVITY, CUSTOM_IMPORT
+    SAFETY_LIST, CUSTOM_ACTIVITY, CUSTOM_IMPORT, ALL_ACTIVITIES
 }
 
 enum class QuickFilter(val label: String) {
@@ -131,6 +131,9 @@ class AppViewModel(
 
     /** Güvenlik listesinin geri döneceği sekme; detay dönüşünden bağımsızdır. */
     private var safetyListReturn by mutableStateOf(Screen.HOME)
+
+    /** “Tüm Etkinlikler” ekranının geri döneceği ekran; detay dönüşünden bağımsızdır. */
+    private var allActivitiesReturn by mutableStateOf(Screen.ACTIVITIES)
     var selectedActivityId by mutableStateOf<String?>(null)
         private set
 
@@ -564,6 +567,14 @@ class AppViewModel(
         screen = Screen.SAFETY_LIST
     }
 
+    /** Uygulama içi çevrimdışı “Tüm Etkinlikler” ekranını açar. */
+    fun openAllActivities() {
+        if (screen == Screen.ALL_ACTIVITIES) return
+        allActivitiesReturn = if (screen == Screen.DETAIL) allActivitiesReturn else screen
+        stopTimer()
+        screen = Screen.ALL_ACTIVITIES
+    }
+
     fun back() {
         when (screen) {
             Screen.DETAIL -> go(returnScreen)
@@ -574,6 +585,7 @@ class AppViewModel(
             Screen.SAFETY_LIST -> go(safetyListReturn)
             Screen.CUSTOM_ACTIVITY -> go(customReturn)
             Screen.CUSTOM_IMPORT -> go(customReturn)
+            Screen.ALL_ACTIVITIES -> go(allActivitiesReturn)
             Screen.HOME -> Unit
             else -> go(Screen.HOME)
         }
@@ -590,6 +602,7 @@ class AppViewModel(
         Screen.SAFETY_LIST -> Screen.DAILY
         Screen.CUSTOM_ACTIVITY -> Screen.ACTIVITIES
         Screen.CUSTOM_IMPORT -> Screen.ACTIVITIES
+        Screen.ALL_ACTIVITIES -> Screen.ACTIVITIES
         else -> screen
     }
 

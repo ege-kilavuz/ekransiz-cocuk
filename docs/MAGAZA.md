@@ -10,7 +10,7 @@ ve mağaza formlarında verilecek yanıtları özetler.
 | Alan | Değer |
 |---|---|
 | Uygulama kimliği | `com.ekransizcocuk` |
-| Sürüm | `4.16` (versionCode `17`) |
+| Sürüm | `4.17` (versionCode `18`) |
 | minSdk / targetSdk | 24 / 35 |
 | Dil | Türkçe |
 | Fiyat | Ücretsiz |
@@ -166,6 +166,13 @@ $env:JAVA_HOME = "C:\Program Files\Microsoft\jdk-17.0.21.21-hotspot"
 ---
 
 ## 6. Sürüm notu şablonu
+
+> **4.17**
+> • Uygulama içi çevrimdışı "Tüm Etkinlikler" ekranı: 59+ etkinlik tek listede
+> • Arama; tür, yaş ve gelişim alanı filtreleri
+> • Malzeme dizini ve genel güvenlik ilkeleri bölümleri
+> • Her etkinlik kartında malzemeler, adımlar, ebeveyn ipucu ve güvenlik uyarıları
+> • Adacık menüsüne ve Etkinlikler ekranına "Tüm etkinlikler" kısayolu
 
 > **4.16**
 > • Kendi etkinliğini paylaşım koduyla başka velilerle paylaşma

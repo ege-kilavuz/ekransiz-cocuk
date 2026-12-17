@@ -21,7 +21,9 @@ menüsü** koyar: güvenlik rehberi, günlük kurtarıcılar, kısa film ve karn
 dokunuşla ulaşılır. Sürüm 4.15 ile ebeveynler uygulama içindeki formla **kendi
 etkinliklerini ekleyebilir**, düzenleyebilir ve silebilir. Sürüm 4.16, kendi
 etkinliklerini **paylaşım koduyla** başka velilerle paylaşmayı ve gelen kodu
-içe aktarmayı ekler.
+içe aktarmayı ekler. Sürüm 4.17, uygulama içine çevrimdışı **“Tüm Etkinlikler”**
+ekranını ekler: tüm etkinlikler, malzemeleri, adımları, ipuçları ve güvenlik
+uyarılarıyla tek listede aranıp filtrelenir.
 
 > KVKK anonim mod: isim, fotoğraf, konum veya hesap istenmez. Tüm veriler yalnızca
 > cihazdaki `SharedPreferences` alanında tutulur, sunucuya hiçbir şey gönderilmez.
@@ -265,7 +267,7 @@ Uzak kapak ve adım görselleri indirildikten sonra `cacheDir/covers` altında s
 internet yokken son görülen görseller açılmaya devam eder.
 
 ### Play Store hazırlığı
-Adaptive icon ve `roundIcon`, sürüm `4.16` / `versionCode 17`, isteğe bağlı
+Adaptive icon ve `roundIcon`, sürüm `4.17` / `versionCode 18`, isteğe bağlı
 `keystore.properties` tabanlı release imzası eklendi. Ayrıntılı kontrol listesi:
 **[docs/MAGAZA.md](docs/MAGAZA.md)** · gizlilik politikası:
 **[docs/GIZLILIK.md](docs/GIZLILIK.md)**.
@@ -466,3 +468,31 @@ Bir veli kendi etkinliğini başka bir veliyle **sunucusuz** paylaşabilir:
 - **Güvenlik:** İçe aktarılan etkinlik de en az başlık, yaş grubu ve adım ister;
   1 yaş altı için küçük parçalı malzemeler otomatik çıkarılır, güvenlik uyarıları
   uygulamanın kendi kurallarıyla üretilir.
+
+---
+
+## 18. Uygulama içi “Tüm Etkinlikler” ekranı (4.17)
+
+Dokümanlardaki (`docs/ETKINLIKLER.md` ve `docs/etkinlikler.html`) içeriğin tamamı artık
+uygulamanın içinde, çevrimdışı bir ekran olarak da var. Açılış yolları:
+
+- Adacık menüsündeki **📚 Tüm etkinlikler** kısayolu,
+- Etkinlikler ekranındaki **📚 Tüm etkinlikler ve malzemeler (N)** bağlantısı.
+
+Ekranda neler var:
+
+- **Tek liste:** yerleşik katalog, dış katalog ve ebeveynin kişisel etkinlikleri bir arada.
+- **Arama:** başlık, yaş, alan, ruh hâli, malzeme, kazanım, kök değer, adımlar, ipucu ve
+  güvenlik uyarılarının tamamında; Türkçe büyük/küçük harf duyarsız, birden çok kelime
+  ayrı ayrı aranır.
+- **Filtreler:** tür (Hepsi / Oyunlar / Günlük hayat), yaş grubu ve gelişim alanı;
+  “N / M etkinlik gösteriliyor” sayacı.
+- **Her etkinlik kartı:** yaş, tür, hazırlık süresi, malzeme etiketleri, kazanımlar,
+  kök değer; açılır bölümde numaralı adımlar, ebeveyn ipucu ve malzeme/yaşa göre
+  güvenlik uyarıları; “Açıklamayı gör ›” ile tam detay sayfası.
+- **Malzeme dizini:** her malzemenin hangi etkinliklerde kullanıldığı + “malzeme gerekmez”.
+- **Genel güvenlik ilkeleri:** küçük parça, su, ip, yastık, fener, ayna, sabun köpüğü.
+- **Geri dönüş:** detaydan geri → Tüm Etkinlikler; oradan geri → geldiği ekran
+  (`allActivitiesReturn` ayrı tutulur, önceki ekran ezilmez).
+- Tüm mantık `ActivityBrowser` nesnesinde saf fonksiyonlar olarak durur ve birim
+  testleriyle doğrulanır (`ActivityBrowserTest`).

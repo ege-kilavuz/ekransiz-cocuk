@@ -360,6 +360,21 @@ private fun CustomActivityCard(vm: AppViewModel) {
             color = MaterialTheme.colorScheme.primary
         )
     }
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(bottom = 4.dp)
+            .clickable { vm.openAllActivities() }
+            .padding(vertical = 8.dp, horizontal = 4.dp),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = "📚 Tüm etkinlikler ve malzemeler (${vm.allActivities.size})",
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.primary
+        )
+    }
 }
 
 @Composable
