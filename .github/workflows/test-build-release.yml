@@ -36,9 +36,6 @@ jobs:
           java-version: "17"
           cache: gradle
 
-      - name: gradlew çalıştırılabilir olsun
-        run: chmod +x ./gradlew
-
       # ------------------------------------------------------------------
       # 1) SÜRÜM ÇAKIŞMASI: koddaki versionName bir release/tag ile aynıysa +1
       # ------------------------------------------------------------------
@@ -106,7 +103,7 @@ jobs:
           # Maven Central zaman zaman 429 (çok fazla istek) döndürüyor; 3 deneme yapıyoruz.
           for attempt in 1 2 3; do
             echo "Test denemesi $attempt/3"
-            if ./gradlew :app:testDebugUnitTest --no-daemon --stacktrace; then
+            if bash ./gradlew :app:testDebugUnitTest --no-daemon --stacktrace; then
               exit 0
             fi
             echo "Test denemesi başarısız; 30 sn sonra tekrar denenecek..."
@@ -139,7 +136,7 @@ jobs:
           set -euo pipefail
           for attempt in 1 2 3; do
             echo "Derleme denemesi $attempt/3"
-            if ./gradlew :app:assembleDebug --no-daemon --stacktrace; then
+            if bash ./gradlew :app:assembleDebug --no-daemon --stacktrace; then
               exit 0
             fi
             echo "Derleme başarısız; 30 sn sonra tekrar denenecek..."
