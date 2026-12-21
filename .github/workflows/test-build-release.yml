@@ -37,6 +37,35 @@ jobs:
           cache: gradle
 
       # ------------------------------------------------------------------
+      # 0) IMZA: her surum ayni sertifikayla imzalanir; aksi halde uygulama ici
+      #    guncelleme "Uygulama yuklenemedi" hatasi verir (sertifika uyusmazligi).
+      #    Sir yoksa debug imzasiyla devam edilir (eski davranis).
+      # ------------------------------------------------------------------
+      - name: Imza anahtarini hazirla
+        id: signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          if [ -n "${KEYSTORE_BASE64:-}" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > keystore.jks
+            cat > keystore.properties <<EOF
+          storeFile=keystore.jks
+          storePassword=$KEYSTORE_PASSWORD
+          keyAlias=${KEY_ALIAS:-ekransizcocuk}
+          keyPassword=${KEY_PASSWORD:-$KEYSTORE_PASSWORD}
+          EOF
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+            echo "Imza anahtari hazir: $(ls -l keystore.jks | awk '{print $5}') bayt"
+          else
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+            echo "UYARI: KEYSTORE_BASE64 siri yok; debug imzasi kullanilacak"
+          fi
+
+      # ------------------------------------------------------------------
       # 1) SÜRÜM ÇAKIŞMASI: koddaki versionName bir release/tag ile aynıysa +1
       # ------------------------------------------------------------------
       - name: Sürüm çakışmasını çöz
@@ -131,12 +160,22 @@ jobs:
       # ------------------------------------------------------------------
       # 3) BUILD
       # ------------------------------------------------------------------
-      - name: Debug APK derle
+      - name: APK derle
+        id: build
         run: |
           set -euo pipefail
+          if [ "${{ steps.signing.outputs.signed }}" = "true" ]; then
+            TASK=":app:assembleRelease"
+            APK="app/build/outputs/apk/release/app-release.apk"
+          else
+            TASK=":app:assembleDebug"
+            APK="app/build/outputs/apk/debug/app-debug.apk"
+          fi
+          echo "Gorev: $TASK"
           for attempt in 1 2 3; do
             echo "Derleme denemesi $attempt/3"
-            if bash ./gradlew :app:assembleDebug --no-daemon --stacktrace; then
+            if bash ./gradlew "$TASK" --no-daemon --stacktrace; then
+              echo "apk=$APK" >> "$GITHUB_OUTPUT"
               exit 0
             fi
             echo "Derleme başarısız; 30 sn sonra tekrar denenecek..."
@@ -151,7 +190,9 @@ jobs:
           set -euo pipefail
           VERSION="${{ steps.version.outputs.version }}"
           mkdir -p release-out
-          cp app/build/outputs/apk/debug/app-debug.apk "release-out/ekransizcocuk-${VERSION}.apk"
+          cp "${{ steps.build.outputs.apk }}" "release-out/ekransizcocuk-${VERSION}.apk"
+          # Sertifika ozetini doğrula (bütün sürümler aynı imzayla çıkmalı)
+          $ANDROID_HOME/build-tools/*/apksigner verify --print-certs "release-out/ekransizcocuk-${VERSION}.apk" | grep -E "SHA-256 digest" | head -n1 || true
           ls -lh release-out/
           echo "path=release-out/ekransizcocuk-${VERSION}.apk" >> "$GITHUB_OUTPUT"
           echo "name=ekransizcocuk-${VERSION}.apk" >> "$GITHUB_OUTPUT"
@@ -193,7 +234,8 @@ jobs:
           - **APK:** \`$APK_NAME\` ($APK_SIZE, Android 7.0+)
           - **SHA-256:** \`$APK_SHA\`
 
-          > APK debug imzalıdır. Telefonda "bilinmeyen kaynaklara izin ver" seçeneğini açın.
+          > Sürüm imzası: ${{ steps.signing.outputs.signed == 'true' && 'kalıcı imza anahtarı' || 'debug imzası' }}.
+          > Uygulama içi güncelleme için "Bilinmeyen kaynaklardan yükleme" iznini açın.
           EOF
 
           if gh release view "$TAG" >/dev/null 2>&1; then
