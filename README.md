@@ -519,3 +519,17 @@ Uygulama artık yeni sürümü **kendi içinden** bulup kurabiliyor:
 `data/UpdateDownloader.kt` (indirme + SHA-256), `ui/update/UpdateController.kt` (durum makinesi),
 `ui/update/UpdateDialog.kt` (arayüz), `res/xml/file_paths.xml` + `FileProvider` (güvenli kurulum).
 Testler: `AppUpdateTest` (sürüm karşılaştırma, JSON ayrıştırma, SHA-256, canlı API testi).
+
+### İmza anahtarı (4.19+)
+
+Daha önce CI her çalışmada yeni bir **geçici debug anahtarı** üretiyordu; Android aynı
+uygulamanın farklı sertifikayla güncellenmesine izin vermediği için “Uygulama yüklenemedi”
+hatası çıkıyordu. Artık tüm sürümler **kalıcı bir release anahtarıyla** imzalanır:
+
+- Anahtar: `Documents/ekransiz-cocuk-keystore/keystore.jks` (depoda değil, yedekle!)
+- GitHub Actions sırları: `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`
+- Workflow sır varsa `assembleRelease`, yoksa eski davranışla `assembleDebug` çalıştırır.
+- Sertifika özeti: `F4:60:B3:1F:…:C8:2D:49` — tüm yeni sürümlerde aynıdır.
+
+4.18 ve öncesi sürümler eski geçici anahtarla imzalı olduğu için **4.19'a geçişte bir kez**
+uygulamayı silip yeniden kurmak gerekir; sonraki güncellemeler uygulama içinden sorunsuz kurulur.
