@@ -55,7 +55,8 @@ data class QuickAction(
 fun QuickAccessMenu(
     vm: AppViewModel,
     modifier: Modifier = Modifier,
-    actions: List<QuickAction>? = null
+    actions: List<QuickAction>? = null,
+    extraActions: List<QuickAction> = emptyList()
 ) {
     var open by remember { mutableStateOf(false) }
 
@@ -63,7 +64,7 @@ fun QuickAccessMenu(
     LaunchedEffect(vm.screen) { open = false }
     BackHandler(enabled = open) { open = false }
 
-    val entries = actions ?: defaultActions(vm)
+    val entries = actions ?: (defaultActions(vm) + extraActions)
     val primary = MaterialTheme.colorScheme.primary
     val onPrimary = MaterialTheme.colorScheme.onPrimary
 

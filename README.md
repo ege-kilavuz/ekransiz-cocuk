@@ -496,3 +496,26 @@ Ekranda neler var:
   (`allActivitiesReturn` ayrı tutulur, önceki ekran ezilmez).
 - Tüm mantık `ActivityBrowser` nesnesinde saf fonksiyonlar olarak durur ve birim
   testleriyle doğrulanır (`ActivityBrowserTest`).
+
+---
+
+## 19. Uygulama içi otomatik güncelleme (4.18)
+
+Uygulama artık yeni sürümü **kendi içinden** bulup kurabiliyor:
+
+- **Denetim:** açılışta günde en fazla 2 kez, GitHub'daki en son sürüm (`releases/latest`)
+  sessizce okunur; sürüm `versionName` ile karşılaştırılır (`4.18 > 4.17`).
+- **Bildirim:** yeni sürüm varsa “Yeni sürüm hazır: v4.18” penceresi açılır; sürüm notları,
+  boyut ve “İndir ve kur” düğmesi görünür. “Şimdi değil” denirse o sürüm için bir daha sorulmaz.
+- **İndirme:** APK `cache/updates/` altına indirilir, ilerleme çubuğu gösterilir ve
+  **SHA-256 özeti** doğrulanır (GitHub varlık `digest` alanı ya da sürüm notlarındaki satır).
+- **Kurulum:** Android'in paket yükleyicisi açılır. “Bilinmeyen kaynaklardan yükleme”
+  izni yoksa ayarlara yönlendirilir; izin verilip geri dönülünce “Kur”a tekrar basılır.
+- **Elle denetim:** sağ alttaki **Hızlı** adacık menüsü → “⬆️ Güncelleme”.
+- **Çevrimdışı / hata:** pencere hata mesajı ve “Tekrar dene” / “Sürüm sayfasını aç” sunar;
+  uygulamayı kesintiye uğratmaz.
+
+İlgili dosyalar: `data/AppUpdate.kt` (sürüm karşılaştırma + release ayrıştırma),
+`data/UpdateDownloader.kt` (indirme + SHA-256), `ui/update/UpdateController.kt` (durum makinesi),
+`ui/update/UpdateDialog.kt` (arayüz), `res/xml/file_paths.xml` + `FileProvider` (güvenli kurulum).
+Testler: `AppUpdateTest` (sürüm karşılaştırma, JSON ayrıştırma, SHA-256, canlı API testi).

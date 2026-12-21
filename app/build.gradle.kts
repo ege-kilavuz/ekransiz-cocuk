@@ -60,6 +60,8 @@ android {
 
     buildFeatures {
         compose = true
+        // Uygulama içi güncelleme: BuildConfig.VERSION_NAME / VERSION_CODE
+        buildConfig = true
     }
 
     packaging {

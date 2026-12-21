@@ -21,7 +21,9 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -31,6 +33,9 @@ import com.ekransizcocuk.ui.components.AppHeader
 import com.ekransizcocuk.ui.components.AppToast
 import com.ekransizcocuk.ui.components.BottomBar
 import com.ekransizcocuk.ui.components.QuickAccessMenu
+import com.ekransizcocuk.ui.components.QuickAction
+import com.ekransizcocuk.ui.update.UpdateController
+import com.ekransizcocuk.ui.update.UpdateDialog
 import com.ekransizcocuk.ui.screens.ActivitiesScreen
 import com.ekransizcocuk.ui.screens.AllActivitiesScreen
 import com.ekransizcocuk.ui.screens.CatalogSourceScreen
@@ -54,8 +59,13 @@ fun App(vm: AppViewModel) {
     // Açılışta ve uygulama öne geldiğinde bulut kataloğunu kendiliğinden tazele.
     LaunchedEffect(Unit) { vm.maybeAutoSync() }
 
-    // Hatırlatıcı durumu değiştiğinde WorkManager işini eşitle.
+    // Uygulama içi güncelleme denetleyicisi (açılışta günde en fazla 2 kez sessiz denetim).
     val context = LocalContext.current
+    val update = remember { UpdateController(context) }
+    DisposableEffect(update) { onDispose { update.dispose() } }
+    LaunchedEffect(update) { update.checkIfDue() }
+
+    // Hatırlatıcı durumu değiştiğinde WorkManager işini eşitle.
     LaunchedEffect(vm.user.remindersEnabled, vm.user.reminderHour) {
         ReminderScheduler.sync(
             context = context,
@@ -139,6 +149,13 @@ fun App(vm: AppViewModel) {
             if (showQuickAccess) {
                 QuickAccessMenu(
                     vm = vm,
+                    extraActions = listOf(
+                        QuickAction(
+                            emoji = "⬆️",
+                            label = "Güncelleme",
+                            hint = "Sürüm ${update.currentVersion} · yeni sürümü denetle"
+                        ) { update.checkNow() }
+                    ),
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
                         .windowInsetsPadding(WindowInsets.navigationBars)
@@ -158,6 +175,8 @@ fun App(vm: AppViewModel) {
             ) {
                 AppToast(message = vm.toast, onDismiss = vm::dismissToast)
             }
+
+            UpdateDialog(update)
         }
     }
 }
