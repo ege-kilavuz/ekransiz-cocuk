@@ -1,0 +1,1651 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ekransız Çocuk — Tüm Etkinlikler ve Malzemeler</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #eaf4f1; --surface: #ffffff; --ink: #12302b; --muted: #4f6e69;
+    --line: #d2e3df; --primary: #0f766e; --primary-soft: #dff2ee;
+    --amber: #8a4b04; --amber-bg: #fdebc8; --indigo: #4338ca; --indigo-bg: #ecebfb;
+    --radius: 20px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+  }
+  header {
+    background: linear-gradient(135deg, #0f766e, #2f5fb0 55%, #4338ca);
+    color: #fff; padding: 28px 18px 34px;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 16px; }
+  header h1 { margin: 0 0 6px; font-size: 26px; line-height: 1.25; }
+  header p { margin: 0; opacity: .9; font-size: 14px; max-width: 620px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .stats span {
+    background: rgba(255,255,255,.16); border-radius: 999px;
+    padding: 5px 12px; font-size: 12px; font-weight: 600;
+  }
+  main { margin-top: -18px; padding-bottom: 40px; }
+  .panel {
+    background: var(--surface); border-radius: var(--radius);
+    box-shadow: 0 8px 24px rgba(18,48,43,.08); padding: 16px;
+  }
+  .tools { display: grid; gap: 10px; margin-bottom: 14px; }
+  input[type=search] {
+    width: 100%; padding: 13px 15px; font-size: 15px; border-radius: 16px;
+    border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+    outline: none;
+  }
+  input[type=search]:focus { border-color: var(--primary); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+    border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 600;
+    cursor: pointer; font-family: inherit;
+  }
+  .chip.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .chip.kind.on { background: var(--indigo); border-color: var(--indigo); }
+  .label { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; margin: 4px 0 0; }
+  .count { font-size: 13px; color: var(--muted); margin: 2px 2px 10px; }
+  .list { display: grid; gap: 10px; }
+  .card {
+    background: var(--surface); border-radius: var(--radius); padding: 16px;
+    box-shadow: 0 4px 14px rgba(18,48,43,.06);
+  }
+  .card.hidden { display: none; }
+  .card-head { display: flex; gap: 12px; align-items: flex-start; }
+  .num {
+    flex: 0 0 34px; height: 34px; border-radius: 12px; background: var(--primary-soft);
+    color: var(--primary); font-weight: 800; font-size: 14px;
+    display: grid; place-items: center;
+  }
+  .card h3 { margin: 2px 0 6px; font-size: 17px; line-height: 1.3; }
+  .badges { display: flex; flex-wrap: wrap; gap: 5px; }
+  .badge {
+    border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 700;
+    background: var(--primary-soft); color: var(--primary);
+  }
+  .badge.ctx { background: var(--amber-bg); color: var(--amber); }
+  .badge.dom { background: var(--indigo-bg); color: var(--indigo); }
+  .badge.prep { background: #f1f5f4; color: var(--muted); }
+  .mats { display: flex; flex-wrap: wrap; gap: 5px; margin: 10px 0 8px; }
+  .mat {
+    background: #f4faf8; border: 1px solid var(--line); border-radius: 999px;
+    padding: 4px 10px; font-size: 12px; font-weight: 600;
+  }
+  .mat.none { color: var(--muted); font-weight: 500; font-style: italic; }
+  .meta-line { font-size: 13px; color: var(--ink); margin: 3px 0; }
+  .k { color: var(--muted); font-weight: 700; }
+  details { margin-top: 10px; }
+  summary {
+    cursor: pointer; font-size: 13px; font-weight: 700; color: var(--primary);
+    padding: 6px 0;
+  }
+  .steps { margin: 6px 0 10px; padding-left: 20px; font-size: 14px; }
+  .steps li { margin-bottom: 5px; }
+  .tip {
+    margin: 0 0 10px; font-size: 13.5px; background: var(--indigo-bg);
+    color: #2c2782; padding: 10px 12px; border-radius: 14px;
+  }
+  .tip .k { color: var(--indigo); }
+  .warn {
+    font-size: 13px; background: var(--amber-bg); color: var(--amber);
+    padding: 10px 12px; border-radius: 14px;
+  }
+  .warn .k { color: var(--amber); }
+  .warn ul { margin: 6px 0 0; padding-left: 18px; }
+  .warn li { margin-bottom: 4px; }
+  section.index { margin-top: 22px; background: var(--surface); border-radius: var(--radius); padding: 16px; box-shadow: 0 4px 14px rgba(18,48,43,.06); }
+  section.index h2 { margin: 0 0 8px; font-size: 18px; }
+  section.index ul { margin: 0; padding-left: 18px; font-size: 13px; }
+  section.index li { margin-bottom: 6px; }
+  footer { font-size: 12px; color: var(--muted); text-align: center; padding: 24px 16px 36px; }
+  footer a { color: var(--primary); }
+  @media (min-width: 720px) {
+    header h1 { font-size: 32px; }
+    .list { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>🌱 Ekransız Çocuk — Tüm Etkinlikler</h1>
+    <p>Yerleşik katalogdaki tüm etkinliklerin açıklaması, malzemeleri, adımları ve güvenlik uyarıları. Çevrimdışı da açılır; arama ve filtreler cihazınızda çalışır.</p>
+    <div class="stats">
+      <span>📚 59 etkinlik</span>
+      <span>🎯 39 oyun</span>
+      <span>⏱ 20 günlük hayat kurtarıcısı</span>
+      <span>Sürüm 4.16</span>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="panel">
+    <div class="tools">
+      <input type="search" id="q" placeholder="Etkinlik, malzeme, kazanım veya adım ara…" aria-label="Ara">
+      <div>
+        <p class="label">Tür</p>
+        <div class="chips" id="kind">
+          <button type="button" class="chip kind on" data-kind="all">Hepsi</button>
+          <button type="button" class="chip kind" data-kind="game">🎯 Oyunlar</button>
+          <button type="button" class="chip kind" data-kind="ctx">⏱ Günlük hayat</button>
+        </div>
+      </div>
+      <div>
+        <p class="label">Yaş</p>
+        <div class="chips" id="ages">
+          <button type="button" class="chip on" data-age="all">Hepsi</button>
+          <button type="button" class="chip" data-age="0">6-12 Ay</button><button type="button" class="chip" data-age="1">13-24 Ay</button><button type="button" class="chip" data-age="2">2-3 Yaş</button><button type="button" class="chip" data-age="3">4-5 Yaş</button><button type="button" class="chip" data-age="4">6 Yaş</button>
+        </div>
+      </div>
+      <div>
+        <p class="label">Gelişim alanı</p>
+        <div class="chips" id="domains">
+          <button type="button" class="chip on" data-domain="all">Hepsi</button>
+          <button type="button" class="chip" data-domain="MOTOR">🤲 Motor ve duyusal</button><button type="button" class="chip" data-domain="DIL">💬 Dil ve ortak dikkat</button><button type="button" class="chip" data-domain="BIL">🧩 Bilişsel</button>
+        </div>
+      </div>
+    </div>
+    <div class="count" id="count"></div>
+    <div class="list" id="list">
+      
+<article class="card" data-kind="game" data-ages="0" data-domain="DIL" data-text="ayna karşısında mimik ve ce-ee 6-12 ay 💬 dil ve ortak dikkat ayna ortak dikkat yüz tanıma nesne sürekliliği sevgi ve güvenli bağlanma bebeğiniz aynada size baktığında gülümseyerek “seninle göz göze gelmek ne güzel!” deyin. yüz ifadelerinizi yavaşlatarak taklit etmesine zaman tanıyın. oyun  ☁️ sıkılmış">
+  <div class="card-head">
+    <span class="num">1</span>
+    <div>
+      <h3>Ayna Karşısında Mimik ve Ce-ee</h3>
+      <div class="badges">
+        
+        <span class="badge age">🎈 6-12 Ay</span>
+        <span class="badge dom">💬 Dil ve ortak dikkat</span>
+        <span class="badge prep">⏱ Hazırlık 1 dk</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> ☁️ Sıkılmış</div>
+  <div class="mats"><span class="mat">🪞 Ayna</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Ortak dikkat, yüz tanıma, nesne sürekliliği</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Sevgi ve güvenli bağlanma</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Kırılmaz aynayı bebeğin göz hizasına yerleştirin.</li><li>Mimiklerinizi yavaşça yapın; bebeğin taklit etmesine zaman tanıyın.</li><li>Aynanın önünü tülbentle kapatıp “Ce-ee!” diyerek açın.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> Bebeğiniz aynada size baktığında gülümseyerek “Seninle göz göze gelmek ne güzel!” deyin. Yüz ifadelerinizi yavaşlatarak taklit etmesine zaman tanıyın.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Kırılabilir ayna kullanmayın. Kırılmaz yüzeyli ayna seçin ve kenarlarını kontrol edin.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="game" data-ages="0" data-domain="MOTOR" data-text="minder üstünde karın üstü keşif 6-12 ay 🤲 motor ve duyusal yastık / minder boyun ve gövde kası uzanma merak güven ve merak bezi tutmaya çalıştığında “uzanmak için çok uğraşıyorsun, yakında tutacaksın!” diyerek çabasını sözle destekleyin. oyun  ⚡ enerjik">
+  <div class="card-head">
+    <span class="num">2</span>
+    <div>
+      <h3>Minder Üstünde Karın Üstü Keşif</h3>
+      <div class="badges">
+        
+        <span class="badge age">🎈 6-12 Ay</span>
+        <span class="badge dom">🤲 Motor ve duyusal</span>
+        <span class="badge prep">⏱ Hazırlık 1 dk</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> ⚡ Enerjik</div>
+  <div class="mats"><span class="mat">🛋️ Yastık / minder</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Boyun ve gövde kası, uzanma, merak</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Güven ve merak</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Yumuşak bir minderi zemine serin.</li><li>Bebeği karın üstü yatırıp önüne canlı renkli bir bez koyun.</li><li>Yanına uzanıp göz hizasından konuşun, uzanmasını bekleyin.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> Bezi tutmaya çalıştığında “Uzanmak için çok uğraşıyorsun, yakında tutacaksın!” diyerek çabasını sözle destekleyin.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Yastık ve battaniyeyle oynarken yüzünün kapanmasına izin vermeyin. 1 yaş altı çocuklarda yumuşak yüzeyler boğulma riski taşır.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="game" data-ages="0,1" data-domain="DIL" data-text="kaşıkla ritim sohbeti 6-12 ay, 13-24 ay 💬 dil ve ortak dikkat tahta kaşık, plastik kap / kase ritim sıra alma duyusal sakinleşme sabır sıra size geldiğinde “şimdi ben, sonra sen” diyerek sıra alma ve bekleme becerisini adlandırın. oyun  🌊 hırçın / öfkeli">
+  <div class="card-head">
+    <span class="num">3</span>
+    <div>
+      <h3>Kaşıkla Ritim Sohbeti</h3>
+      <div class="badges">
+        
+        <span class="badge age">🎈 6-12 Ay, 13-24 Ay</span>
+        <span class="badge dom">💬 Dil ve ortak dikkat</span>
+        <span class="badge prep">⏱ Hazırlık 1 dk</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> 🌊 Hırçın / öfkeli</div>
+  <div class="mats"><span class="mat">🥄 Tahta kaşık</span><span class="mat">🥣 Plastik kap / kase</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Ritim, sıra alma, duyusal sakinleşme</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Sabır</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Kabı ters çevirip davul yapın.</li><li>Önce siz ritim vurun, sonra kaşığı çocuğa verin.</li><li>Sırayla vurup ritmi yavaşlatarak sakinleşmesine eşlik edin.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> Sıra size geldiğinde “Şimdi ben, sonra sen” diyerek sıra alma ve bekleme becerisini adlandırın.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="game" data-ages="1" data-domain="MOTOR" data-text="süngerle kaptan kaba su aktarma 13-24 ay 🤲 motor ve duyusal su / sünger, plastik kap / kase el-göz koordinasyonu duyusal sakinleşme sabır sabır ve öz denetim suyu taşırdığında “her yeri ıslattın!” demek yerine “süngeri sıkmak için ne kadar çok çaba harcadın, suyun akışını izlemek hoşuna gitti galiba!” diyerek sürece odaklı övgü kullanın. oyun  🌊 hırçın / öfkeli">
+  <div class="card-head">
+    <span class="num">4</span>
+    <div>
+      <h3>Süngerle Kaptan Kaba Su Aktarma</h3>
+      <div class="badges">
+        
+        <span class="badge age">🎈 13-24 Ay</span>
+        <span class="badge dom">🤲 Motor ve duyusal</span>
+        <span class="badge prep">⏱ Hazırlık 1 dk</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> 🌊 Hırçın / öfkeli</div>
+  <div class="mats"><span class="mat">💧 Su / sünger</span><span class="mat">🥣 Plastik kap / kase</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> El-göz koordinasyonu, duyusal sakinleşme, sabır</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Sabır ve öz denetim</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Kaselerden birine ılık su koyun, diğerini boş bırakın.</li><li>Süngeri suya batırıp şişmesini birlikte izleyin (ortak dikkat).</li><li>Süngeri boş kaseye götürüp sıkarak suyu aktarmayı gösterin.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> Suyu taşırdığında “Her yeri ıslattın!” demek yerine “Süngeri sıkmak için ne kadar çok çaba harcadın, suyun akışını izlemek hoşuna gitti galiba!” diyerek sürece odaklı övgü kullanın.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Su yüksekliği 2-3 cm&#x27;yi geçmemelidir. Çocuğu suyun içinde veya yanında yalnız bırakmayın; boğulma sessiz olur, sıçrama sesi her zaman duyulmaz.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="game" data-ages="1,2" data-domain="MOTOR" data-text="su dolu kasede yüzen kapak avı 13-24 ay, 2-3 yaş 🤲 motor ve duyusal su / sünger, plastik kap / kase, tahta kaşık tahta kaşıkla kavrama odaklanma süresi sabır ve odaklanma kapak kaçtığında “olmadı” demek yerine “kaşığı dikkatle tutuyorsun, bir daha deneyelim” diyerek sürece odaklanın. oyun  🌊 hırçın / öfkeli ☁️ sıkılmış">
+  <div class="card-head">
+    <span class="num">5</span>
+    <div>
+      <h3>Su Dolu Kasede Yüzen Kapak Avı</h3>
+      <div class="badges">
+        
+        <span class="badge age">🎈 13-24 Ay, 2-3 Yaş</span>
+        <span class="badge dom">🤲 Motor ve duyusal</span>
+        <span class="badge prep">⏱ Hazırlık 2 dk</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> 🌊 Hırçın / öfkeli, ☁️ Sıkılmış</div>
+  <div class="mats"><span class="mat">💧 Su / sünger</span><span class="mat">🥣 Plastik kap / kase</span><span class="mat">🥄 Tahta kaşık</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Tahta kaşıkla kavrama, odaklanma süresi</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Sabır ve odaklanma</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Kaseye az su koyup 3 cm’den büyük saklama kabı kapaklarını atın.</li><li>Kapağı tahta kaşıkla yakalamayı gösterin.</li><li>Yakaladıklarını diğer kaseye aktarmasını bekleyin.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> Kapak kaçtığında “Olmadı” demek yerine “Kaşığı dikkatle tutuyorsun, bir daha deneyelim” diyerek sürece odaklanın.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Su yüksekliği 2-3 cm&#x27;yi geçmemelidir. Çocuğu suyun içinde veya yanında yalnız bırakmayın; boğulma sessiz olur, sıçrama sesi her zaman duyulmaz.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="game" data-ages="1" data-domain="MOTOR" data-text="yastık dağı tırmanışı 13-24 ay 🤲 motor ve duyusal yastık / minder denge kaba motor beden farkındalığı azim düşüp kalktığında “tekrar denedin, vazgeçmedin!” diyerek azmini adlandırın. oyun  ⚡ enerjik">
+  <div class="card-head">
+    <span class="num">6</span>
+    <div>
+      <h3>Yastık Dağı Tırmanışı</h3>
+      <div class="badges">
+        
+        <span class="badge age">🎈 13-24 Ay</span>
+        <span class="badge dom">🤲 Motor ve duyusal</span>
+        <span class="badge prep">⏱ Hazırlık 1 dk</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> ⚡ Enerjik</div>
+  <div class="mats"><span class="mat">🛋️ Yastık / minder</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Denge, kaba motor, beden farkındalığı</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Azim</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Minder ve yastıkları alçak bir yığın yapın.</li><li>Yığının tepesine ilgi çekici bir oyuncak koyun.</li><li>Yanında durup tırmanışını güvenle izleyin.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> Düşüp kalktığında “Tekrar denedin, vazgeçmedin!” diyerek azmini adlandırın.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Yastık ve battaniyeyle oynarken çocuğun yüzünü kapatmasına izin vermeyin; oyunu yumuşak ve boş bir zeminde sürdürün.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="game" data-ages="2" data-domain="MOTOR" data-text="kağıt banttan çizgi köprüde yürüme 2-3 yaş 🤲 motor ve duyusal kâğıt bant, yastık / minder denge vestibüler sistem beden farkındalığı öz denetim ve azim çizgiden dışarı bastığında “yandın!” demek yerine “dengede kalmak için kollarını açman harika bir fikir, adım adım ilerliyorsun!” diyerek süreci övün. oyun  ⚡ enerjik">
+  <div class="card-head">
+    <span class="num">7</span>
+    <div>
+      <h3>Kağıt Banttan Çizgi Köprüde Yürüme</h3>
+      <div class="badges">
+        
+        <span class="badge age">🎈 2-3 Yaş</span>
+        <span class="badge dom">🤲 Motor ve duyusal</span>
+        <span class="badge prep">⏱ Hazırlık 2 dk</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> ⚡ Enerjik</div>
+  <div class="mats"><span class="mat">📏 Kâğıt bant</span><span class="mat">🛋️ Yastık / minder</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Denge, vestibüler sistem, beden farkındalığı</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Öz denetim ve azim</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Halı veya parke üzerine yaklaşık 2 metre bant yapıştırın.</li><li>Köprünün iki yanına minderleri sıralayın.</li><li>Çizgi üzerinde kollarını açarak yürümesini isteyin.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> Çizgiden dışarı bastığında “Yandın!” demek yerine “Dengede kalmak için kollarını açman harika bir fikir, adım adım ilerliyorsun!” diyerek süreci övün.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>İp ve kurdela boyna veya parmağa dolanabilir. Uzun ip kullanmayın, oyun bitince hemen kaldırın.</li><li>Yastık ve battaniyeyle oynarken çocuğun yüzünü kapatmasına izin vermeyin; oyunu yumuşak ve boş bir zeminde sürdürün.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="game" data-ages="2" data-domain="MOTOR" data-text="köpüklü su dağıtma oyunu 2-3 yaş 🤲 motor ve duyusal su / sünger, plastik kap / kase duyusal sakinleşme ince motor öz denetim duygusunu aynalayın: “su sesi seni rahatlattı galiba.” duygunun adını koymak özdüzenlemeyi destekler. oyun  🌊 hırçın / öfkeli">
+  <div class="card-head">
+    <span class="num">8</span>
+    <div>
+      <h3>Köpüklü Su Dağıtma Oyunu</h3>
+      <div class="badges">
+        
+        <span class="badge age">🎈 2-3 Yaş</span>
+        <span class="badge dom">🤲 Motor ve duyusal</span>
+        <span class="badge prep">⏱ Hazırlık 2 dk</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> 🌊 Hırçın / öfkeli</div>
+  <div class="mats"><span class="mat">💧 Su / sünger</span><span class="mat">🥣 Plastik kap / kase</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Duyusal sakinleşme, ince motor</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Öz denetim</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Kaba az su ve süngeri koyun.</li><li>Süngeri sıkarak “yağmur” yağdırmasını gösterin.</li><li>Su yüksekliğini düşük tutup birlikte sayarak sıkın.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> Duygusunu aynalayın: “Su sesi seni rahatlattı galiba.” Duygunun adını koymak özdüzenlemeyi destekler.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Su yüksekliği 2-3 cm&#x27;yi geçmemelidir. Çocuğu suyun içinde veya yanında yalnız bırakmayın; boğulma sessiz olur, sıçrama sesi her zaman duyulmaz.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="game" data-ages="2,3" data-domain="DIL" data-text="mimik tahmin oyunu 2-3 yaş, 4-5 yaş 💬 dil ve ortak dikkat ayna duygu adlandırma ifade edici dil empati “şu an yüzün nasıl görünüyor, içinde ne hissediyorsun?” diye sorarak duygusal okuryazarlığı güçlendirin. oyun  ☁️ sıkılmış">
+  <div class="card-head">
+    <span class="num">9</span>
+    <div>
+      <h3>Mimik Tahmin Oyunu</h3>
+      <div class="badges">
+        
+        <span class="badge age">🎈 2-3 Yaş, 4-5 Yaş</span>
+        <span class="badge dom">💬 Dil ve ortak dikkat</span>
+        <span class="badge prep">⏱ Hazırlık 1 dk</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> ☁️ Sıkılmış</div>
+  <div class="mats"><span class="mat">🪞 Ayna</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Duygu adlandırma, ifade edici dil</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Empati</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Aynanın karşısına geçin.</li><li>Sırayla sevinç, şaşkınlık, üzüntü yüzü yapın.</li><li>Çocuğun yüzünü tahmin edip duyguyu adlandırmasını isteyin.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> “Şu an yüzün nasıl görünüyor, içinde ne hissediyorsun?” diye sorarak duygusal okuryazarlığı güçlendirin.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Kırılabilir ayna kullanmayın. Kırılmaz yüzeyli ayna seçin ve kenarlarını kontrol edin.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="game" data-ages="3" data-domain="MOTOR" data-text="renkli mandal ve bakliyat ayıklama 4-5 yaş 🤲 motor ve duyusal mandal, nohut / fasulye kıskaçlama (kalem tutma hazırlığı) sınıflama sorumluluk ve yardımlaşma “ben yemeği hazırlarken senin de renkleri ayırman mutfak işimize büyük katkı sağladı, teşekkür ederim” diyerek aidiyetini güçlendirin. oyun  ☁️ sıkılmış">
+  <div class="card-head">
+    <span class="num">10</span>
+    <div>
+      <h3>Renkli Mandal ve Bakliyat Ayıklama</h3>
+      <div class="badges">
+        
+        <span class="badge age">🎈 4-5 Yaş</span>
+        <span class="badge dom">🤲 Motor ve duyusal</span>
+        <span class="badge prep">⏱ Hazırlık 3 dk</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> ☁️ Sıkılmış</div>
+  <div class="mats"><span class="mat">📎 Mandal</span><span class="mat">🫘 Nohut / fasulye</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Kıskaçlama (kalem tutma hazırlığı), sınıflama</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Sorumluluk ve yardımlaşma</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Karışık nohut ve fasulyeyi bir kaba koyun.</li><li>Mandalı kıskaç gibi kullanarak ikisini ayırmasını isteyin.</li><li>Her türü ayrı kaba yerleştirin.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> “Ben yemeği hazırlarken senin de renkleri ayırman mutfak işimize büyük katkı sağladı, teşekkür ederim” diyerek aidiyetini güçlendirin.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Küçük parçaları (nohut, mandal vb.) ağza veya burna götürme riskine karşı çocuğu yakından izleyin; oyun sonunda hepsini toplayın.</li><li>Kuru bakliyatı ağza götürme riskine karşı yakından izleyin. Oyun sonunda taneleri eksiksiz toplayın; yerde kalan tek bir tane bile risk oluşturur.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="game" data-ages="3" data-domain="BIL" data-text="yastık engel parkuru 4-5 yaş 🧩 bilişsel yastık / minder, kâğıt bant planlama denge sıralama azim “önce yastığın üstünden, sonra çizgiye… planını çok iyi hatırlıyorsun!” diyerek planlama çabasını övün. oyun  ⚡ enerjik">
+  <div class="card-head">
+    <span class="num">11</span>
+    <div>
+      <h3>Yastık Engel Parkuru</h3>
+      <div class="badges">
+        
+        <span class="badge age">🎈 4-5 Yaş</span>
+        <span class="badge dom">🧩 Bilişsel</span>
+        <span class="badge prep">⏱ Hazırlık 3 dk</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> ⚡ Enerjik</div>
+  <div class="mats"><span class="mat">🛋️ Yastık / minder</span><span class="mat">📏 Kâğıt bant</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Planlama, denge, sıralama</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Azim</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Yastıklarla engel, bantla başlangıç ve bitiş çizgisi yapın.</li><li>Parkuru birlikte yürüyüp sıralamayı konuşun.</li><li>Çocuk sırayı kendi söyleyerek tekrar etsin.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> “Önce yastığın üstünden, sonra çizgiye… Planını çok iyi hatırlıyorsun!” diyerek planlama çabasını övün.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>İp ve kurdela boyna veya parmağa dolanabilir. Uzun ip kullanmayın, oyun bitince hemen kaldırın.</li><li>Yastık ve battaniyeyle oynarken çocuğun yüzünü kapatmasına izin vermeyin; oyunu yumuşak ve boş bir zeminde sürdürün.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="game" data-ages="3" data-domain="DIL" data-text="duygu kavanozu 4-5 yaş 💬 dil ve ortak dikkat boş kavanoz, kâğıt / boya kalemi duygu adlandırma ifade edici dil empati yargılamadan dinleyin: “kızgın hissetmişsin, bunu bana anlattığın için teşekkür ederim.” oyun  🌊 hırçın / öfkeli ☁️ sıkılmış">
+  <div class="card-head">
+    <span class="num">12</span>
+    <div>
+      <h3>Duygu Kavanozu</h3>
+      <div class="badges">
+        
+        <span class="badge age">🎈 4-5 Yaş</span>
+        <span class="badge dom">💬 Dil ve ortak dikkat</span>
+        <span class="badge prep">⏱ Hazırlık 3 dk</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> 🌊 Hırçın / öfkeli, ☁️ Sıkılmış</div>
+  <div class="mats"><span class="mat">🫙 Boş kavanoz</span><span class="mat">🖍️ Kâğıt / boya kalemi</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Duygu adlandırma, ifade edici dil</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Empati</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Kağıt parçalarına farklı yüz ifadeleri çizin.</li><li>Çocuk bugün hissettiği duyguyu seçip kavanoza atsın.</li><li>Neden öyle hissettiğini sorun ve dinleyin.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> Yargılamadan dinleyin: “Kızgın hissetmişsin, bunu bana anlattığın için teşekkür ederim.”</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="game" data-ages="4" data-domain="DIL" data-text="duygu kartları ve hikâye tamamlama 6 yaş 💬 dil ve ortak dikkat kâğıt / boya kalemi i̇fade edici dil empati problem çözme saygı, empati ve dürüstlük “çok güzel olmuş” demek yerine “buradaki karakter şu an ne hissediyor olabilir? onu ne sakinleştirir?” diye sorarak duygusal okuryazarlığını destekleyin. oyun  🌊 hırçın / öfkeli ☁️ sıkılmış">
+  <div class="card-head">
+    <span class="num">13</span>
+    <div>
+      <h3>Duygu Kartları ve Hikâye Tamamlama</h3>
+      <div class="badges">
+        
+        <span class="badge age">🎈 6 Yaş</span>
+        <span class="badge dom">💬 Dil ve ortak dikkat</span>
+        <span class="badge prep">⏱ Hazırlık 1 dk</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> 🌊 Hırçın / öfkeli, ☁️ Sıkılmış</div>
+  <div class="mats"><span class="mat">🖍️ Kâğıt / boya kalemi</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> İfade edici dil, empati, problem çözme</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Saygı, empati ve dürüstlük</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Kağıda bir karakter çizin, çocuk yüzünü tamamlasın.</li><li>Karakterin ne hissettiğini birlikte tahmin edin.</li><li>Hikâyeyi sırayla birer cümleyle sürdürün.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> “Çok güzel olmuş” demek yerine “Buradaki karakter şu an ne hissediyor olabilir? Onu ne sakinleştirir?” diye sorarak duygusal okuryazarlığını destekleyin.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="game" data-ages="4" data-domain="BIL" data-text="bant labirenti ve hafıza yolu 6 yaş 🧩 bilişsel kâğıt bant çalışma belleği plan yapma denge öz denetim yanlış yolda “yanlış” yerine “bu yol çıkmaz çıktı, yeni bir plan düşünelim” diyerek hatayı öğrenme fırsatına çevirin. oyun  ⚡ enerjik">
+  <div class="card-head">
+    <span class="num">14</span>
+    <div>
+      <h3>Bant Labirenti ve Hafıza Yolu</h3>
+      <div class="badges">
+        
+        <span class="badge age">🎈 6 Yaş</span>
+        <span class="badge dom">🧩 Bilişsel</span>
+        <span class="badge prep">⏱ Hazırlık 2 dk</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> ⚡ Enerjik</div>
+  <div class="mats"><span class="mat">📏 Kâğıt bant</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Çalışma belleği, plan yapma, denge</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Öz denetim</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Zemine bantla basit bir labirent çizin.</li><li>Çocuk yolu bir kez yürüsün, sonra gözü kapalı tarif etsin.</li><li>Kuralı değiştirip yeni yol çizmesini isteyin.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> Yanlış yolda “Yanlış” yerine “Bu yol çıkmaz çıktı, yeni bir plan düşünelim” diyerek hatayı öğrenme fırsatına çevirin.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>İp ve kurdela boyna veya parmağa dolanabilir. Uzun ip kullanmayın, oyun bitince hemen kaldırın.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="ctx" data-ages="0,1" data-domain="BIL" data-text="tencere-kapak eşleştirme ve ritim 6-12 ay, 13-24 ay 🧩 bilişsel plastik kap / kase, tahta kaşık eşleştirme ritim keşif merak kapak uyduğunda “buldun!” demenin yanına “denedin, vazgeçmedin, işte uydu” ekleyerek çabasını adlandırın. günlük hayat mutfak ">
+  <div class="card-head">
+    <span class="num">15</span>
+    <div>
+      <h3>Tencere-Kapak Eşleştirme ve Ritim</h3>
+      <div class="badges">
+        <span class="badge ctx">🍳 Yemek hazırlarken</span>
+        <span class="badge age">🎈 6-12 Ay, 13-24 Ay</span>
+        <span class="badge dom">🧩 Bilişsel</span>
+        <span class="badge prep">⏱ Hazırlık yok</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="mats"><span class="mat">🥣 Plastik kap / kase</span><span class="mat">🥄 Tahta kaşık</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Eşleştirme, ritim, keşif</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Merak</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Alt çekmeceden plastik kapları ve tahta kaşığı verin.</li><li>“Hangisinin kapağı hangisine uyuyor?” diye sorun.</li><li>Kaşıkla kapları davul gibi çaldırın.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> Kapak uyduğunda “Buldun!” demenin yanına “Denedin, vazgeçmedin, işte uydu” ekleyerek çabasını adlandırın.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="ctx" data-ages="2,3,4" data-domain="BIL" data-text="mutfak dedektifi: renk ve doku 2-3 yaş, 4-5 yaş, 6 yaş 🧩 bilişsel malzeme gerekmez duyu ayrımı sınıflama dil yardımlaşma tahmin yanlış çıkınca “hemen bir daha koklayarak deniyorsun, harika bir dedektifsin” diyerek denemeyi övün. günlük hayat mutfak ">
+  <div class="card-head">
+    <span class="num">16</span>
+    <div>
+      <h3>Mutfak Dedektifi: Renk ve Doku</h3>
+      <div class="badges">
+        <span class="badge ctx">🍳 Yemek hazırlarken</span>
+        <span class="badge age">🎈 2-3 Yaş, 4-5 Yaş, 6 Yaş</span>
+        <span class="badge dom">🧩 Bilişsel</span>
+        <span class="badge prep">⏱ Hazırlık yok</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="mats"><span class="mat none">Malzeme gerekmez</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Duyu ayrımı, sınıflama, dil</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Yardımlaşma</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Yıkadığınız sebzelerden 3-4 parça verin (patates, havuç, limon).</li><li>“Gözünü kapatıp kokla bakalım, bu hangisi?” deyin.</li><li>“En pürüzlü olanı bulabilir misin?” diye sorun.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> Tahmin yanlış çıkınca “Hemen bir daha koklayarak deniyorsun, harika bir dedektifsin” diyerek denemeyi övün.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="ctx" data-ages="0,1" data-domain="MOTOR" data-text="toz bezi yardımcısı 6-12 ay, 13-24 ay 🤲 motor ve duyusal malzeme gerekmez el-göz koordinasyonu taklit yardımlaşma “benimle birlikte siliyorsun, ev işimize yardım ediyorsun” diyerek aidiyetini güçlendirin. günlük hayat ev ">
+  <div class="card-head">
+    <span class="num">17</span>
+    <div>
+      <h3>Toz Bezi Yardımcısı</h3>
+      <div class="badges">
+        <span class="badge ctx">🧹 Ev işi yaparken</span>
+        <span class="badge age">🎈 6-12 Ay, 13-24 Ay</span>
+        <span class="badge dom">🤲 Motor ve duyusal</span>
+        <span class="badge prep">⏱ Hazırlık yok</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="mats"><span class="mat none">Malzeme gerekmez</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> El-göz koordinasyonu, taklit</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Yardımlaşma</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Temiz, yumuşak bir bez verin.</li><li>Alçak bir yüzeyi silmeyi gösterin.</li><li>Silerken yaptıklarınızı kısa cümlelerle anlatın.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> “Benimle birlikte siliyorsun, ev işimize yardım ediyorsun” diyerek aidiyetini güçlendirin.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="ctx" data-ages="2,3,4" data-domain="BIL" data-text="çorap eşleştirme yarışı 2-3 yaş, 4-5 yaş, 6 yaş 🧩 bilişsel malzeme gerekmez eşleştirme dikkat sayma sorumluluk süreye değil çabaya odaklanın: “dikkatle baktığın için çiftleri buldun!” günlük hayat ev ">
+  <div class="card-head">
+    <span class="num">18</span>
+    <div>
+      <h3>Çorap Eşleştirme Yarışı</h3>
+      <div class="badges">
+        <span class="badge ctx">🧹 Ev işi yaparken</span>
+        <span class="badge age">🎈 2-3 Yaş, 4-5 Yaş, 6 Yaş</span>
+        <span class="badge dom">🧩 Bilişsel</span>
+        <span class="badge prep">⏱ Hazırlık yok</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="mats"><span class="mat none">Malzeme gerekmez</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Eşleştirme, dikkat, sayma</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Sorumluluk</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Temiz çorapları karışık bir yığın yapın.</li><li>Çiftleri bulmasını isteyin.</li><li>Süre tutmadan, birlikte sayarak bitirin.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> Süreye değil çabaya odaklanın: “Dikkatle baktığın için çiftleri buldun!”</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="ctx" data-ages="0,1" data-domain="DIL" data-text="parmak şarkıları ve yüz oyunları 6-12 ay, 13-24 ay 💬 dil ve ortak dikkat malzeme gerekmez dil taklit ortak dikkat güvenli bağlanma güldüğünde “beraber güldük, bu çok güzel!” diyerek duygusal bağı adlandırın. günlük hayat yol ">
+  <div class="card-head">
+    <span class="num">19</span>
+    <div>
+      <h3>Parmak Şarkıları ve Yüz Oyunları</h3>
+      <div class="badges">
+        <span class="badge ctx">🚗 Yolculukta / misafirlikte</span>
+        <span class="badge age">🎈 6-12 Ay, 13-24 Ay</span>
+        <span class="badge dom">💬 Dil ve ortak dikkat</span>
+        <span class="badge prep">⏱ Hazırlık yok</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="mats"><span class="mat none">Malzeme gerekmez</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Dil, taklit, ortak dikkat</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Güvenli bağlanma</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Çocukla yüz yüze gelin.</li><li>Parmak oyunlarını yavaş ve abartılı mimikle yapın.</li><li>Çocuğun tepkisini bekleyip tekrar edin.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> Güldüğünde “Beraber güldük, bu çok güzel!” diyerek duygusal bağı adlandırın.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="ctx" data-ages="2,3,4" data-domain="DIL" data-text="pencereden renk ve sayı avı 2-3 yaş, 4-5 yaş, 6 yaş 💬 dil ve ortak dikkat malzeme gerekmez gözlem kelime dağarcığı sayma sabır “çok dikkatli bakıyorsun, benim görmediğimi gördün” diyerek gözlem çabasını övün. günlük hayat yol ">
+  <div class="card-head">
+    <span class="num">20</span>
+    <div>
+      <h3>Pencereden Renk ve Sayı Avı</h3>
+      <div class="badges">
+        <span class="badge ctx">🚗 Yolculukta / misafirlikte</span>
+        <span class="badge age">🎈 2-3 Yaş, 4-5 Yaş, 6 Yaş</span>
+        <span class="badge dom">💬 Dil ve ortak dikkat</span>
+        <span class="badge prep">⏱ Hazırlık yok</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="mats"><span class="mat none">Malzeme gerekmez</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Gözlem, kelime dağarcığı, sayma</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Sabır</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Bir renk seçin, örneğin “kırmızı”.</li><li>Yolda kırmızı şeyleri birlikte arayın.</li><li>Her bulunanı sayıp rengi sırayla değiştirin.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> “Çok dikkatli bakıyorsun, benim görmediğimi gördün” diyerek gözlem çabasını övün.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="ctx" data-ages="0,1" data-domain="DIL" data-text="yatarak ayak parmağı ve gıdık oyunu 6-12 ay, 13-24 ay 💬 dil ve ortak dikkat malzeme gerekmez dokunsal bağ ritim dil sevgi yorgun anlarda bile kısa, göz temaslı birkaç dakika bağı güçlendirir; kendinize de şefkat gösterin. günlük hayat yorgun ">
+  <div class="card-head">
+    <span class="num">21</span>
+    <div>
+      <h3>Yatarak Ayak Parmağı ve Gıdık Oyunu</h3>
+      <div class="badges">
+        <span class="badge ctx">🛋 Çok yorgunken</span>
+        <span class="badge age">🎈 6-12 Ay, 13-24 Ay</span>
+        <span class="badge dom">💬 Dil ve ortak dikkat</span>
+        <span class="badge prep">⏱ Hazırlık yok</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="mats"><span class="mat none">Malzeme gerekmez</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Dokunsal bağ, ritim, dil</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Sevgi</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Yatar pozisyonda çocuğu yanınıza alın.</li><li>Ayak parmaklarını sayan kısa bir tekerleme söyleyin.</li><li>Gıdıklamadan önce “Geliyorum…” diyerek beklenti oluşturun.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> Yorgun anlarda bile kısa, göz temaslı birkaç dakika bağı güçlendirir; kendinize de şefkat gösterin.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="ctx" data-ages="2,3,4" data-domain="DIL" data-text="yastık kalesi ve hikâye zinciri 2-3 yaş, 4-5 yaş, 6 yaş 💬 dil ve ortak dikkat yastık / minder hayal gücü anlatım sıra alma empati “hikâyeye harika bir yenilik kattın, ben bunu düşünmemiştim” diyerek yaratıcılığını adlandırın. günlük hayat yorgun ">
+  <div class="card-head">
+    <span class="num">22</span>
+    <div>
+      <h3>Yastık Kalesi ve Hikâye Zinciri</h3>
+      <div class="badges">
+        <span class="badge ctx">🛋 Çok yorgunken</span>
+        <span class="badge age">🎈 2-3 Yaş, 4-5 Yaş, 6 Yaş</span>
+        <span class="badge dom">💬 Dil ve ortak dikkat</span>
+        <span class="badge prep">⏱ Hazırlık yok</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="mats"><span class="mat">🛋️ Yastık / minder</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Hayal gücü, anlatım, sıra alma</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Empati</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Yastıklarla küçük bir kale kurun.</li><li>Yanında yatarak hikâyeye bir cümleyle başlayın.</li><li>Sırayla birer cümle ekleyerek hikâyeyi sürdürün.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> “Hikâyeye harika bir yenilik kattın, ben bunu düşünmemiştim” diyerek yaratıcılığını adlandırın.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Yastık ve battaniyeyle oynarken çocuğun yüzünü kapatmasına izin vermeyin; oyunu yumuşak ve boş bir zeminde sürdürün.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="game" data-ages="0" data-domain="DIL" data-text="kucakta salınım ve ninni 6-12 ay 💬 dil ve ortak dikkat malzeme gerekmez duygu düzenleme sesle sakinleşme güvenli bağlanma “zor bir an yaşıyorsun, buradayım” diyerek duygusunu adlandırıp yanında olduğunuzu hissettirin. oyun  🌊 hırçın / öfkeli">
+  <div class="card-head">
+    <span class="num">23</span>
+    <div>
+      <h3>Kucakta Salınım ve Ninni</h3>
+      <div class="badges">
+        
+        <span class="badge age">🎈 6-12 Ay</span>
+        <span class="badge dom">💬 Dil ve ortak dikkat</span>
+        <span class="badge prep">⏱ Hazırlık yok</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> 🌊 Hırçın / öfkeli</div>
+  <div class="mats"><span class="mat none">Malzeme gerekmez</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Duygu düzenleme, sesle sakinleşme</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Güvenli bağlanma</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Bebeği göz temasıyla kucağınıza alın.</li><li>Yavaş ve alçak sesle ninni mırıldanın.</li><li>Ritmi bebek yatıştıkça daha da yavaşlatın.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> “Zor bir an yaşıyorsun, buradayım” diyerek duygusunu adlandırıp yanında olduğunuzu hissettirin.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="game" data-ages="0,1" data-domain="BIL" data-text="tülbent altında saklambaç 6-12 ay, 13-24 ay 🧩 bilişsel malzeme gerekmez nesne sürekliliği beklenti ortak dikkat merak bulduğunda “aradın ve buldun!” diyerek çabayı adlandırın. oyun  ☁️ sıkılmış">
+  <div class="card-head">
+    <span class="num">24</span>
+    <div>
+      <h3>Tülbent Altında Saklambaç</h3>
+      <div class="badges">
+        
+        <span class="badge age">🎈 6-12 Ay, 13-24 Ay</span>
+        <span class="badge dom">🧩 Bilişsel</span>
+        <span class="badge prep">⏱ Hazırlık yok</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> ☁️ Sıkılmış</div>
+  <div class="mats"><span class="mat none">Malzeme gerekmez</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Nesne sürekliliği, beklenti, ortak dikkat</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Merak</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Hafif bir tülbenti bir oyuncağın üstüne örtün.</li><li>“Nerede acaba?” diyerek bekleyin.</li><li>Bebek açınca birlikte sevinin.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> Bulduğunda “Aradın ve buldun!” diyerek çabayı adlandırın.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="game" data-ages="0,1" data-domain="MOTOR" data-text="kaba at-boşalt oyunu 6-12 ay, 13-24 ay 🤲 motor ve duyusal plastik kap / kase bırakma kavrama neden-sonuç sabır her denemede “yine denedin!” diyerek tekrarı ve azmi destekleyin. oyun  ⚡ enerjik">
+  <div class="card-head">
+    <span class="num">25</span>
+    <div>
+      <h3>Kaba At-Boşalt Oyunu</h3>
+      <div class="badges">
+        
+        <span class="badge age">🎈 6-12 Ay, 13-24 Ay</span>
+        <span class="badge dom">🤲 Motor ve duyusal</span>
+        <span class="badge prep">⏱ Hazırlık yok</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> ⚡ Enerjik</div>
+  <div class="mats"><span class="mat">🥣 Plastik kap / kase</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Bırakma, kavrama, neden-sonuç</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Sabır</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Geniş bir kabı önüne koyun.</li><li>3 cm’den büyük yumuşak bir oyuncağı kaba atmayı gösterin.</li><li>Boşaltıp tekrar doldurmasına eşlik edin.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> Her denemede “Yine denedin!” diyerek tekrarı ve azmi destekleyin.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="game" data-ages="0,1" data-domain="MOTOR" data-text="ilık su sünger masajı 6-12 ay, 13-24 ay 🤲 motor ve duyusal su / sünger dokunsal sakinleşme beden farkındalığı güven “elin, kolun, nasıl da rahatladın” diyerek bedenini sözle eşleştirin. oyun  🌊 hırçın / öfkeli">
+  <div class="card-head">
+    <span class="num">26</span>
+    <div>
+      <h3>Ilık Su Sünger Masajı</h3>
+      <div class="badges">
+        
+        <span class="badge age">🎈 6-12 Ay, 13-24 Ay</span>
+        <span class="badge dom">🤲 Motor ve duyusal</span>
+        <span class="badge prep">⏱ Hazırlık 1 dk</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> 🌊 Hırçın / öfkeli</div>
+  <div class="mats"><span class="mat">💧 Su / sünger</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Dokunsal sakinleşme, beden farkındalığı</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Güven</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Ilık suya batırılmış süngeri hafifçe sıkın.</li><li>Bebeğin kol ve bacaklarına yavaşça dokundurun.</li><li>Her dokunuşta bölgenin adını söyleyin.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> “Elin, kolun, nasıl da rahatladın” diyerek bedenini sözle eşleştirin.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Su yüksekliği 2-3 cm&#x27;yi geçmemelidir. Çocuğu suyun içinde veya yanında yalnız bırakmayın; boğulma sessiz olur, sıçrama sesi her zaman duyulmaz.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="game" data-ages="1" data-domain="DIL" data-text="hayvan sesi yürüyüşü 13-24 ay 💬 dil ve ortak dikkat malzeme gerekmez kaba motor sesleri taklit kelime neşe sesi taklit ettiğinde “aynen öyle dedin!” diyerek iletişim girişimini ödüllendirin. oyun  ⚡ enerjik">
+  <div class="card-head">
+    <span class="num">27</span>
+    <div>
+      <h3>Hayvan Sesi Yürüyüşü</h3>
+      <div class="badges">
+        
+        <span class="badge age">🎈 13-24 Ay</span>
+        <span class="badge dom">💬 Dil ve ortak dikkat</span>
+        <span class="badge prep">⏱ Hazırlık yok</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> ⚡ Enerjik</div>
+  <div class="mats"><span class="mat none">Malzeme gerekmez</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Kaba motor, sesleri taklit, kelime</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Neşe</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Bir hayvan seçin: ördek gibi yürüyüp ses çıkarın.</li><li>Çocuğun taklit etmesini bekleyin.</li><li>Sırayla yeni hayvanlar seçin.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> Sesi taklit ettiğinde “Aynen öyle dedin!” diyerek iletişim girişimini ödüllendirin.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="game" data-ages="1,2" data-domain="DIL" data-text="ayna başında beden parçaları 13-24 ay, 2-3 yaş 💬 dil ve ortak dikkat ayna beden bilinci kelime dağarcığı öz farkındalık doğru gösterdiğinde sonuca değil çabaya vurgu yapın: “dikkatle baktın, buldun!” oyun  ☁️ sıkılmış">
+  <div class="card-head">
+    <span class="num">28</span>
+    <div>
+      <h3>Ayna Başında Beden Parçaları</h3>
+      <div class="badges">
+        
+        <span class="badge age">🎈 13-24 Ay, 2-3 Yaş</span>
+        <span class="badge dom">💬 Dil ve ortak dikkat</span>
+        <span class="badge prep">⏱ Hazırlık yok</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> ☁️ Sıkılmış</div>
+  <div class="mats"><span class="mat">🪞 Ayna</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Beden bilinci, kelime dağarcığı</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Öz farkındalık</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Aynanın karşısına geçin.</li><li>“Burun nerede?” diyerek parçaları gösterin.</li><li>Sırayı değiştirip çocuğun size sormasını sağlayın.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> Doğru gösterdiğinde sonuca değil çabaya vurgu yapın: “Dikkatle baktın, buldun!”</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Kırılabilir ayna kullanmayın. Kırılmaz yüzeyli ayna seçin ve kenarlarını kontrol edin.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="game" data-ages="2" data-domain="BIL" data-text="bant şekillerinde zıplama 2-3 yaş 🧩 bilişsel kâğıt bant şekil tanıma sıçrama denge öz denetim komut verdiğinde “plan yapmak harika, ben de uyguluyorum” diyerek liderlik duygusunu güçlendirin. oyun  ⚡ enerjik">
+  <div class="card-head">
+    <span class="num">29</span>
+    <div>
+      <h3>Bant Şekillerinde Zıplama</h3>
+      <div class="badges">
+        
+        <span class="badge age">🎈 2-3 Yaş</span>
+        <span class="badge dom">🧩 Bilişsel</span>
+        <span class="badge prep">⏱ Hazırlık 2 dk</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> ⚡ Enerjik</div>
+  <div class="mats"><span class="mat">📏 Kâğıt bant</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Şekil tanıma, sıçrama, denge</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Öz denetim</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Zemine bantla daire ve kare yapın.</li><li>“Daireye zıpla!” gibi komutlar verin.</li><li>Rolleri değiştirip çocuk komut versin.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> Komut verdiğinde “Plan yapmak harika, ben de uyguluyorum” diyerek liderlik duygusunu güçlendirin.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>İp ve kurdela boyna veya parmağa dolanabilir. Uzun ip kullanmayın, oyun bitince hemen kaldırın.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="game" data-ages="2,3" data-domain="DIL" data-text="karalama ile duygu boşaltma 2-3 yaş, 4-5 yaş 💬 dil ve ortak dikkat kâğıt / boya kalemi duygu ifadesi ince motor öz denetim “bu çizgiler çok güçlü, öfken büyükmüş galiba” diyerek duyguyu yargılamadan aynalayın. oyun  🌊 hırçın / öfkeli">
+  <div class="card-head">
+    <span class="num">30</span>
+    <div>
+      <h3>Karalama ile Duygu Boşaltma</h3>
+      <div class="badges">
+        
+        <span class="badge age">🎈 2-3 Yaş, 4-5 Yaş</span>
+        <span class="badge dom">💬 Dil ve ortak dikkat</span>
+        <span class="badge prep">⏱ Hazırlık yok</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> 🌊 Hırçın / öfkeli</div>
+  <div class="mats"><span class="mat">🖍️ Kâğıt / boya kalemi</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Duygu ifadesi, ince motor</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Öz denetim</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Büyük bir kağıt ve boya kalemi verin.</li><li>“Kızgınlığını çiz” deyin; sonra rengini adlandırın.</li><li>Resim bitince birlikte derin nefes alın.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> “Bu çizgiler çok güçlü, öfken büyükmüş galiba” diyerek duyguyu yargılamadan aynalayın.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="game" data-ages="2" data-domain="MOTOR" data-text="kavanoz kapağı çevirme atölyesi 2-3 yaş 🤲 motor ve duyusal boş kavanoz, plastik kap / kase bilek dönüşü el kuvveti odaklanma sabır zorlandığında “bu zor, ama sen çok uğraşıyorsun” diyerek çabayı görünür kılın. oyun  ☁️ sıkılmış">
+  <div class="card-head">
+    <span class="num">31</span>
+    <div>
+      <h3>Kavanoz Kapağı Çevirme Atölyesi</h3>
+      <div class="badges">
+        
+        <span class="badge age">🎈 2-3 Yaş</span>
+        <span class="badge dom">🤲 Motor ve duyusal</span>
+        <span class="badge prep">⏱ Hazırlık 1 dk</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> ☁️ Sıkılmış</div>
+  <div class="mats"><span class="mat">🫙 Boş kavanoz</span><span class="mat">🥣 Plastik kap / kase</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Bilek dönüşü, el kuvveti, odaklanma</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Sabır</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Boş kavanozları ve kapaklarını karışık verin.</li><li>Kapakla kavanozu eşleştirmesini isteyin.</li><li>Kapağı çevirerek kapatma işini gösterin.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> Zorlandığında “Bu zor, ama sen çok uğraşıyorsun” diyerek çabayı görünür kılın.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="game" data-ages="3" data-domain="MOTOR" data-text="minder adaları atlayışı 4-5 yaş 🤲 motor ve duyusal kâğıt bant, yastık / minder denge planlama kas gücü azim “zorlu bir atlayışı denedin, vazgeçmedin!” diyerek azmi adlandırın. oyun  ⚡ enerjik">
+  <div class="card-head">
+    <span class="num">32</span>
+    <div>
+      <h3>Minder Adaları Atlayışı</h3>
+      <div class="badges">
+        
+        <span class="badge age">🎈 4-5 Yaş</span>
+        <span class="badge dom">🤲 Motor ve duyusal</span>
+        <span class="badge prep">⏱ Hazırlık 2 dk</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> ⚡ Enerjik</div>
+  <div class="mats"><span class="mat">📏 Kâğıt bant</span><span class="mat">🛋️ Yastık / minder</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Denge, planlama, kas gücü</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Azim</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Mindeleri zemine adalar gibi serin.</li><li>Adalar arasında zıplamasını isteyin.</li><li>Mesafeyi kademeli artırın.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> “Zorlu bir atlayışı denedin, vazgeçmedin!” diyerek azmi adlandırın.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>İp ve kurdela boyna veya parmağa dolanabilir. Uzun ip kullanmayın, oyun bitince hemen kaldırın.</li><li>Yastık ve battaniyeyle oynarken çocuğun yüzünü kapatmasına izin vermeyin; oyunu yumuşak ve boş bir zeminde sürdürün.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="game" data-ages="3" data-domain="BIL" data-text="yüzer mi batar mı deneyi 4-5 yaş 🧩 bilişsel su / sünger, plastik kap / kase, tahta kaşık tahmin gözlem neden-sonuç merak tahmin tutmasa bile “düşünerek tahmin ettin, şimdi bir şey öğrendik” deyin. oyun  🌊 hırçın / öfkeli ☁️ sıkılmış">
+  <div class="card-head">
+    <span class="num">33</span>
+    <div>
+      <h3>Yüzer mi Batar mı Deneyi</h3>
+      <div class="badges">
+        
+        <span class="badge age">🎈 4-5 Yaş</span>
+        <span class="badge dom">🧩 Bilişsel</span>
+        <span class="badge prep">⏱ Hazırlık 2 dk</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> 🌊 Hırçın / öfkeli, ☁️ Sıkılmış</div>
+  <div class="mats"><span class="mat">💧 Su / sünger</span><span class="mat">🥣 Plastik kap / kase</span><span class="mat">🥄 Tahta kaşık</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Tahmin, gözlem, neden-sonuç</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Merak</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Kaba su doldurun, 3 cm’den büyük nesneler seçin (kaşık, plastik kap).</li><li>Önce “yüzer mi batar mı?” tahmin etsin.</li><li>Atarak sonucu birlikte gözlemleyin.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> Tahmin tutmasa bile “Düşünerek tahmin ettin, şimdi bir şey öğrendik” deyin.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Su yüksekliği 2-3 cm&#x27;yi geçmemelidir. Çocuğu suyun içinde veya yanında yalnız bırakmayın; boğulma sessiz olur, sıçrama sesi her zaman duyulmaz.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="game" data-ages="3,4" data-domain="BIL" data-text="gizli resim bulmaca 4-5 yaş, 6 yaş 🧩 bilişsel kâğıt / boya kalemi dikkat sınıflama hayal gücü yaratıcılık “bu çizgiyi nasıl düşündün?” diye sorarak süreci merak edin. oyun  ☁️ sıkılmış">
+  <div class="card-head">
+    <span class="num">34</span>
+    <div>
+      <h3>Gizli Resim Bulmaca</h3>
+      <div class="badges">
+        
+        <span class="badge age">🎈 4-5 Yaş, 6 Yaş</span>
+        <span class="badge dom">🧩 Bilişsel</span>
+        <span class="badge prep">⏱ Hazırlık 1 dk</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> ☁️ Sıkılmış</div>
+  <div class="mats"><span class="mat">🖍️ Kâğıt / boya kalemi</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Dikkat, sınıflama, hayal gücü</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Yaratıcılık</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Kağıda basit bir şeklin yarısını çizin.</li><li>Diğer yarısını çocuk tamamlasın.</li><li>Sırayla yeni şekiller çizip tahmin edin.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> “Bu çizgiyi nasıl düşündün?” diye sorarak süreci merak edin.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="game" data-ages="4" data-domain="BIL" data-text="kasede girdap deneyi 6 yaş 🧩 bilişsel su / sünger, plastik kap / kase, tahta kaşık ritim odaklanma sakinleşme sabır “yavaşlayınca sakinleştin mi?” diye sorarak bedensel sakinliği fark ettirin. oyun  🌊 hırçın / öfkeli">
+  <div class="card-head">
+    <span class="num">35</span>
+    <div>
+      <h3>Kasede Girdap Deneyi</h3>
+      <div class="badges">
+        
+        <span class="badge age">🎈 6 Yaş</span>
+        <span class="badge dom">🧩 Bilişsel</span>
+        <span class="badge prep">⏱ Hazırlık 1 dk</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> 🌊 Hırçın / öfkeli</div>
+  <div class="mats"><span class="mat">💧 Su / sünger</span><span class="mat">🥣 Plastik kap / kase</span><span class="mat">🥄 Tahta kaşık</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Ritim, odaklanma, sakinleşme</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Sabır</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Kaseye su koyun, tahta kaşıkla yavaşça çevirin.</li><li>Girdabın yönünü birlikte izleyin.</li><li>Yavaşlayınca durmasını birlikte bekleyin.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> “Yavaşlayınca sakinleştin mi?” diye sorarak bedensel sakinliği fark ettirin.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Su yüksekliği 2-3 cm&#x27;yi geçmemelidir. Çocuğu suyun içinde veya yanında yalnız bırakmayın; boğulma sessiz olur, sıçrama sesi her zaman duyulmaz.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="game" data-ages="4" data-domain="DIL" data-text="mimik pandomimi 6 yaş 💬 dil ve ortak dikkat malzeme gerekmez duygu tanıma beden dili empati “yüzünden anlaşıldı” demek yerine hangi ipucunu kullandığını sorun. oyun  ⚡ enerjik ☁️ sıkılmış">
+  <div class="card-head">
+    <span class="num">36</span>
+    <div>
+      <h3>Mimik Pandomimi</h3>
+      <div class="badges">
+        
+        <span class="badge age">🎈 6 Yaş</span>
+        <span class="badge dom">💬 Dil ve ortak dikkat</span>
+        <span class="badge prep">⏱ Hazırlık yok</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> ⚡ Enerjik, ☁️ Sıkılmış</div>
+  <div class="mats"><span class="mat none">Malzeme gerekmez</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Duygu tanıma, beden dili</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Empati</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Bir duyguyu sessizce canlandırın.</li><li>Çocuk tahmin etsin.</li><li>Sırayla rol değiştirin.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> “Yüzünden anlaşıldı” demek yerine hangi ipucunu kullandığını sorun.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="game" data-ages="4" data-domain="MOTOR" data-text="mandalla resim çerçevesi 6 yaş 🤲 motor ve duyusal mandal, kâğıt / boya kalemi kıskaç gücü yaratıcılık sorumluluk “çerçeveyi kendin tasarlaman harika” diyerek kararını destekleyin. oyun  ☁️ sıkılmış">
+  <div class="card-head">
+    <span class="num">37</span>
+    <div>
+      <h3>Mandalla Resim Çerçevesi</h3>
+      <div class="badges">
+        
+        <span class="badge age">🎈 6 Yaş</span>
+        <span class="badge dom">🤲 Motor ve duyusal</span>
+        <span class="badge prep">⏱ Hazırlık 2 dk</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> ☁️ Sıkılmış</div>
+  <div class="mats"><span class="mat">📎 Mandal</span><span class="mat">🖍️ Kâğıt / boya kalemi</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Kıskaç gücü, yaratıcılık</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Sorumluluk</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Kağıda resim çizin.</li><li>Kenarlarına renkli mandallarla çerçeve yapın.</li><li>Resmi birlikte duvara asın.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> “Çerçeveyi kendin tasarlaman harika” diyerek kararını destekleyin.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Küçük parçaları (nohut, mandal vb.) ağza veya burna götürme riskine karşı çocuğu yakından izleyin; oyun sonunda hepsini toplayın.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="ctx" data-ages="0,1" data-domain="BIL" data-text="çekmeceden kaşık seçme 6-12 ay, 13-24 ay 🧩 bilişsel malzeme gerekmez büyük-küçük keşif merak “her kaşığı denedin, çok dikkatli bakıyorsun” diyerek denemeyi övün. günlük hayat mutfak ">
+  <div class="card-head">
+    <span class="num">38</span>
+    <div>
+      <h3>Çekmeceden Kaşık Seçme</h3>
+      <div class="badges">
+        <span class="badge ctx">🍳 Yemek hazırlarken</span>
+        <span class="badge age">🎈 6-12 Ay, 13-24 Ay</span>
+        <span class="badge dom">🧩 Bilişsel</span>
+        <span class="badge prep">⏱ Hazırlık yok</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="mats"><span class="mat none">Malzeme gerekmez</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Büyük-küçük, keşif</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Merak</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Alt çekmeceye 3-4 tahta kaşık koyun.</li><li>Büyük olanı bulmasını isteyin.</li><li>Hepsini sırayla çalıp sesleri karşılaştırın.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> “Her kaşığı denedin, çok dikkatli bakıyorsun” diyerek denemeyi övün.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="ctx" data-ages="2,3,4" data-domain="MOTOR" data-text="hamur yoğurma yardımcısı 2-3 yaş, 4-5 yaş, 6 yaş 🤲 motor ve duyusal malzeme gerekmez el gücü duyusal taklit yardımlaşma “hamuru yoğurmak çok emek istiyor, sen bunu yaptın” diyerek emeği vurgulayın. günlük hayat mutfak ">
+  <div class="card-head">
+    <span class="num">39</span>
+    <div>
+      <h3>Hamur Yoğurma Yardımcısı</h3>
+      <div class="badges">
+        <span class="badge ctx">🍳 Yemek hazırlarken</span>
+        <span class="badge age">🎈 2-3 Yaş, 4-5 Yaş, 6 Yaş</span>
+        <span class="badge dom">🤲 Motor ve duyusal</span>
+        <span class="badge prep">⏱ Hazırlık yok</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="mats"><span class="mat none">Malzeme gerekmez</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> El gücü, duyusal, taklit</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Yardımlaşma</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Küçük bir parça hamur verin.</li><li>Yoğurma ve yuvarlamayı gösterin.</li><li>Şekilleri birlikte adlandırın.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> “Hamuru yoğurmak çok emek istiyor, sen bunu yaptın” diyerek emeği vurgulayın.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="ctx" data-ages="0,1" data-domain="MOTOR" data-text="sepete atma oyunu 6-12 ay, 13-24 ay 🤲 motor ve duyusal plastik kap / kase bırakma hedef neden-sonuç sabır her atışta “yine denedin!” diyerek çabayı sürdürün. günlük hayat ev ">
+  <div class="card-head">
+    <span class="num">40</span>
+    <div>
+      <h3>Sepete Atma Oyunu</h3>
+      <div class="badges">
+        <span class="badge ctx">🧹 Ev işi yaparken</span>
+        <span class="badge age">🎈 6-12 Ay, 13-24 Ay</span>
+        <span class="badge dom">🤲 Motor ve duyusal</span>
+        <span class="badge prep">⏱ Hazırlık yok</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="mats"><span class="mat">🥣 Plastik kap / kase</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Bırakma, hedef, neden-sonuç</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Sabır</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Geniş bir kabı yere koyun.</li><li>Yumuşak bezleri kaba atmasını isteyin.</li><li>Kabı uzaklaştırarak zorluğu artırın.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> Her atışta “Yine denedin!” diyerek çabayı sürdürün.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="ctx" data-ages="2,3,4" data-domain="MOTOR" data-text="çamaşır sepeti basketi 2-3 yaş, 4-5 yaş, 6 yaş 🤲 motor ve duyusal malzeme gerekmez hedef alma sayma kaba motor sorumluluk kaçırdığında “hedefe yaklaştın” diyerek yönlendirin. günlük hayat ev ">
+  <div class="card-head">
+    <span class="num">41</span>
+    <div>
+      <h3>Çamaşır Sepeti Basketi</h3>
+      <div class="badges">
+        <span class="badge ctx">🧹 Ev işi yaparken</span>
+        <span class="badge age">🎈 2-3 Yaş, 4-5 Yaş, 6 Yaş</span>
+        <span class="badge dom">🤲 Motor ve duyusal</span>
+        <span class="badge prep">⏱ Hazırlık yok</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="mats"><span class="mat none">Malzeme gerekmez</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Hedef alma, sayma, kaba motor</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Sorumluluk</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Çorap toplarını yapın.</li><li>Sepete atma mesafesi belirleyin.</li><li>Atışları birlikte sayın.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> Kaçırdığında “Hedefe yaklaştın” diyerek yönlendirin.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="ctx" data-ages="0,1" data-domain="DIL" data-text="kuş sesi taklit yolculuğu 6-12 ay, 13-24 ay 💬 dil ve ortak dikkat malzeme gerekmez ses taklidi ortak dikkat neşe “beraber dinledik, ne güzel!” diyerek ortak dikkati adlandırın. günlük hayat yol ">
+  <div class="card-head">
+    <span class="num">42</span>
+    <div>
+      <h3>Kuş Sesi Taklit Yolculuğu</h3>
+      <div class="badges">
+        <span class="badge ctx">🚗 Yolculukta / misafirlikte</span>
+        <span class="badge age">🎈 6-12 Ay, 13-24 Ay</span>
+        <span class="badge dom">💬 Dil ve ortak dikkat</span>
+        <span class="badge prep">⏱ Hazırlık yok</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="mats"><span class="mat none">Malzeme gerekmez</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Ses taklidi, ortak dikkat</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Neşe</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Dışarıdaki bir sesi birlikte dinleyin.</li><li>Sesi taklit edip bekleyin.</li><li>Çocuğun tepkisini yanıtlayın.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> “Beraber dinledik, ne güzel!” diyerek ortak dikkati adlandırın.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="ctx" data-ages="2,3,4" data-domain="BIL" data-text="ben neyim? tahmin oyunu 2-3 yaş, 4-5 yaş, 6 yaş 🧩 bilişsel malzeme gerekmez soru sorma sınıflama dil sabır yanlış tahminde “i̇yi bir ipucu topladın” diyerek süreci övün. günlük hayat yol ">
+  <div class="card-head">
+    <span class="num">43</span>
+    <div>
+      <h3>Ben Neyim? Tahmin Oyunu</h3>
+      <div class="badges">
+        <span class="badge ctx">🚗 Yolculukta / misafirlikte</span>
+        <span class="badge age">🎈 2-3 Yaş, 4-5 Yaş, 6 Yaş</span>
+        <span class="badge dom">🧩 Bilişsel</span>
+        <span class="badge prep">⏱ Hazırlık yok</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="mats"><span class="mat none">Malzeme gerekmez</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Soru sorma, sınıflama, dil</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Sabır</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Bir nesneyi aklınızdan seçin.</li><li>“Canlı mı, büyük mü?” gibi ipuçları verin.</li><li>Çocuk tahmin etsin, sonra rol değiştirin.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> Yanlış tahminde “İyi bir ipucu topladın” diyerek süreci övün.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="ctx" data-ages="0,1" data-domain="DIL" data-text="parmak kuklası hikâyesi 6-12 ay, 13-24 ay 💬 dil ve ortak dikkat malzeme gerekmez dil mimik ortak dikkat sevgi yorgun anlarda kısa bir yüz yüze an bile bağı güçlendirir. günlük hayat yorgun ">
+  <div class="card-head">
+    <span class="num">44</span>
+    <div>
+      <h3>Parmak Kuklası Hikâyesi</h3>
+      <div class="badges">
+        <span class="badge ctx">🛋 Çok yorgunken</span>
+        <span class="badge age">🎈 6-12 Ay, 13-24 Ay</span>
+        <span class="badge dom">💬 Dil ve ortak dikkat</span>
+        <span class="badge prep">⏱ Hazırlık yok</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="mats"><span class="mat none">Malzeme gerekmez</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Dil, mimik, ortak dikkat</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Sevgi</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>İki parmağınızı kukla yapın.</li><li>Yavaşça “merhaba” konuşturun.</li><li>Çocuğun parmağıyla yanıtlamasını bekleyin.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> Yorgun anlarda kısa bir yüz yüze an bile bağı güçlendirir.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="ctx" data-ages="2,3,4" data-domain="BIL" data-text="gözü kapalı ses dedektifi 2-3 yaş, 4-5 yaş, 6 yaş 🧩 bilişsel malzeme gerekmez i̇şitsel dikkat kelime sabır “çok dikkatle dinledin, ben fark etmemiştim” diyerek gözlemini övün. günlük hayat yorgun ">
+  <div class="card-head">
+    <span class="num">45</span>
+    <div>
+      <h3>Gözü Kapalı Ses Dedektifi</h3>
+      <div class="badges">
+        <span class="badge ctx">🛋 Çok yorgunken</span>
+        <span class="badge age">🎈 2-3 Yaş, 4-5 Yaş, 6 Yaş</span>
+        <span class="badge dom">🧩 Bilişsel</span>
+        <span class="badge prep">⏱ Hazırlık yok</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="mats"><span class="mat none">Malzeme gerekmez</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> İşitsel dikkat, kelime</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Sabır</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Birlikte gözlerinizi kapatın.</li><li>Evdeki 3 sesi sayıp adlandırın.</li><li>Rolleri değiştirip yeni sesler arayın.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> “Çok dikkatle dinledin, ben fark etmemiştim” diyerek gözlemini övün.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="game" data-ages="0,1" data-domain="MOTOR" data-text="battaniye salıncağında sallanma 6-12 ay, 13-24 ay 🤲 motor ve duyusal battaniye / çarşaf denge vestibüler uyaran güven güvenli bağlanma sallanırken “yavaşladık, şimdi daha sakiniz” diyerek beden ritmi ile sakinleşme arasındaki bağı adlandırın. oyun  ⚡ enerjik 🌊 hırçın / öfkeli">
+  <div class="card-head">
+    <span class="num">46</span>
+    <div>
+      <h3>Battaniye Salıncağında Sallanma</h3>
+      <div class="badges">
+        
+        <span class="badge age">🎈 6-12 Ay, 13-24 Ay</span>
+        <span class="badge dom">🤲 Motor ve duyusal</span>
+        <span class="badge prep">⏱ Hazırlık 1 dk</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> ⚡ Enerjik, 🌊 Hırçın / öfkeli</div>
+  <div class="mats"><span class="mat">🛏️ Battaniye / çarşaf</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Denge, vestibüler uyaran, güven</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Güvenli bağlanma</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Sağlam bir battaniyeyi iki yetişkin kenarlarından tutun.</li><li>Bebeği içine yatırın ve alçak, ritmik hareketlerle sallayın.</li><li>Sallanma ritmini yavaşlatarak göz teması kurup ninni mırıldanın.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> Sallanırken “Yavaşladık, şimdi daha sakiniz” diyerek beden ritmi ile sakinleşme arasındaki bağı adlandırın.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Yastık ve battaniyeyle oynarken yüzünün kapanmasına izin vermeyin. 1 yaş altı çocuklarda yumuşak yüzeyler boğulma riski taşır.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="game" data-ages="1,2" data-domain="MOTOR" data-text="sabun köpüğü yakalama 13-24 ay, 2-3 yaş 🤲 motor ve duyusal sabun köpüğü göz takibi el-göz koordinasyonu nefes kontrolü neşe köpüğü patlatamadığında “yine denedin, bir dahakine yakalayacaksın” diyerek çabayı görünür kılın. oyun  ⚡ enerjik">
+  <div class="card-head">
+    <span class="num">47</span>
+    <div>
+      <h3>Sabun Köpüğü Yakalama</h3>
+      <div class="badges">
+        
+        <span class="badge age">🎈 13-24 Ay, 2-3 Yaş</span>
+        <span class="badge dom">🤲 Motor ve duyusal</span>
+        <span class="badge prep">⏱ Hazırlık 1 dk</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> ⚡ Enerjik</div>
+  <div class="mats"><span class="mat">🫧 Sabun köpüğü</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Göz takibi, el-göz koordinasyonu, nefes kontrolü</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Neşe</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Köpük çubuğunu çocuğun göz hizasında tutun.</li><li>Yavaşça üfleyip birkaç köpük çıkarın, patlamasını bekleyin.</li><li>“Kaç tane yakalayabilirsin?” diyerek sayın; sırayla üflemeyi deneyin.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> Köpüğü patlatamadığında “Yine denedin, bir dahakine yakalayacaksın” diyerek çabayı görünür kılın.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Sabun köpüğü göze kaçarsa bol suyla yıkayın. Köpük yapılan zemin kayganlaşır; çocuğun ayakta koşmasına izin vermeyin.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="game" data-ages="2,3" data-domain="BIL" data-text="el feneriyle gölge avı 2-3 yaş, 4-5 yaş 🧩 bilişsel el feneri neden-sonuç kavram gelişimi odaklanma merak gölgeyi büyüttüğünde “feneri uzaklaştırınca gölge küçüldü, bunu sen keşfettin!” diyerek nedeni adlandırın. oyun  ☁️ sıkılmış 🌊 hırçın / öfkeli">
+  <div class="card-head">
+    <span class="num">48</span>
+    <div>
+      <h3>El Feneriyle Gölge Avı</h3>
+      <div class="badges">
+        
+        <span class="badge age">🎈 2-3 Yaş, 4-5 Yaş</span>
+        <span class="badge dom">🧩 Bilişsel</span>
+        <span class="badge prep">⏱ Hazırlık yok</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> ☁️ Sıkılmış, 🌊 Hırçın / öfkeli</div>
+  <div class="mats"><span class="mat">🔦 El feneri</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Neden-sonuç, kavram gelişimi, odaklanma</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Merak</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Odayı hafifçe karartın, feneri duvara tutun.</li><li>Elinizle gölge yapıp “Bu neye benziyor?” diye sorun.</li><li>Feneri çocuğa verip gölgeyi büyütüp küçültmesini isteyin.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> Gölgeyi büyüttüğünde “Feneri uzaklaştırınca gölge küçüldü, bunu sen keşfettin!” diyerek nedeni adlandırın.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>El fenerini doğrudan göze tutmayın; ışığı duvara veya yere yansıtın.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="game" data-ages="3,4" data-domain="MOTOR" data-text="i̇pe boncuk dizme 4-5 yaş, 6 yaş 🤲 motor ve duyusal i̇p / kurdele, nohut / fasulye i̇nce motor sıralama sabır sabır sırayı şaşırdığında “planını hatırlamaya çalışıyorsun, istersen birlikte bakalım” diyerek hatayı güvenli bir öğrenme anına çevirin. oyun  ☁️ sıkılmış">
+  <div class="card-head">
+    <span class="num">49</span>
+    <div>
+      <h3>İpe Boncuk Dizme</h3>
+      <div class="badges">
+        
+        <span class="badge age">🎈 4-5 Yaş, 6 Yaş</span>
+        <span class="badge dom">🤲 Motor ve duyusal</span>
+        <span class="badge prep">⏱ Hazırlık 2 dk</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> ☁️ Sıkılmış</div>
+  <div class="mats"><span class="mat">🧵 İp / kurdele</span><span class="mat">🫘 Nohut / fasulye</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> İnce motor, sıralama, sabır</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Sabır</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>İpin ucuna bir düğüm atın, diğer ucunu bantla sabitleyin.</li><li>Nohut ve fasulyeleri renklerine göre ayırın.</li><li>“İki nohut, bir fasulye” gibi bir sıra söyleyip dizmesini isteyin.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> Sırayı şaşırdığında “Planını hatırlamaya çalışıyorsun, istersen birlikte bakalım” diyerek hatayı güvenli bir öğrenme anına çevirin.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Küçük parçaları (nohut, mandal vb.) ağza veya burna götürme riskine karşı çocuğu yakından izleyin; oyun sonunda hepsini toplayın.</li><li>Kuru bakliyatı ağza götürme riskine karşı yakından izleyin. Oyun sonunda taneleri eksiksiz toplayın; yerde kalan tek bir tane bile risk oluşturur.</li><li>İp ve kurdela boyna veya parmağa dolanabilir. Uzun ip kullanmayın, oyun bitince hemen kaldırın.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="game" data-ages="2,3,4" data-domain="MOTOR" data-text="yumuşak topla duvara atma 2-3 yaş, 4-5 yaş, 6 yaş 🤲 motor ve duyusal yumuşak top kaba motor hedef alma öz denetim öz denetim “güçlü atıyorsun, şimdi daha yavaş atalım” diyerek enerjiyi yönlendirmeyi ve durmayı birlikte çalışın. oyun  ⚡ enerjik">
+  <div class="card-head">
+    <span class="num">50</span>
+    <div>
+      <h3>Yumuşak Topla Duvara Atma</h3>
+      <div class="badges">
+        
+        <span class="badge age">🎈 2-3 Yaş, 4-5 Yaş, 6 Yaş</span>
+        <span class="badge dom">🤲 Motor ve duyusal</span>
+        <span class="badge prep">⏱ Hazırlık yok</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> ⚡ Enerjik</div>
+  <div class="mats"><span class="mat">⚽ Yumuşak top</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Kaba motor, hedef alma, öz denetim</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Öz denetim</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Duvarda kırılmayacak bir nokta belirleyin.</li><li>Topu duvara atıp yakalamayı birlikte gösterin.</li><li>Her turda atış sayısını artırın; son turda yavaşlayıp nefes alın.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> “Güçlü atıyorsun, şimdi daha yavaş atalım” diyerek enerjiyi yönlendirmeyi ve durmayı birlikte çalışın.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Yumuşak top bile hızlı fırlatıldığında cam eşyalara zarar verebilir. Oyun alanındaki kırılabilir eşyaları kaldırın.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="game" data-ages="0,1" data-domain="BIL" data-text="blok kulesi ve yıkma oyunu 6-12 ay, 13-24 ay 🧩 bilişsel yumuşak bloklar neden-sonuç kavrama dikkat merak devirdiğinde “yıkmak da en az yapmak kadar eğlenceli, hadi yeniden kuralım” diyerek tekrarı oyunun parçası yapın. oyun  ⚡ enerjik">
+  <div class="card-head">
+    <span class="num">51</span>
+    <div>
+      <h3>Blok Kulesi ve Yıkma Oyunu</h3>
+      <div class="badges">
+        
+        <span class="badge age">🎈 6-12 Ay, 13-24 Ay</span>
+        <span class="badge dom">🧩 Bilişsel</span>
+        <span class="badge prep">⏱ Hazırlık yok</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> ⚡ Enerjik</div>
+  <div class="mats"><span class="mat">🧱 Yumuşak bloklar</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Neden-sonuç, kavrama, dikkat</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Merak</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Üç yumuşak bloğu üst üste dizin.</li><li>Çocuğun dokunup devirmesini bekleyin, birlikte gülün.</li><li>Her turda bir blok daha ekleyerek kuleyi büyütün.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> Devirdiğinde “Yıkmak da en az yapmak kadar eğlenceli, hadi yeniden kuralım” diyerek tekrarı oyunun parçası yapın.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="game" data-ages="1,2" data-domain="MOTOR" data-text="tülbentle rüzgâr dansı 13-24 ay, 2-3 yaş 🤲 motor ve duyusal tülbent / eşarp beden farkındalığı denge hayal gücü neşe hareketi taklit ettiğinde “benim gibi yavaş döndün, bedenini çok iyi kontrol ediyorsun” diyerek farkındalığı övün. oyun  ⚡ enerjik">
+  <div class="card-head">
+    <span class="num">52</span>
+    <div>
+      <h3>Tülbentle Rüzgâr Dansı</h3>
+      <div class="badges">
+        
+        <span class="badge age">🎈 13-24 Ay, 2-3 Yaş</span>
+        <span class="badge dom">🤲 Motor ve duyusal</span>
+        <span class="badge prep">⏱ Hazırlık yok</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> ⚡ Enerjik</div>
+  <div class="mats"><span class="mat">🧣 Tülbent / eşarp</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Beden farkındalığı, denge, hayal gücü</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Neşe</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Hafif bir tülbenti çocuğun eline verin.</li><li>Müzik olmadan “rüzgâr” gibi yavaşça dönün, o da taklit etsin.</li><li>Tülbenti yere bırakıp üstünden adım atarak dansı bitirin.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> Hareketi taklit ettiğinde “Benim gibi yavaş döndün, bedenini çok iyi kontrol ediyorsun” diyerek farkındalığı övün.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="ctx" data-ages="2,3,4" data-domain="BIL" data-text="doğa hazinesi toplama 2-3 yaş, 4-5 yaş, 6 yaş 🧩 bilişsel yaprak / taş sınıflama gözlem kelime dağarcığı merak “bunu neden seçtin?” diye sorarak gözlemini ve gerekçesini dinleyin; ağza götürmemesi için yanında kalın. günlük hayat yol ☁️ sıkılmış">
+  <div class="card-head">
+    <span class="num">53</span>
+    <div>
+      <h3>Doğa Hazinesi Toplama</h3>
+      <div class="badges">
+        <span class="badge ctx">🚗 Yolculukta / misafirlikte</span>
+        <span class="badge age">🎈 2-3 Yaş, 4-5 Yaş, 6 Yaş</span>
+        <span class="badge dom">🧩 Bilişsel</span>
+        <span class="badge prep">⏱ Hazırlık yok</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> ☁️ Sıkılmış</div>
+  <div class="mats"><span class="mat">🍂 Yaprak / taş</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Sınıflama, gözlem, kelime dağarcığı</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Merak</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Yürüyüşte “hazine” olarak 3 yaprak ve 2 taş toplayın.</li><li>Topladıklarını büyükten küçüğe sıralayın.</li><li>Her birine bir isim uydurup kısa bir hikâye anlatın.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> “Bunu neden seçtin?” diye sorarak gözlemini ve gerekçesini dinleyin; ağza götürmemesi için yanında kalın.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="game" data-ages="2,3" data-domain="MOTOR" data-text="yastık üstünde denge ve taklit 2-3 yaş, 4-5 yaş 🤲 motor ve duyusal yastık / minder denge taklit beden farkındalığı azim dengesini kaybettiğinde “düşmeden önce toparlandın!” diyerek bedenini kontrol etme çabasını adlandırın. oyun  ⚡ enerjik">
+  <div class="card-head">
+    <span class="num">54</span>
+    <div>
+      <h3>Yastık Üstünde Denge ve Taklit</h3>
+      <div class="badges">
+        
+        <span class="badge age">🎈 2-3 Yaş, 4-5 Yaş</span>
+        <span class="badge dom">🤲 Motor ve duyusal</span>
+        <span class="badge prep">⏱ Hazırlık yok</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> ⚡ Enerjik</div>
+  <div class="mats"><span class="mat">🛋️ Yastık / minder</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Denge, taklit, beden farkındalığı</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Azim</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Bir minderi yere koyun, üstüne çıkmasını isteyin.</li><li>Tek ayak, kollar yukarı, yavaş çömelme gibi pozlar gösterin.</li><li>Sırayla yeni poz uydurun; düşerse mindere yumuşak iniş yapın.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> Dengesini kaybettiğinde “Düşmeden önce toparlandın!” diyerek bedenini kontrol etme çabasını adlandırın.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Yastık ve battaniyeyle oynarken çocuğun yüzünü kapatmasına izin vermeyin; oyunu yumuşak ve boş bir zeminde sürdürün.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="game" data-ages="3,4" data-domain="DIL" data-text="duygu maskesi atölyesi 4-5 yaş, 6 yaş 💬 dil ve ortak dikkat kâğıt / boya kalemi duygu adlandırma ifade edici dil yaratıcılık empati “kızgın maskeyi sen seçtin; bugün sen de böyle hissetmiş olabilir misin?” diye nazikçe bağlantı kurun. oyun  🌊 hırçın / öfkeli ☁️ sıkılmış">
+  <div class="card-head">
+    <span class="num">55</span>
+    <div>
+      <h3>Duygu Maskesi Atölyesi</h3>
+      <div class="badges">
+        
+        <span class="badge age">🎈 4-5 Yaş, 6 Yaş</span>
+        <span class="badge dom">💬 Dil ve ortak dikkat</span>
+        <span class="badge prep">⏱ Hazırlık 2 dk</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> 🌊 Hırçın / öfkeli, ☁️ Sıkılmış</div>
+  <div class="mats"><span class="mat">🖍️ Kâğıt / boya kalemi</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Duygu adlandırma, ifade edici dil, yaratıcılık</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Empati</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Kağıttan bir maske kesin, göz yerlerini açın.</li><li>Mutlu, üzgün, kızgın yüzlerden birini birlikte çizin.</li><li>Maskeyi takıp “Bu kişi ne hissediyor, onu ne rahatlatır?” diye sorun.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> “Kızgın maskeyi sen seçtin; bugün sen de böyle hissetmiş olabilir misin?” diye nazikçe bağlantı kurun.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="game" data-ages="2,3" data-domain="MOTOR" data-text="buz küpü ile renk avı 2-3 yaş, 4-5 yaş 🤲 motor ve duyusal su / sünger, plastik kap / kase dokunsal farkındalık sakinleşme renk tanıma öz denetim “buz elini serinletti, nasıl hissettin?” diye sorarak bedensel duyumu sözle eşleştirin. oyun  🌊 hırçın / öfkeli">
+  <div class="card-head">
+    <span class="num">56</span>
+    <div>
+      <h3>Buz Küpü ile Renk Avı</h3>
+      <div class="badges">
+        
+        <span class="badge age">🎈 2-3 Yaş, 4-5 Yaş</span>
+        <span class="badge dom">🤲 Motor ve duyusal</span>
+        <span class="badge prep">⏱ Hazırlık 3 dk</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> 🌊 Hırçın / öfkeli</div>
+  <div class="mats"><span class="mat">💧 Su / sünger</span><span class="mat">🥣 Plastik kap / kase</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Dokunsal farkındalık, sakinleşme, renk tanıma</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Öz denetim</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Renkli suyu buz kalıbında dondurun (en az 3 saat önce).</li><li>Buz küplerini geniş bir kaba koyun, erimelerini birlikte izleyin.</li><li>Eriyen renkleri parmakla karıştırıp yeni renkleri adlandırın.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> “Buz elini serinletti, nasıl hissettin?” diye sorarak bedensel duyumu sözle eşleştirin.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Su yüksekliği 2-3 cm&#x27;yi geçmemelidir. Çocuğu suyun içinde veya yanında yalnız bırakmayın; boğulma sessiz olur, sıçrama sesi her zaman duyulmaz.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="ctx" data-ages="2,3,4" data-domain="DIL" data-text="mutfakta ritim orkestrası 2-3 yaş, 4-5 yaş, 6 yaş 💬 dil ve ortak dikkat plastik kap / kase, tahta kaşık ritim sıra alma işitsel dikkat sabır ritmi yavaşlattığınızda “yavaşlayınca ses de sakinleşti” diyerek duyusal düzenlemeyi fark ettirin. günlük hayat mutfak 🌊 hırçın / öfkeli ⚡ enerjik">
+  <div class="card-head">
+    <span class="num">57</span>
+    <div>
+      <h3>Mutfakta Ritim Orkestrası</h3>
+      <div class="badges">
+        <span class="badge ctx">🍳 Yemek hazırlarken</span>
+        <span class="badge age">🎈 2-3 Yaş, 4-5 Yaş, 6 Yaş</span>
+        <span class="badge dom">💬 Dil ve ortak dikkat</span>
+        <span class="badge prep">⏱ Hazırlık yok</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> 🌊 Hırçın / öfkeli, ⚡ Enerjik</div>
+  <div class="mats"><span class="mat">🥣 Plastik kap / kase</span><span class="mat">🥄 Tahta kaşık</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Ritim, sıra alma, işitsel dikkat</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Sabır</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Farklı büyüklükte plastik kapları sırayla dizin.</li><li>Her kaba kaşıkla vurup sesini dinletin.</li><li>Siz bir ritim çalın, çocuk tekrar etsin; sonra rolleri değiştirin.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> Ritmi yavaşlattığınızda “Yavaşlayınca ses de sakinleşti” diyerek duyusal düzenlemeyi fark ettirin.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="ctx" data-ages="2,3,4" data-domain="BIL" data-text="çamaşır sepeti eşleştirme 2-3 yaş, 4-5 yaş, 6 yaş 🧩 bilişsel malzeme gerekmez eşleştirme dikkat sorumluluk yardımlaşma “bana yardım ettiğin için işimiz çok daha hızlı bitti, teşekkür ederim” diyerek katkısını görünür kılın. günlük hayat ev ">
+  <div class="card-head">
+    <span class="num">58</span>
+    <div>
+      <h3>Çamaşır Sepeti Eşleştirme</h3>
+      <div class="badges">
+        <span class="badge ctx">🧹 Ev işi yaparken</span>
+        <span class="badge age">🎈 2-3 Yaş, 4-5 Yaş, 6 Yaş</span>
+        <span class="badge dom">🧩 Bilişsel</span>
+        <span class="badge prep">⏱ Hazırlık yok</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="mats"><span class="mat none">Malzeme gerekmez</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Eşleştirme, dikkat, sorumluluk</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Yardımlaşma</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Temiz çorapları karışık bir sepete koyun.</li><li>Renk veya desene göre çiftleri bulmasını isteyin.</li><li>Bulduğu çiftleri birlikte katlayıp yerine yerleştirin.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> “Bana yardım ettiğin için işimiz çok daha hızlı bitti, teşekkür ederim” diyerek katkısını görünür kılın.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.</li></ul></div>
+  </details>
+</article>
+<article class="card" data-kind="ctx" data-ages="1,2,3" data-domain="DIL" data-text="sırt üstü hikâye yolculuğu 13-24 ay, 2-3 yaş, 4-5 yaş 💬 dil ve ortak dikkat malzeme gerekmez dil hayal gücü güvenli bağlanma sevgi yorgunlukta kısa bir sessizlik bile bağ kurar; “şimdi biraz dinlenelim” demekten çekinmeyin. günlük hayat yorgun 🌊 hırçın / öfkeli">
+  <div class="card-head">
+    <span class="num">59</span>
+    <div>
+      <h3>Sırt Üstü Hikâye Yolculuğu</h3>
+      <div class="badges">
+        <span class="badge ctx">🛋 Çok yorgunken</span>
+        <span class="badge age">🎈 13-24 Ay, 2-3 Yaş, 4-5 Yaş</span>
+        <span class="badge dom">💬 Dil ve ortak dikkat</span>
+        <span class="badge prep">⏱ Hazırlık yok</span>
+      </div>
+    </div>
+  </div>
+  <div class="meta-line"><span class="k">Uygun ruh hâli:</span> 🌊 Hırçın / öfkeli</div>
+  <div class="mats"><span class="mat none">Malzeme gerekmez</span></div>
+  <div class="meta-line"><span class="k">Kazanımlar:</span> Dil, hayal gücü, güvenli bağlanma</div>
+  <div class="meta-line"><span class="k">Kök değer:</span> Sevgi</div>
+  <details>
+    <summary>Adımlar, ebeveyn ipucu ve güvenlik uyarıları</summary>
+    <ol class="steps"><li>Sırt üstü uzanın, çocuğu yanınıza alın.</li><li>Kısık sesle “Bir zamanlar küçük bir bulut varmış…” diye başlayın.</li><li>Hikâyeyi çocuğun bedeninde yavaş dokunuşlarla canlandırın.</li></ol>
+    <p class="tip"><span class="k">💬 Ebeveyn ipucu:</span> Yorgunlukta kısa bir sessizlik bile bağ kurar; “Şimdi biraz dinlenelim” demekten çekinmeyin.</p>
+    <div class="warn"><span class="k">⚠ Güvenlik</span><ul><li>Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.</li></ul></div>
+  </details>
+</article>
+    </div>
+  </div>
+
+  <section class="index">
+    <h2>🧺 Malzeme dizini</h2>
+    <ul>
+      <li><strong>🥣 Plastik kap / kase</strong> — Kaşıkla Ritim Sohbeti; Süngerle Kaptan Kaba Su Aktarma; Su Dolu Kasede Yüzen Kapak Avı; Köpüklü Su Dağıtma Oyunu; Tencere-Kapak Eşleştirme ve Ritim; Kaba At-Boşalt Oyunu; Kavanoz Kapağı Çevirme Atölyesi; Yüzer mi Batar mı Deneyi; Kasede Girdap Deneyi; Sepete Atma Oyunu; Buz Küpü ile Renk Avı; Mutfakta Ritim Orkestrası</li><li><strong>💧 Su / sünger</strong> — Süngerle Kaptan Kaba Su Aktarma; Su Dolu Kasede Yüzen Kapak Avı; Köpüklü Su Dağıtma Oyunu; Ilık Su Sünger Masajı; Yüzer mi Batar mı Deneyi; Kasede Girdap Deneyi; Buz Küpü ile Renk Avı</li><li><strong>📏 Kâğıt bant</strong> — Kağıt Banttan Çizgi Köprüde Yürüme; Yastık Engel Parkuru; Bant Labirenti ve Hafıza Yolu; Bant Şekillerinde Zıplama; Minder Adaları Atlayışı</li><li><strong>🥄 Tahta kaşık</strong> — Kaşıkla Ritim Sohbeti; Su Dolu Kasede Yüzen Kapak Avı; Tencere-Kapak Eşleştirme ve Ritim; Yüzer mi Batar mı Deneyi; Kasede Girdap Deneyi; Mutfakta Ritim Orkestrası</li><li><strong>📎 Mandal</strong> — Renkli Mandal ve Bakliyat Ayıklama; Mandalla Resim Çerçevesi</li><li><strong>🪞 Ayna</strong> — Ayna Karşısında Mimik ve Ce-ee; Mimik Tahmin Oyunu; Ayna Başında Beden Parçaları</li><li><strong>🫙 Boş kavanoz</strong> — Duygu Kavanozu; Kavanoz Kapağı Çevirme Atölyesi</li><li><strong>🛋️ Yastık / minder</strong> — Minder Üstünde Karın Üstü Keşif; Yastık Dağı Tırmanışı; Kağıt Banttan Çizgi Köprüde Yürüme; Yastık Engel Parkuru; Yastık Kalesi ve Hikâye Zinciri; Minder Adaları Atlayışı; Yastık Üstünde Denge ve Taklit</li><li><strong>🫘 Nohut / fasulye</strong> — Renkli Mandal ve Bakliyat Ayıklama; İpe Boncuk Dizme</li><li><strong>🖍️ Kâğıt / boya kalemi</strong> — Duygu Kavanozu; Duygu Kartları ve Hikâye Tamamlama; Karalama ile Duygu Boşaltma; Gizli Resim Bulmaca; Mandalla Resim Çerçevesi; Duygu Maskesi Atölyesi</li><li><strong>🛏️ Battaniye / çarşaf</strong> — Battaniye Salıncağında Sallanma</li><li><strong>🧣 Tülbent / eşarp</strong> — Tülbentle Rüzgâr Dansı</li><li><strong>🫧 Sabun köpüğü</strong> — Sabun Köpüğü Yakalama</li><li><strong>🧵 İp / kurdele</strong> — İpe Boncuk Dizme</li><li><strong>⚽ Yumuşak top</strong> — Yumuşak Topla Duvara Atma</li><li><strong>🧱 Yumuşak bloklar</strong> — Blok Kulesi ve Yıkma Oyunu</li><li><strong>🔦 El feneri</strong> — El Feneriyle Gölge Avı</li><li><strong>🍂 Yaprak / taş</strong> — Doğa Hazinesi Toplama</li><li><strong>Malzeme gerekmez</strong> — Mutfak Dedektifi: Renk ve Doku; Toz Bezi Yardımcısı; Çorap Eşleştirme Yarışı; Parmak Şarkıları ve Yüz Oyunları; Pencereden Renk ve Sayı Avı; Yatarak Ayak Parmağı ve Gıdık Oyunu; Kucakta Salınım ve Ninni; Tülbent Altında Saklambaç; Hayvan Sesi Yürüyüşü; Mimik Pandomimi; Çekmeceden Kaşık Seçme; Hamur Yoğurma Yardımcısı; Çamaşır Sepeti Basketi; Kuş Sesi Taklit Yolculuğu; Ben Neyim? Tahmin Oyunu; Parmak Kuklası Hikâyesi; Gözü Kapalı Ses Dedektifi; Çamaşır Sepeti Eşleştirme; Sırt Üstü Hikâye Yolculuğu</li>
+    </ul>
+  </section>
+
+  <section class="index">
+    <h2>🛡 Genel güvenlik ilkeleri</h2>
+    <ul>
+      <li><strong>Küçük parçalar</strong> (nohut, fasulye, mandal) 3 yaş altı için boğulma riskidir; 1 yaş altında bu malzemelerle etkinlik önerilmez.</li>
+      <li><strong>Su</strong> etkinliklerinde yükseklik 2-3 cm’yi geçmemeli, çocuk asla yalnız bırakılmamalıdır.</li>
+      <li><strong>İp ve kâğıt bant</strong> boyna veya parmağa dolanabilir; uzun ip kullanılmamalıdır.</li>
+      <li><strong>Yastık ve battaniye</strong> yüze kapanmamalıdır; 1 yaş altında daha güçlü uyarı verilir.</li>
+      <li><strong>El feneri</strong> doğrudan göze tutulmamalı, <strong>ayna</strong> kırılmaz yüzeyli olmalıdır.</li>
+      <li><strong>Sabun köpüğü</strong> göze kaçarsa bol suyla yıkanmalı, ıslak zemin kaygan olacağından koşulmamalıdır.</li>
+      <li>Her etkinlikte çocuk görüş ve işitme alanında tutulmalı; telefon gibi dikkat dağıtıcılar kenara bırakılmalıdır.</li>
+    </ul>
+    <p style="font-size:12px;color:var(--muted);margin:10px 0 0">Bu içerikler genel bilgilendirme amaçlıdır, tıbbi tavsiye yerine geçmez.</p>
+  </section>
+</main>
+<footer>
+  Ekransız Çocuk · <a href="https://omurdinez.github.io/ekransiz-cocuk/">İndirme sayfası</a> ·
+  <a href="https://github.com/omurdinez/ekransiz-cocuk">GitHub</a>
+</footer>
+<script>
+(function () {
+  var q = document.getElementById('q');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var count = document.getElementById('count');
+  var state = { kind: 'all', age: 'all', domain: 'all' };
+
+  function apply() {
+    var term = q.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function (card) {
+      var ok = true;
+      if (state.kind !== 'all' && card.dataset.kind !== state.kind) ok = false;
+      if (ok && state.age !== 'all') {
+        ok = card.dataset.ages.split(',').indexOf(state.age) >= 0;
+      }
+      if (ok && state.domain !== 'all' && card.dataset.domain !== state.domain) ok = false;
+      if (ok && term) {
+        var words = term.split(/\s+/);
+        ok = words.every(function (w) { return card.dataset.text.indexOf(w) >= 0; });
+      }
+      card.classList.toggle('hidden', !ok);
+      if (ok) shown++;
+    });
+    count.textContent = shown + ' / ' + cards.length + ' etkinlik gösteriliyor';
+  }
+
+  q.addEventListener('input', apply);
+
+  function wire(containerId, key) {
+    var box = document.getElementById(containerId);
+    box.addEventListener('click', function (ev) {
+      var btn = ev.target.closest('.chip');
+      if (!btn) return;
+      Array.prototype.forEach.call(box.querySelectorAll('.chip'), function (b) {
+        b.classList.remove('on');
+      });
+      btn.classList.add('on');
+      state[key] = btn.dataset[key];
+      apply();
+    });
+  }
+  wire('kind', 'kind');
+  wire('ages', 'age');
+  wire('domains', 'domain');
+  apply();
+})();
+</script>
+</body>
+</html>

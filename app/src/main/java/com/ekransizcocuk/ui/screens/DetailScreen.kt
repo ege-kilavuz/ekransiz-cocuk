@@ -394,6 +394,37 @@ fun DetailScreen(vm: AppViewModel) {
             if (activity.origin == com.ekransizcocuk.data.ActivityOrigin.CUSTOM) {
                 Spacer(Modifier.height(4.dp))
                 GhostButton(
+                    text = "📤 Etkinliği paylaş (kod)",
+                    onClick = {
+                        val code = vm.shareCodeFor(activity.id) ?: return@GhostButton
+                        val intent = Intent(Intent.ACTION_SEND).apply {
+                            type = "text/plain"
+                            putExtra(Intent.EXTRA_SUBJECT, "Ekransız Çocuk etkinliği: ${activity.title}")
+                            putExtra(
+                                Intent.EXTRA_TEXT,
+                                "Ekransız Çocuk'ta “${activity.title}” etkinliği:\n\n$code\n\n" +
+                                    "Uygulamada Etkinlikler → Paylaşılan etkinlik kodunu içe aktar " +
+                                    "bölümüne yapıştırın."
+                            )
+                        }
+                        runCatching {
+                            context.startActivity(Intent.createChooser(intent, "Etkinliği paylaş"))
+                        }
+                    }
+                )
+                GhostButton(
+                    text = "📋 Paylaşım kodunu kopyala",
+                    onClick = {
+                        val code = vm.shareCodeFor(activity.id) ?: return@GhostButton
+                        val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE)
+                            as android.content.ClipboardManager
+                        clipboard.setPrimaryClip(
+                            android.content.ClipData.newPlainText("Etkinlik kodu", code)
+                        )
+                        vm.showToast("Etkinlik kodu kopyalandı")
+                    }
+                )
+                GhostButton(
                     text = "✏️ Etkinliği düzenle",
                     onClick = { vm.openCustomForm(activity.id) }
                 )
