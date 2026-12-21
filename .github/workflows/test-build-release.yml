@@ -1,0 +1,190 @@
+name: Test · Build · Release APK
+
+# Her main commit'inde: önce test, sonra APK derleme, sonra GitHub Release.
+# Koddaki sürüm numarası depodaki bir release/tag ile çakışıyorsa sürüm +1 artırılır
+# ve bu düzeltme [skip ci] ile main'e geri yazılır (sonsuz döngü olmaz).
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+concurrency:
+  group: test-build-release-main
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  test-build-release:
+    runs-on: ubuntu-latest
+    # Otomatik sürüm artırma commit'i workflow'u yeniden tetiklemesin
+    if: ${{ github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message || '', '[skip ci]') }}
+
+    steps:
+      - name: Depoyu al
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ github.token }}
+
+      - name: Java 17 kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: gradlew çalıştırılabilir olsun
+        run: chmod +x ./gradlew
+
+      # ------------------------------------------------------------------
+      # 1) SÜRÜM ÇAKIŞMASI: koddaki versionName bir release/tag ile aynıysa +1
+      # ------------------------------------------------------------------
+      - name: Sürüm çakışmasını çöz
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          name=$(grep -E 'versionName = "' app/build.gradle.kts | head -n1 | sed -E 's/.*versionName = "([^"]+)".*/\1/')
+          code=$(grep -E 'versionCode = [0-9]+' app/build.gradle.kts | head -n1 | sed -E 's/[^0-9]//g')
+          echo "Koddaki sürüm: v$name (versionCode $code)"
+
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          conflict=0
+          if git tag -l "v$name" | grep -q .; then
+            echo "• 'v$name' tag'i depoda var"
+            conflict=1
+          fi
+          if gh release view "v$name" >/dev/null 2>&1; then
+            echo "• 'v$name' release'i depoda var"
+            conflict=1
+          fi
+
+          if [ "$conflict" -eq 1 ]; then
+            major=${name%%.*}
+            rest=${name#*.}
+            if [ "${rest}" != "${rest#*.}" ]; then
+              # üç parçalı sürüm (4.15.2) -> yama +1
+              minor=${rest%%.*}
+              patch=${rest#*.}
+              new="$major.$minor.$((patch + 1))"
+            else
+              # iki parçalı sürüm (4.15) -> küçük sürüm +1  (4.16)
+              new="$major.$((rest + 1))"
+            fi
+            code=$((code + 1))
+            echo "Çakışma var → sürüm v$new (versionCode $code) olarak artırıldı"
+
+            sed -i -E "s/versionName = \"[^\"]+\"/versionName = \"$new\"/" app/build.gradle.kts
+            sed -i -E "s/versionCode = [0-9]+/versionCode = $code/" app/build.gradle.kts
+            grep -E 'versionName =|versionCode = [0-9]+' app/build.gradle.kts
+
+            git add app/build.gradle.kts
+            git commit -m "chore: sürüm v$new (otomatik artırıldı) [skip ci]"
+            git pull --rebase origin main
+            git push origin HEAD:main
+            name="$new"
+          else
+            echo "Çakışma yok → v$name ile devam"
+          fi
+
+          echo "version=$name" >> "$GITHUB_OUTPUT"
+          echo "code=$code"    >> "$GITHUB_OUTPUT"
+
+      # ------------------------------------------------------------------
+      # 2) TEST
+      # ------------------------------------------------------------------
+      - name: Birim testleri
+        run: ./gradlew :app:testDebugUnitTest --no-daemon --stacktrace
+
+      - name: Test raporunu özetle
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import glob, xml.etree.ElementTree as ET
+          total = failed = skipped = 0
+          for f in glob.glob("app/build/test-results/testDebugUnitTest/*.xml"):
+              r = ET.parse(f).getroot()
+              total += int(r.attrib.get("tests", 0))
+              failed += int(r.attrib.get("failures", 0)) + int(r.attrib.get("errors", 0))
+              skipped += int(r.attrib.get("skipped", 0))
+          print(f"Testler: {total} toplam, {failed} hata, {skipped} atlanan")
+          with open("test-summary.txt", "w", encoding="utf-8") as out:
+              out.write(f"{total} test, {failed} hata, {skipped} atlanan")
+          PY
+
+      # ------------------------------------------------------------------
+      # 3) BUILD
+      # ------------------------------------------------------------------
+      - name: Debug APK derle
+        run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
+
+      - name: APK'yı adlandır
+        id: apk
+        run: |
+          set -euo pipefail
+          VERSION="${{ steps.version.outputs.version }}"
+          mkdir -p release-out
+          cp app/build/outputs/apk/debug/app-debug.apk "release-out/ekransizcocuk-${VERSION}.apk"
+          ls -lh release-out/
+          echo "path=release-out/ekransizcocuk-${VERSION}.apk" >> "$GITHUB_OUTPUT"
+          echo "name=ekransizcocuk-${VERSION}.apk" >> "$GITHUB_OUTPUT"
+          echo "sha256=$(sha256sum "release-out/ekransizcocuk-${VERSION}.apk" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "size=$(du -h "release-out/ekransizcocuk-${VERSION}.apk" | cut -f1)" >> "$GITHUB_OUTPUT"
+
+      - name: APK'yı workflow artefaktı olarak sakla
+        uses: actions/upload-artifact@v4
+        with:
+          name: ekransizcocuk-${{ steps.version.outputs.version }}-apk
+          path: ${{ steps.apk.outputs.path }}
+          retention-days: 30
+
+      # ------------------------------------------------------------------
+      # 4) RELEASE
+      # ------------------------------------------------------------------
+      - name: GitHub Release yayınla
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+          CODE: ${{ steps.version.outputs.code }}
+          APK_PATH: ${{ steps.apk.outputs.path }}
+          APK_NAME: ${{ steps.apk.outputs.name }}
+          APK_SHA: ${{ steps.apk.outputs.sha256 }}
+          APK_SIZE: ${{ steps.apk.outputs.size }}
+        run: |
+          set -euo pipefail
+          TAG="v$VERSION"
+          SUMMARY="$(cat test-summary.txt 2>/dev/null || echo 'test özeti yok')"
+
+          cat > notes.md <<EOF
+          ## EkransızÇocuk $VERSION
+
+          Otomatik sürüm: testler geçti, APK derlendi.
+
+          - **Sürüm:** \`$VERSION\` (versionCode $CODE)
+          - **Test:** $SUMMARY
+          - **Commit:** \`${GITHUB_SHA}\`
+          - **APK:** \`$APK_NAME\` ($APK_SIZE, Android 7.0+)
+          - **SHA-256:** \`$APK_SHA\`
+
+          > APK debug imzalıdır. Telefonda "bilinmeyen kaynaklara izin ver" seçeneğini açın.
+          EOF
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "'$TAG' release'i mevcut, APK güncelleniyor"
+            gh release upload "$TAG" "$APK_PATH" --clobber
+          else
+            gh release create "$TAG" "$APK_PATH" \
+              --target "$(git rev-parse HEAD)" \
+              --title "EkransızÇocuk $VERSION" \
+              --notes-file notes.md \
+              --latest
+          fi
+
+          echo "Yayınlandı: $TAG"
