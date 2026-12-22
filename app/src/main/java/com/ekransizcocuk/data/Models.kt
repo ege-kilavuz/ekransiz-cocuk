@@ -20,22 +20,30 @@ enum class Mood(
         label = "Enerjik",
         emoji = "⚡",
         subtitle = "Kaba motor ve hareket",
-        regulation = "Birikmiş enerjiyi büyük kas hareketleriyle (itme, çekme, yürüme, tırmanma) " +
-            "boşaltmak, sonrasında sakinleşmeyi kolaylaştırır."
+        regulation = "Çocuğunuzun şu anda enerjik olduğunu düşünüyorsunuz. Enerji de diğer tüm " +
+            "duygular gibi kabul edilebilir; önce “Enerjini görüyorum, hadi birlikte boşaltalım” " +
+            "diyerek onu anladığınızı ifade edin. Birikmiş enerjiyi büyük kas hareketleriyle " +
+            "(itme, çekme, yürüme, tırmanma) boşaltmak, sonrasında sakinleşmeyi kolaylaştırır."
     ),
     HIRCIN(
         label = "Hırçın / öfkeli",
         emoji = "🌊",
         subtitle = "Sakinleştirici duyusal",
-        regulation = "Öfke ve ağlama anlarında sözel komutlar yerine dokunsal (su, kap aktarımı, " +
-            "ritim) oyunlar çocuğun sakinleşmesini destekler."
+        regulation = "Çocuğunuzun şu anda öfkeli olduğunu düşünüyorsunuz. Öfke de diğer tüm " +
+            "duygular gibi kabul edilebilir bir duygudur. Çocuğunuza öfkeli hissetmesini " +
+            "anladığınızı sözel ve sözel olmayan (sarılma, okşama) yollarla ifade edin. " +
+            "Çocuğunuz kendini daha iyi hissettiyse şimdi birlikte bir oyunla devam " +
+            "edebilirsiniz. Öfke ve ağlama anlarında sözel komutlar yerine dokunsal (su, kap " +
+            "aktarımı, ritim) oyunlar çocuğun sakinleşmesini destekler."
     ),
     SIKILMIS(
         label = "Sıkılmış",
         emoji = "☁️",
         subtitle = "Göz teması ve etkileşim",
-        regulation = "Sıkıntı anında yüz yüze göz teması ve ortak dikkat, ekranın yerini alan " +
-            "en güçlü etkileşimdir."
+        regulation = "Çocuğunuzun şu anda sıkıldığını düşünüyorsunuz. Sıkılmak da doğal bir " +
+            "duygudur; önce bunu kabul edip “Sıkıldığını görüyorum” diyerek onu anladığınızı " +
+            "ifade edin. Ardından yüz yüze göz teması ve ortak dikkat, ekranın yerini alan en " +
+            "güçlü etkileşimdir."
     )
 }
 
@@ -60,9 +68,10 @@ enum class Material(
     KOPUK("Sabun köpüğü", "🫧"),
     IP("İp / kurdele", "🧵"),
     TOP("Yumuşak top", "⚽"),
-    BLOK("Yumuşak bloklar", "🧱"),
+    BLOK("Bloklar / boş kutular", "🧱"),
     FENER("El feneri", "🔦"),
-    DOGAL("Yaprak / taş", "🍂")
+    DOGAL("Yaprak / taş", "🍂"),
+    MAKARNA("İçi delik makarna", "🍝", smallPart = true)
 }
 
 /** Günlük hayatın ekran verdiren anları. */

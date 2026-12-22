@@ -150,7 +150,7 @@ fun ActivitiesScreen(vm: AppViewModel) {
         }
 
         item {
-            SectionTitle("Ruh hali")
+            SectionTitle("Duygu ve Ruh Hali")
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)

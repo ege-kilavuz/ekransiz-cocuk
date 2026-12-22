@@ -18,12 +18,16 @@ object SafetyWarnings {
 
         if (activity.hasSmallPart) {
             if (ageIndex <= 1) {
-                warnings += "Nohut, mandal gibi küçük parçalar 3 yaş altı çocuklar için ciddi " +
+                warnings += "Nohut, mandal, makarna gibi küçük parçalar 3 yaş altı çocuklar için ciddi " +
                     "boğulma riski taşır. Parçaları ağzına götürmesine izin vermeyin ve oyun " +
                     "boyunca kol boyu mesafede kalın."
+            } else if (Material.BAKLIYAT in materials) {
+                warnings += "Küçük parçaları (nohut, fasulye, mandal vb.) ağza veya burna götürme " +
+                    "riskine karşı çocuğu yakından izleyin; oyun sonunda tüm parçaları eksiksiz " +
+                    "toplayın."
             } else {
-                warnings += "Küçük parçaları (nohut, mandal vb.) ağza veya burna götürme riskine " +
-                    "karşı çocuğu yakından izleyin; oyun sonunda hepsini toplayın."
+                warnings += "Küçük parçaları ağza veya burna götürme riskine karşı çocuğu yakından " +
+                    "izleyin; oyun sonunda hepsini toplayın."
             }
         }
 
@@ -37,14 +41,14 @@ object SafetyWarnings {
                 "çocuğun ayakta koşmasına izin vermeyin."
         }
 
-        if (Material.BAKLIYAT in materials) {
-            warnings += "Kuru bakliyatı ağza götürme riskine karşı yakından izleyin. Oyun sonunda " +
-                "taneleri eksiksiz toplayın; yerde kalan tek bir tane bile risk oluşturur."
-        }
-
-        if (Material.IP in materials || Material.BANT in materials) {
+        if (Material.IP in materials) {
             warnings += "İp ve kurdela boyna veya parmağa dolanabilir. Uzun ip kullanmayın, " +
                 "oyun bitince hemen kaldırın."
+        }
+
+        if (Material.BANT in materials) {
+            warnings += "Kâğıt bant zemine yapıştırıldığında kayganlaşabilir ve cilde yapıştırılırsa " +
+                "iz bırakabilir. Bandı yalnızca zemine ya da kâğıda yapıştırın; oyun bitince söküp atın."
         }
 
         if (Material.MINDER in materials || Material.BATTANIYE in materials) {

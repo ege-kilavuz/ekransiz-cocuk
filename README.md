@@ -23,7 +23,12 @@ etkinliklerini ekleyebilir**, düzenleyebilir ve silebilir. Sürüm 4.16, kendi
 etkinliklerini **paylaşım koduyla** başka velilerle paylaşmayı ve gelen kodu
 içe aktarmayı ekler. Sürüm 4.17, uygulama içine çevrimdışı **“Tüm Etkinlikler”**
 ekranını ekler: tüm etkinlikler, malzemeleri, adımları, ipuçları ve güvenlik
-uyarılarıyla tek listede aranıp filtrelenir.
+uyarılarıyla tek listede aranıp filtrelenir. Sürüm 4.18 uygulama içi **otomatik
+güncelleme** getirdi; 4.19–4.20 kalıcı imza anahtarı ve CI iyileştirmeleriyle
+geldi. Sürüm 4.21, değerlendirme geri
+bildirimlerini uygular: etkinlik sayısı **100’e** çıkar, duygu filtresi “Duygu ve
+Ruh Hali” olarak kabul temelli bir duygu rehberliğiyle yenilenir; bant/ip uyarıları,
+adımlar ve malzemeler düzeltilir. Baba-çocuk etkinlikleri ve şekil hafıza oyunu eklenir.
 
 > KVKK anonim mod: isim, fotoğraf, konum veya hesap istenmez. Tüm veriler yalnızca
 > cihazdaki `SharedPreferences` alanında tutulur, sunucuya hiçbir şey gönderilmez.
@@ -125,14 +130,14 @@ ve **ruh haline özgü yorum** bulunur.
 | 4-5 Yaş | 12 | 12 | 21 | 37 |
 | 6 Yaş | 15 | 10 | 21 | 36 |
 
-Benzersiz toplam 119 etkinlik (59 yerleşik + 60 bulut). Her yaş × ruh hali hücresinde
+Benzersiz toplam 160 etkinlik (100 yerleşik + 60 bulut). Her yaş × ruh hali hücresinde
 en az 7 seçenek var; 6-24 ay için küçük parçalı (mandal/bakliye) etkinlikler otomatik gizlenir.
 
 Kendi kaynağını yayınlamak isteyenler için “İleri düzey” bölümü: URL, dosya, pano, örnek
 katalog, şablon. Bir adres girildiğinde otomatik güncelleme durur ve o kaynak kullanılır.
 Şema ve yayınlama seçenekleri: **[docs/KATALOG.md](docs/KATALOG.md)**.
 
-Yerleşik 59 etkinliğin tamamının açıklaması, malzemeleri, adımları ve güvenlik uyarıları
+Yerleşik 100 etkinliğin tamamının açıklaması, malzemeleri, adımları ve güvenlik uyarıları
 tek dosyada: **[docs/ETKINLIKLER.md](docs/ETKINLIKLER.md)**. Aynı içeriğin arama ve
 filtreli HTML sürümü: **[docs/etkinlikler.html](docs/etkinlikler.html)**
 (çevrimiçi: https://omurdinez.github.io/ekransiz-cocuk/etkinlikler.html).
@@ -180,7 +185,7 @@ app/src/main/java/com/ekransizcocuk/
 ├── MainActivity.kt              # Compose girişi + ViewModel fabrikası
 ├── data/
 │   ├── Models.kt                # Domain, Mood, Material, Context, AgeGroup, Activity, LogEntry, UserState
-│   ├── ActivityCatalog.kt       # 59 yerleşik etkinlik
+│   ├── ActivityCatalog.kt       # 100 yerleşik etkinlik
 │   ├── ActivityRegistry.kt      # yerleşik + dış katalog birleştirme (override/hide)
 │   ├── DefaultCatalogSources.kt # gömülü katalog adresleri (birincil + CDN yedeği)
 │   ├── CatalogImport.kt         # JSON/CSV ayrıştırma, doğrulama, şablon üretimi
@@ -267,7 +272,7 @@ Uzak kapak ve adım görselleri indirildikten sonra `cacheDir/covers` altında s
 internet yokken son görülen görseller açılmaya devam eder.
 
 ### Play Store hazırlığı
-Adaptive icon ve `roundIcon`, sürüm `4.17` / `versionCode 18`, isteğe bağlı
+Adaptive icon ve `roundIcon`, sürüm `4.21` / `versionCode 22`, isteğe bağlı
 `keystore.properties` tabanlı release imzası eklendi. Ayrıntılı kontrol listesi:
 **[docs/MAGAZA.md](docs/MAGAZA.md)** · gizlilik politikası:
 **[docs/GIZLILIK.md](docs/GIZLILIK.md)**.
@@ -533,3 +538,35 @@ hatası çıkıyordu. Artık tüm sürümler **kalıcı bir release anahtarıyla
 
 4.18 ve öncesi sürümler eski geçici anahtarla imzalı olduğu için **4.19'a geçişte bir kez**
 uygulamayı silip yeniden kurmak gerekir; sonraki güncellemeler uygulama içinden sorunsuz kurulur.
+
+---
+
+## 20. Değerlendirme geri bildirimlerinin uygulanması (4.21)
+
+Bağımsız değerlendirme raporundaki 23 madde uygulandı; ayrıntılı madde-madde yanıt
+**[docs/GERI_BILDIRIM_YANITI.md](docs/GERI_BILDIRIM_YANITI.md)** dosyasında.
+
+- **Etkinlik sayısı 100:** 41 yeni etkinlik eklendi (`y1`–`y41`). Bunlar arasında
+  istenen **Şekil Hafıza Kartları** (4-5 ve 6 yaş) ile baba-çocuk etkinlikleri
+  (**Babayla Tamir Atölyesi**, **Baba ile Uçak Oyunu**, **Baba ile Yön ve Harita
+  Oyunu**, **Babayla Sandviç Ustası**, **Baba ile Otopark Gözlemi**) ve 6-12 ay için
+  aynasız **Yüz Yüze Beden Parçaları** var.
+- **Duygu dili:** “Ruh hali” başlıkları **“Duygu ve Ruh Hali”** oldu. Bir duygu
+  seçilince çıkan kart artık **Duygu rehberi**: önce duyguyu kabul etme, etiketleme ve
+  anladığını ifade etme (sözel ve sözel olmayan) adımlarını, ardından oyun önerisini
+  verir. Öfke için rapor örneğindeki metin kullanıldı.
+- **Güvenlik uyarıları:** kâğıt bant artık “ip boyna dolanır” uyarısı üretmiyor;
+  kendine özel zemin/cilt uyarısı var. Mandal + bakliyat etkinliğinde tek uyarı
+  gösteriliyor.
+- **İçerik düzeltmeleri:** 1, 2, 8, 9, 10, 14, 19, 27, 28, 30, 31, 34, 40, 43, 46, 47,
+  49, 51, 56, 58 numaralı maddelerde başlık, adım, ipucu, yaş aralığı ve malzeme
+  güncellemeleri. Makarna için yeni `MAKARNA` malzemesi eklendi; `BLOK` etiketi
+  “Bloklar / boş kutular” oldu; 58 numaralı etkinlik 18 ile benzerliği kaldırılarak
+  “Çamaşır Sepeti Sıralama” olarak yeniden yazıldı.
+- **Dokümanlar:** `docs/ETKINLIKLER.md` ve `docs/etkinlikler.html` 100 etkinlikle
+  yeniden üretildi.
+- **Açık madde — “Ekran Yerine Sen” filmi:** Video, depo dışındaki bir üretim
+  betiğiyle hazırlanan statik bir medya dosyasıdır; bu sürümde içeriği yeniden
+  kurgulanmadı. Rapordaki baba/anne temsili ve “çocuk kendi kendine sakinleşsin”
+  mesajına dair geri bildirim, videonun yeniden çekilmesi/kurgulanması gereken bir
+  sonraki adım olarak kayda geçti (`docs/GERI_BILDIRIM_YANITI.md`).

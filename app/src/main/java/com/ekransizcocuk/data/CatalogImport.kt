@@ -706,7 +706,7 @@ object CatalogImport {
         )
 
     private val MATERIAL_ALIASES = listOf(
-        "makarna" to Material.BAKLIYAT,
+        "makarna" to Material.MAKARNA,
         "pirinc" to Material.BAKLIYAT,
         "mercimek" to Material.BAKLIYAT,
         "surahi" to Material.KAVANOZ,
