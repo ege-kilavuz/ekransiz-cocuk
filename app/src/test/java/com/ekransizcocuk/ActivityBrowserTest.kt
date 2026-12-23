@@ -49,8 +49,8 @@ class ActivityBrowserTest {
 
     @Test
     fun `tum etkinlikler ekrani katalogun tamamini listeler`() {
-        assertEquals(101, ActivityBrowser.filter(all).size)
-        assertEquals(101, all.size)
+        assertEquals(59, ActivityBrowser.filter(all).size)
+        assertEquals(59, all.size)
     }
 
     @Test
@@ -60,7 +60,7 @@ class ActivityBrowserTest {
         assertEquals(games.size + daily.size, all.size)
         assertTrue(games.all { it.context == null })
         assertTrue(daily.all { it.context != null })
-        assertTrue(daily.size >= 20)
+        assertTrue(daily.size >= 16)
     }
 
     @Test

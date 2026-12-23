@@ -8,7 +8,7 @@ listeyi (web sürümü sırası) esas alır.
 
 | Geri bildirim | Yapılan |
 |---|---|
-| Etkinlik sayısı 59; 100’e çıkarılması önerisi | **101 etkinliğe** çıkarıldı (41 yeni `y1`–`y41` + görsellerle `y42`). |
+| Etkinlik sayısı 59; 100’e çıkarılması önerisi | 42 yeni etkinlik yazıldı (`y1`–`y41` + `y42`). Görseli olmayan 42’si (`y1`–`y41` + `n1`) 4.23’te uygulamadan çıkarılıp **`docs/YAKINDA_CIKACAK_ETKINLIKLER.md`** not defterine taşındı; uygulamada görselli 59 etkinlik kaldı. |
 | Basit şekillerle hafıza oyunu (4-5, 6 yaş) | **Şekil Hafıza Kartları** (`y1`) eklendi; 4-5 ve 6 yaş. |
 | Baba-çocuk oyunu örneği (tamir) | **Babayla Tamir Atölyesi** (`y2`, 4-5 ve 6 yaş) başta olmak üzere 5 baba odaklı etkinlik eklendi: **Baba ile Uçak Oyunu** (`y4`), **Baba ile Yön ve Harita Oyunu** (`y30`), **Babayla Sandviç Ustası** (`y31`), **Baba ile Otopark Gözlemi** (`y32`). |
 | İçeriklerin daha çok anne-çocuk ikilisine hitap etmesi | Yeni etkinliklerde “baba” açıkça özne yapıldı; mevcut etkinliklerde ebeveyn dili nötr (“ebeveyn” / “baba ya da anne”) kullanılıyor. |

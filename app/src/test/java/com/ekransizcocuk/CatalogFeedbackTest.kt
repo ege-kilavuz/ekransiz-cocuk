@@ -7,6 +7,7 @@ import com.ekransizcocuk.data.SafetyWarnings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -21,15 +22,15 @@ class CatalogFeedbackTest {
     private fun byId(id: String) = Catalog.find(id)
 
     @Test
-    fun `katalogda 101 etkinlik var ve kimlikler benzersiz`() {
-        assertEquals(101, all.size)
-        assertEquals(101, all.map { it.id }.toSet().size)
-        assertEquals(101, all.map { it.title }.toSet().size)
+    fun `katalogda 59 etkinlik var ve kimlikler benzersiz`() {
+        assertEquals(59, all.size)
+        assertEquals(59, all.map { it.id }.toSet().size)
+        assertEquals(59, all.map { it.title }.toSet().size)
     }
 
     @Test
     fun `bant kullanan etkinliklerde ip uyarisi cikmaz`() {
-        val tapeOnly = listOf(byId("a7")!!, byId("a14")!!, byId("b7")!!, byId("y19")!!, byId("y29")!!)
+        val tapeOnly = listOf(byId("a7")!!, byId("a11")!!, byId("a14")!!, byId("b7")!!)
         tapeOnly.forEach { activity ->
             assertTrue(activity.id, Material.BANT in activity.materials)
             val warnings = SafetyWarnings.forActivity(activity, activity.ages.first())
@@ -82,10 +83,7 @@ class CatalogFeedbackTest {
     @Test
     fun `bebek oyunlari sekiz on ayi da kapsar`() {
         assertTrue(byId("a1")!!.steps.any { it.contains("8-10") })
-        // Yüz yüze beden parçaları 6-12 ay için aynasız bir seçenek sunar.
-        val y3 = byId("y3")!!
-        assertTrue(0 in y3.ages)
-        assertTrue(y3.materials.isEmpty())
+        assertTrue(byId("a2")!!.steps.any { it.contains("emeklemesini") })
     }
 
     @Test
@@ -127,8 +125,7 @@ class CatalogFeedbackTest {
     }
 
     @Test
-    fun `n1 cumlesi duzgun ve n2 kopuk cubugu aciklandi`() {
-        assertTrue(byId("n1")!!.steps[0].startsWith("İki yetişkin"))
+    fun `n2 kopuk cubugu adimda aciklanir`() {
         assertTrue(byId("n2")!!.steps[0].contains("çubuk") || byId("n2")!!.steps[0].contains("pipet"))
     }
 
@@ -173,22 +170,20 @@ class CatalogFeedbackTest {
     }
 
     @Test
-    fun `geri bildirimde istenen yeni etkinlikler katalogda var`() {
-        // Basit sekilli hafiza oyunu: 4-5 ve 6 yaş
-        val memory = byId("y1")
-        assertNotNull(memory)
-        assertTrue(memory!!.ages.containsAll(listOf(3, 4)))
-        assertTrue(memory.title.contains("Hafıza"))
-
-        // Baba-çocuk tamir oyunu: 4-5 ve 6 yaş
-        val repair = byId("y2")
-        assertNotNull(repair)
-        assertTrue(repair!!.ages.containsAll(listOf(3, 4)))
-        assertTrue(repair.title.contains("Baba"))
-
-        // Baba ile başka oyunlar da var
-        assertTrue(all.count { it.title.contains("Baba") } >= 3)
-        assertTrue(all.count { it.title.contains("Babayla") } >= 2)
+    fun `gorseli olmayan etkinlikler katalogdan cikarildi ve not defterinde`() {
+        // 42 etkinlik (n1 + y1-y41) görselleri hazırlanana kadar uygulamada yok.
+        assertNull(byId("y1"))
+        assertNull(byId("y2"))
+        assertNull(byId("n1"))
+        val doc = listOf(
+            java.io.File("docs/YAKINDA_CIKACAK_ETKINLIKLER.md"),
+            java.io.File("../docs/YAKINDA_CIKACAK_ETKINLIKLER.md")
+        ).firstOrNull { it.exists() }
+        assertNotNull(doc)
+        val text = doc!!.readText()
+        assertTrue(text.contains("Şekil Hafıza Kartları"))
+        assertTrue(text.contains("Babayla Tamir Atölyesi"))
+        assertTrue(text.contains("Kucakta Salınım ve Ninni"))
     }
 
     @Test
