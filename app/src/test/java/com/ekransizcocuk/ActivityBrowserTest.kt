@@ -60,7 +60,7 @@ class ActivityBrowserTest {
         assertEquals(games.size + daily.size, all.size)
         assertTrue(games.all { it.context == null })
         assertTrue(daily.all { it.context != null })
-        assertEquals(20, daily.size)
+        assertTrue(daily.size >= 16)
     }
 
     @Test

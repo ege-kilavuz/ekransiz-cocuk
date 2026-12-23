@@ -81,7 +81,7 @@ class CatalogImportTest {
         assertEquals(Domain.MOTOR, activity.domain)
         assertEquals(listOf(1), activity.ages)
         assertEquals(listOf(Mood.HIRCIN), activity.moods)
-        assertTrue(activity.materials.contains(Material.BAKLIYAT))
+        assertTrue(activity.materials.contains(Material.MAKARNA))
         assertTrue(activity.materials.contains(Material.KASIK))
     }
 

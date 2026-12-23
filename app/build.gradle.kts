@@ -1,4 +1,4 @@
-import java.util.Properties
+﻿import java.util.Properties
 
 plugins {
     id("com.android.application")
@@ -6,8 +6,8 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-// Release imzası yalnızca keystore.properties varsa etkinleşir. Dosya .gitignore'da;
-// örnek yapılandırma keystore.properties.example içinde.
+// Release imzasÄ± yalnÄ±zca keystore.properties varsa etkinleÅŸir. Dosya .gitignore'da;
+// Ã¶rnek yapÄ±landÄ±rma keystore.properties.example iÃ§inde.
 val keystorePropertiesFile = rootProject.file("keystore.properties")
 val keystoreProperties = Properties().apply {
     if (keystorePropertiesFile.exists()) {
@@ -23,8 +23,8 @@ android {
         applicationId = "com.ekransizcocuk"
         minSdk = 24
         targetSdk = 35
-        versionCode = 21
-        versionName = "4.20"
+        versionCode = 24
+        versionName = "4.23"
     }
 
     signingConfigs {
@@ -34,8 +34,8 @@ android {
                 storePassword = keystoreProperties.getProperty("storePassword")
                 keyAlias = keystoreProperties.getProperty("keyAlias")
                 keyPassword = keystoreProperties.getProperty("keyPassword")
-                // Eski cihaz ve üçüncü parti dosya yöneticileri için JAR imzası da
-                // üretilir. v1+v2+v3 birlikte en geniş kurulum uyumluluğunu verir.
+                // Eski cihaz ve Ã¼Ã§Ã¼ncÃ¼ parti dosya yÃ¶neticileri iÃ§in JAR imzasÄ± da
+                // Ã¼retilir. v1+v2+v3 birlikte en geniÅŸ kurulum uyumluluÄŸunu verir.
                 enableV1Signing = true
                 enableV2Signing = true
                 enableV3Signing = true
@@ -60,7 +60,7 @@ android {
 
     buildFeatures {
         compose = true
-        // Uygulama içi güncelleme: BuildConfig.VERSION_NAME / VERSION_CODE
+        // Uygulama iÃ§i gÃ¼ncelleme: BuildConfig.VERSION_NAME / VERSION_CODE
         buildConfig = true
     }
 
@@ -96,7 +96,7 @@ dependencies {
 
     implementation("androidx.work:work-runtime-ktx:2.10.0")
 
-    // Uygulama içi sessiz tanıtım videosu (res/raw). Media3 1.9.x, compileSdk 35 ile uyumlu.
+    // Uygulama iÃ§i sessiz tanÄ±tÄ±m videosu (res/raw). Media3 1.9.x, compileSdk 35 ile uyumlu.
     implementation("androidx.media3:media3-exoplayer:1.9.4")
     implementation("androidx.media3:media3-ui:1.9.4")
 

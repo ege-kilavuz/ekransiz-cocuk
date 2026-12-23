@@ -23,7 +23,16 @@ etkinliklerini ekleyebilir**, düzenleyebilir ve silebilir. Sürüm 4.16, kendi
 etkinliklerini **paylaşım koduyla** başka velilerle paylaşmayı ve gelen kodu
 içe aktarmayı ekler. Sürüm 4.17, uygulama içine çevrimdışı **“Tüm Etkinlikler”**
 ekranını ekler: tüm etkinlikler, malzemeleri, adımları, ipuçları ve güvenlik
-uyarılarıyla tek listede aranıp filtrelenir.
+uyarılarıyla tek listede aranıp filtrelenir. Sürüm 4.18 uygulama içi **otomatik
+güncelleme** getirdi; 4.19–4.20 kalıcı imza anahtarı ve CI iyileştirmeleriyle
+geldi. Sürüm 4.21, değerlendirme geri
+bildirimlerini uygular: duygu filtresi “Duygu ve Ruh Hali” olarak kabul temelli bir
+duygu rehberliğiyle yenilenir; bant/ip uyarıları, adımlar ve malzemeler düzeltilir.
+Sürüm 4.22, yerleşik etkinliklerin tamamına (6-12 ay, 13-24 ay, 2-3 yaş, 4-5 yaş,
+5-6 yaş) **cihaza gömülü adım adım görseller** ekler: kart kapağı, detay başlığı ve
+“Aşama aşama” bölümünde çevrimdışı görünür. Sürüm 4.23, görseli olmayan 42 etkinliği
+(41 yeni oyun + `n1`) uygulamadan çıkarıp **`docs/YAKINDA_CIKACAK_ETKINLIKLER.md`**
+not defterine taşır; uygulamada 59 etkinliğin tamamı görselli olarak kalır.
 
 > KVKK anonim mod: isim, fotoğraf, konum veya hesap istenmez. Tüm veriler yalnızca
 > cihazdaki `SharedPreferences` alanında tutulur, sunucuya hiçbir şey gönderilmez.
@@ -136,6 +145,8 @@ Yerleşik 59 etkinliğin tamamının açıklaması, malzemeleri, adımları ve g
 tek dosyada: **[docs/ETKINLIKLER.md](docs/ETKINLIKLER.md)**. Aynı içeriğin arama ve
 filtreli HTML sürümü: **[docs/etkinlikler.html](docs/etkinlikler.html)**
 (çevrimiçi: https://omurdinez.github.io/ekransiz-cocuk/etkinlikler.html).
+Görseli olmadığı için uygulamadan çıkarılan 42 etkinlik ise
+**[docs/YAKINDA_CIKACAK_ETKINLIKLER.md](docs/YAKINDA_CIKACAK_ETKINLIKLER.md)** not defterinde.
 
 ---
 
@@ -180,7 +191,7 @@ app/src/main/java/com/ekransizcocuk/
 ├── MainActivity.kt              # Compose girişi + ViewModel fabrikası
 ├── data/
 │   ├── Models.kt                # Domain, Mood, Material, Context, AgeGroup, Activity, LogEntry, UserState
-│   ├── ActivityCatalog.kt       # 59 yerleşik etkinlik
+│   ├── ActivityCatalog.kt       # 59 yerleşik etkinlik (tamamı görselli)
 │   ├── ActivityRegistry.kt      # yerleşik + dış katalog birleştirme (override/hide)
 │   ├── DefaultCatalogSources.kt # gömülü katalog adresleri (birincil + CDN yedeği)
 │   ├── CatalogImport.kt         # JSON/CSV ayrıştırma, doğrulama, şablon üretimi
@@ -267,7 +278,7 @@ Uzak kapak ve adım görselleri indirildikten sonra `cacheDir/covers` altında s
 internet yokken son görülen görseller açılmaya devam eder.
 
 ### Play Store hazırlığı
-Adaptive icon ve `roundIcon`, sürüm `4.17` / `versionCode 18`, isteğe bağlı
+Adaptive icon ve `roundIcon`, sürüm `4.23` / `versionCode 24`, isteğe bağlı
 `keystore.properties` tabanlı release imzası eklendi. Ayrıntılı kontrol listesi:
 **[docs/MAGAZA.md](docs/MAGAZA.md)** · gizlilik politikası:
 **[docs/GIZLILIK.md](docs/GIZLILIK.md)**.
@@ -533,3 +544,83 @@ hatası çıkıyordu. Artık tüm sürümler **kalıcı bir release anahtarıyla
 
 4.18 ve öncesi sürümler eski geçici anahtarla imzalı olduğu için **4.19'a geçişte bir kez**
 uygulamayı silip yeniden kurmak gerekir; sonraki güncellemeler uygulama içinden sorunsuz kurulur.
+
+---
+
+## 20. Değerlendirme geri bildirimlerinin uygulanması (4.21)
+
+Bağımsız değerlendirme raporundaki 23 madde uygulandı; ayrıntılı madde-madde yanıt
+**[docs/GERI_BILDIRIM_YANITI.md](docs/GERI_BILDIRIM_YANITI.md)** dosyasında.
+
+- **Geri bildirimle 42 yeni etkinlik yazıldı:** 41 yeni oyun (`y1`–`y41`) ve `y42`
+  **Battaniyede Oyuncak Ayı**. Görselleri olmayan 42 etkinlik (41 yeni oyun + `n1`)
+  4.23’te **`docs/YAKINDA_CIKACAK_ETKINLIKLER.md`** not defterine taşındı; görseliyle
+  birlikte eklenen `y42` katalogda kaldı. Not defterindekiler: **Şekil Hafıza Kartları**
+  (4-5 ve 6 yaş), baba-çocuk oyunları (**Babayla Tamir Atölyesi**, **Baba ile Uçak
+  Oyunu**, **Baba ile Yön ve Harita Oyunu**, **Babayla Sandviç Ustası**, **Baba ile
+  Otopark Gözlemi**) ve 6-12 ay için aynasız **Yüz Yüze Beden Parçaları**.
+- **Duygu dili:** “Ruh hali” başlıkları **“Duygu ve Ruh Hali”** oldu. Bir duygu
+  seçilince çıkan kart artık **Duygu rehberi**: önce duyguyu kabul etme, etiketleme ve
+  anladığını ifade etme (sözel ve sözel olmayan) adımlarını, ardından oyun önerisini
+  verir. Öfke için rapor örneğindeki metin kullanıldı.
+- **Güvenlik uyarıları:** kâğıt bant artık “ip boyna dolanır” uyarısı üretmiyor;
+  kendine özel zemin/cilt uyarısı var. Mandal + bakliyat etkinliğinde tek uyarı
+  gösteriliyor.
+- **İçerik düzeltmeleri:** 1, 2, 8, 9, 10, 14, 19, 27, 28, 30, 31, 34, 40, 43, 46, 47,
+  49, 51, 56, 58 numaralı maddelerde başlık, adım, ipucu, yaş aralığı ve malzeme
+  güncellemeleri. Makarna için yeni `MAKARNA` malzemesi eklendi; `BLOK` etiketi
+  “Bloklar / boş kutular” oldu; 58 numaralı etkinlik 18 ile benzerliği kaldırılarak
+  “Çamaşır Sepeti Sıralama” olarak yeniden yazıldı.
+- **Dokümanlar:** `docs/ETKINLIKLER.md` ve `docs/etkinlikler.html` 59 katalog etkinliğiyle
+  yeniden üretildi; çıkarılan 42 etkinlik `docs/YAKINDA_CIKACAK_ETKINLIKLER.md` dosyasında.
+- **Açık madde — “Ekran Yerine Sen” filmi:** Video, depo dışındaki bir üretim
+  betiğiyle hazırlanan statik bir medya dosyasıdır; bu sürümde içeriği yeniden
+  kurgulanmadı. Rapordaki baba/anne temsili ve “çocuk kendi kendine sakinleşsin”
+  mesajına dair geri bildirim, videonun yeniden çekilmesi/kurgulanması gereken bir
+  sonraki adım olarak kayda geçti (`docs/GERI_BILDIRIM_YANITI.md`).
+
+---
+
+## 21. Gömülü etkinlik görselleri (4.22) ve görselsizlerin ayrılması (4.23)
+
+Yerleşik **59 etkinliğin tamamına** hazırlanan adım adım görseller (900×1350 WebP)
+APK içine gömüldü (`res/drawable-nodpi/ec_*.webp`). Eşleme `ActivityImages.kt`
+içindeki `storyboards` haritasındadır; internet, izin veya indirme gerekmez.
+
+Görseller üç yerde görünür:
+
+- **Kart kapağı:** `ActivityCover` cihazdan eklenen fotoğraf ve uzak `imageUrl`
+  yoksa gömülü görseli kullanır.
+- **Detay başlığı:** `ActivityHero` gömülü görseli gösterir.
+- **“Aşama aşama görsel”:** `ActivitySteps` görseli kırpmadan gösterir.
+
+Görseller 4 panelli şeritlere ek olarak 3 adımlı infografik sayfası biçimindedir;
+altyazıda etkinlik adı, yaş grubu, kazanım ve ebeveyn ipucu yer alır.
+
+- **6-12 ay (17):** a1, a2, a3, b1, b2, b3, b4, d1, d3, d5, d7, d9, d11, d13, d15,
+  n6, y42
+- **13-24 ay (8):** a4, a5, a6, b5, b6, n2, n7, n14
+- **2-3 yaş (21):** a7, a8, a9, b7, b8, b9, d2, d4, d6, d8, d10, d12, d14, d16, n3,
+  n5, n8, n9, n11, n12, n13
+- **4-5 yaş (8):** a10, a11, a12, b10, b11, b12, n4, n10
+- **5-6 yaş (5):** a13, a14, b13, b14, b15
+
+Görsellerle uyum için bazı etkinlikler güncellendi:
+
+- **n4** → “İpe Halka Dizme” (kısa bağ + büyük oyuncak halkalar; yeni `HALKA` malzemesi)
+- **a10** → “Renkli Mandal ve Kart Ayıklama” (kartondan kesilen büyük şekiller + büyük
+  mandal; küçük parça riski kalktı)
+- **a11, a12, b10, b11, b12, n10** adım/ipuçları görsellerle hizalandı
+- **a14** adımı görseldeki “yolu yürüsün, sonra durup ezberden tarif etsin” biçimine
+  getirildi
+
+### Yakında çıkacak etkinlikler (4.23)
+
+Görseli olmayan 42 etkinlik uygulamadan çıkarıldı; silinmedi, not defterinde saklanıyor:
+
+- **Dosya:** **[docs/YAKINDA_CIKACAK_ETKINLIKLER.md](docs/YAKINDA_CIKACAK_ETKINLIKLER.md)**
+- **İçerik:** 42 etkinlik (`y1`–`y41` + `n1`) — hızlı bakış tablosu, ayrıntılı açıklamalar
+  ve geri eklemek için kopyalanabilir `Activity(...)` Kotlin blokları.
+- **Uygulamada kalan:** 59 etkinlik; hepsinin gömülü görseli var.
+- Görselleri hazırlanınca ilgili blok katalogdaki listeye geri kopyalanır, `ActivityImages.kt`
+  eşlemesi eklenir ve testlerdeki etkinlik sayısı güncellenir.

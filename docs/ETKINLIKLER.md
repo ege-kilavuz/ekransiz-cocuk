@@ -8,7 +8,7 @@ adım adım nasıl oynanacağını ve ebeveyne ipucunu anlatır.
 - **Yaş/ruh haline göre oynanan etkinlikler:** 39
 - **Günlük hayat kurtarıcıları (mutfak, ev işi, yol, yorgunluk):** 20
 - **Kaynak:** `app/src/main/java/com/ekransizcocuk/data/ActivityCatalog.kt`
-- **Sürüm:** 4.15 · Bu dosya katalogdan otomatik üretilmiştir; etkinlik eklendikçe yenilenmelidir.
+- **Sürüm:** 4.23 · Bu dosya katalogdan otomatik üretilmiştir; etkinlik eklendikçe yenilenmelidir.
 
 > Uygulamada ayrıca bulut kataloğundan gelen dış etkinlikler ve ebeveynin kendi eklediği 
 > etkinlikler de görünebilir. Bu dosya yalnızca uygulamayla birlikte gelen yerleşik katalogu kapsar.
@@ -26,9 +26,9 @@ adım adım nasıl oynanacağını ve ebeveyne ipucunu anlatır.
 | 5 | Su Dolu Kasede Yüzen Kapak Avı | 13-24 Ay, 2-3 Yaş | Motor ve duyusal | Su / sünger, Plastik kap / kase, Tahta kaşık |
 | 6 | Yastık Dağı Tırmanışı | 13-24 Ay | Motor ve duyusal | Yastık / minder |
 | 7 | Kağıt Banttan Çizgi Köprüde Yürüme | 2-3 Yaş | Motor ve duyusal | Kâğıt bant, Yastık / minder |
-| 8 | Köpüklü Su Dağıtma Oyunu | 2-3 Yaş | Motor ve duyusal | Su / sünger, Plastik kap / kase |
+| 8 | Süngerle Su Sıkma Oyunu | 2-3 Yaş | Motor ve duyusal | Su / sünger, Plastik kap / kase |
 | 9 | Mimik Tahmin Oyunu | 2-3 Yaş, 4-5 Yaş | Dil ve ortak dikkat | Ayna |
-| 10 | Renkli Mandal ve Bakliyat Ayıklama | 4-5 Yaş | Motor ve duyusal | Mandal, Nohut / fasulye |
+| 10 | Renkli Mandal ve Kart Ayıklama | 4-5 Yaş | Motor ve duyusal | Mandal, Kâğıt / boya kalemi |
 | 11 | Yastık Engel Parkuru | 4-5 Yaş | Bilişsel | Yastık / minder, Kâğıt bant |
 | 12 | Duygu Kavanozu | 4-5 Yaş | Dil ve ortak dikkat | Boş kavanoz, Kâğıt / boya kalemi |
 | 13 | Duygu Kartları ve Hikâye Tamamlama | 6 Yaş | Dil ve ortak dikkat | Kâğıt / boya kalemi |
@@ -37,27 +37,27 @@ adım adım nasıl oynanacağını ve ebeveyne ipucunu anlatır.
 | 16 | Tülbent Altında Saklambaç | 6-12 Ay, 13-24 Ay | Bilişsel | Malzeme gerekmez |
 | 17 | Kaba At-Boşalt Oyunu | 6-12 Ay, 13-24 Ay | Motor ve duyusal | Plastik kap / kase |
 | 18 | Ilık Su Sünger Masajı | 6-12 Ay, 13-24 Ay | Motor ve duyusal | Su / sünger |
-| 19 | Hayvan Sesi Yürüyüşü | 13-24 Ay | Dil ve ortak dikkat | Malzeme gerekmez |
+| 19 | Hayvan Sesi Yürüyüşü | 13-24 Ay, 2-3 Yaş, 4-5 Yaş, 6 Yaş | Dil ve ortak dikkat | Malzeme gerekmez |
 | 20 | Ayna Başında Beden Parçaları | 13-24 Ay, 2-3 Yaş | Dil ve ortak dikkat | Ayna |
 | 21 | Bant Şekillerinde Zıplama | 2-3 Yaş | Bilişsel | Kâğıt bant |
-| 22 | Karalama ile Duygu Boşaltma | 2-3 Yaş, 4-5 Yaş | Dil ve ortak dikkat | Kâğıt / boya kalemi |
-| 23 | Kavanoz Kapağı Çevirme Atölyesi | 2-3 Yaş | Motor ve duyusal | Boş kavanoz, Plastik kap / kase |
-| 24 | Minder Adaları Atlayışı | 4-5 Yaş | Motor ve duyusal | Kâğıt bant, Yastık / minder |
+| 22 | Karalama ile Duygu Boşaltma | 2-3 Yaş, 4-5 Yaş, 6 Yaş | Dil ve ortak dikkat | Kâğıt / boya kalemi |
+| 23 | Kavanoz Kapağı Çevirme Atölyesi | 2-3 Yaş, 4-5 Yaş, 6 Yaş | Motor ve duyusal | Boş kavanoz, Plastik kap / kase |
+| 24 | Minder Adaları Atlayışı | 4-5 Yaş | Motor ve duyusal | Yastık / minder |
 | 25 | Yüzer mi Batar mı Deneyi | 4-5 Yaş | Bilişsel | Su / sünger, Plastik kap / kase, Tahta kaşık |
 | 26 | Gizli Resim Bulmaca | 4-5 Yaş, 6 Yaş | Bilişsel | Kâğıt / boya kalemi |
 | 27 | Kasede Girdap Deneyi | 6 Yaş | Bilişsel | Su / sünger, Plastik kap / kase, Tahta kaşık |
 | 28 | Mimik Pandomimi | 6 Yaş | Dil ve ortak dikkat | Malzeme gerekmez |
 | 29 | Mandalla Resim Çerçevesi | 6 Yaş | Motor ve duyusal | Mandal, Kâğıt / boya kalemi |
-| 30 | Battaniye Salıncağında Sallanma | 6-12 Ay, 13-24 Ay | Motor ve duyusal | Battaniye / çarşaf |
-| 31 | Sabun Köpüğü Yakalama | 13-24 Ay, 2-3 Yaş | Motor ve duyusal | Sabun köpüğü |
-| 32 | El Feneriyle Gölge Avı | 2-3 Yaş, 4-5 Yaş | Bilişsel | El feneri |
-| 33 | İpe Boncuk Dizme | 4-5 Yaş, 6 Yaş | Motor ve duyusal | İp / kurdele, Nohut / fasulye |
-| 34 | Yumuşak Topla Duvara Atma | 2-3 Yaş, 4-5 Yaş, 6 Yaş | Motor ve duyusal | Yumuşak top |
-| 35 | Blok Kulesi ve Yıkma Oyunu | 6-12 Ay, 13-24 Ay | Bilişsel | Yumuşak bloklar |
-| 36 | Tülbentle Rüzgâr Dansı | 13-24 Ay, 2-3 Yaş | Motor ve duyusal | Tülbent / eşarp |
-| 37 | Yastık Üstünde Denge ve Taklit | 2-3 Yaş, 4-5 Yaş | Motor ve duyusal | Yastık / minder |
-| 38 | Duygu Maskesi Atölyesi | 4-5 Yaş, 6 Yaş | Dil ve ortak dikkat | Kâğıt / boya kalemi |
-| 39 | Buz Küpü ile Renk Avı | 2-3 Yaş, 4-5 Yaş | Motor ve duyusal | Su / sünger, Plastik kap / kase |
+| 30 | Sabun Köpüğü Yakalama | 13-24 Ay, 2-3 Yaş | Motor ve duyusal | Sabun köpüğü |
+| 31 | El Feneriyle Gölge Avı | 2-3 Yaş, 4-5 Yaş | Bilişsel | El feneri |
+| 32 | İpe Halka Dizme | 4-5 Yaş, 6 Yaş | Motor ve duyusal | İp / kurdele, Büyük oyuncak halkalar |
+| 33 | Yumuşak Topla Duvara Atma | 2-3 Yaş, 4-5 Yaş, 6 Yaş | Motor ve duyusal | Yumuşak top |
+| 34 | Blok Kulesi ve Yıkma Oyunu | 6-12 Ay, 13-24 Ay | Bilişsel | Bloklar / boş kutular |
+| 35 | Tülbentle Rüzgâr Dansı | 13-24 Ay, 2-3 Yaş | Motor ve duyusal | Tülbent / eşarp |
+| 36 | Yastık Üstünde Denge ve Taklit | 2-3 Yaş, 4-5 Yaş | Motor ve duyusal | Yastık / minder |
+| 37 | Duygu Maskesi Atölyesi | 4-5 Yaş, 6 Yaş | Dil ve ortak dikkat | Kâğıt / boya kalemi |
+| 38 | Buz Küpü ile Renk Avı | 2-3 Yaş, 4-5 Yaş | Motor ve duyusal | Su / sünger, Plastik kap / kase |
+| 39 | Battaniyede Oyuncak Ayı | 6-12 Ay, 13-24 Ay | Motor ve duyusal | Battaniye / çarşaf |
 
 ## Hızlı bakış: günlük hayat kurtarıcıları
 
@@ -81,32 +81,32 @@ adım adım nasıl oynanacağını ve ebeveyne ipucunu anlatır.
 | 16 | Gözü Kapalı Ses Dedektifi | 🛋 Çok yorgunken | 2-3 Yaş, 4-5 Yaş, 6 Yaş | Malzeme gerekmez |
 | 17 | Doğa Hazinesi Toplama | 🚗 Yolculukta / misafirlikte | 2-3 Yaş, 4-5 Yaş, 6 Yaş | Yaprak / taş |
 | 18 | Mutfakta Ritim Orkestrası | 🍳 Yemek hazırlarken | 2-3 Yaş, 4-5 Yaş, 6 Yaş | Plastik kap / kase, Tahta kaşık |
-| 19 | Çamaşır Sepeti Eşleştirme | 🧹 Ev işi yaparken | 2-3 Yaş, 4-5 Yaş, 6 Yaş | Malzeme gerekmez |
+| 19 | Çamaşır Sepeti Sıralama | 🧹 Ev işi yaparken | 2-3 Yaş, 4-5 Yaş, 6 Yaş | Malzeme gerekmez |
 | 20 | Sırt Üstü Hikâye Yolculuğu | 🛋 Çok yorgunken | 13-24 Ay, 2-3 Yaş, 4-5 Yaş | Malzeme gerekmez |
 
 ---
 
 ## Malzeme dizini: hangi malzeme hangi etkinliklerde?
 
-- **🥣 Plastik kap / kase:** Kaşıkla Ritim Sohbeti; Süngerle Kaptan Kaba Su Aktarma; Su Dolu Kasede Yüzen Kapak Avı; Köpüklü Su Dağıtma Oyunu; Tencere-Kapak Eşleştirme ve Ritim; Kaba At-Boşalt Oyunu; Kavanoz Kapağı Çevirme Atölyesi; Yüzer mi Batar mı Deneyi; Kasede Girdap Deneyi; Sepete Atma Oyunu; Buz Küpü ile Renk Avı; Mutfakta Ritim Orkestrası
-- **💧 Su / sünger:** Süngerle Kaptan Kaba Su Aktarma; Su Dolu Kasede Yüzen Kapak Avı; Köpüklü Su Dağıtma Oyunu; Ilık Su Sünger Masajı; Yüzer mi Batar mı Deneyi; Kasede Girdap Deneyi; Buz Küpü ile Renk Avı
-- **📏 Kâğıt bant:** Kağıt Banttan Çizgi Köprüde Yürüme; Yastık Engel Parkuru; Bant Labirenti ve Hafıza Yolu; Bant Şekillerinde Zıplama; Minder Adaları Atlayışı
+- **🥣 Plastik kap / kase:** Kaşıkla Ritim Sohbeti; Süngerle Kaptan Kaba Su Aktarma; Su Dolu Kasede Yüzen Kapak Avı; Süngerle Su Sıkma Oyunu; Tencere-Kapak Eşleştirme ve Ritim; Kaba At-Boşalt Oyunu; Kavanoz Kapağı Çevirme Atölyesi; Yüzer mi Batar mı Deneyi; Kasede Girdap Deneyi; Sepete Atma Oyunu; Buz Küpü ile Renk Avı; Mutfakta Ritim Orkestrası
+- **💧 Su / sünger:** Süngerle Kaptan Kaba Su Aktarma; Su Dolu Kasede Yüzen Kapak Avı; Süngerle Su Sıkma Oyunu; Ilık Su Sünger Masajı; Yüzer mi Batar mı Deneyi; Kasede Girdap Deneyi; Buz Küpü ile Renk Avı
+- **📏 Kâğıt bant:** Kağıt Banttan Çizgi Köprüde Yürüme; Yastık Engel Parkuru; Bant Labirenti ve Hafıza Yolu; Bant Şekillerinde Zıplama
 - **🥄 Tahta kaşık:** Kaşıkla Ritim Sohbeti; Su Dolu Kasede Yüzen Kapak Avı; Tencere-Kapak Eşleştirme ve Ritim; Yüzer mi Batar mı Deneyi; Kasede Girdap Deneyi; Mutfakta Ritim Orkestrası
-- **📎 Mandal:** Renkli Mandal ve Bakliyat Ayıklama; Mandalla Resim Çerçevesi
+- **📎 Mandal:** Renkli Mandal ve Kart Ayıklama; Mandalla Resim Çerçevesi
 - **🪞 Ayna:** Ayna Karşısında Mimik ve Ce-ee; Mimik Tahmin Oyunu; Ayna Başında Beden Parçaları
 - **🫙 Boş kavanoz:** Duygu Kavanozu; Kavanoz Kapağı Çevirme Atölyesi
 - **🛋️ Yastık / minder:** Minder Üstünde Karın Üstü Keşif; Yastık Dağı Tırmanışı; Kağıt Banttan Çizgi Köprüde Yürüme; Yastık Engel Parkuru; Yastık Kalesi ve Hikâye Zinciri; Minder Adaları Atlayışı; Yastık Üstünde Denge ve Taklit
-- **🫘 Nohut / fasulye:** Renkli Mandal ve Bakliyat Ayıklama; İpe Boncuk Dizme
-- **🖍️ Kâğıt / boya kalemi:** Duygu Kavanozu; Duygu Kartları ve Hikâye Tamamlama; Karalama ile Duygu Boşaltma; Gizli Resim Bulmaca; Mandalla Resim Çerçevesi; Duygu Maskesi Atölyesi
-- **🛏️ Battaniye / çarşaf:** Battaniye Salıncağında Sallanma
+- **🖍️ Kâğıt / boya kalemi:** Renkli Mandal ve Kart Ayıklama; Duygu Kavanozu; Duygu Kartları ve Hikâye Tamamlama; Karalama ile Duygu Boşaltma; Gizli Resim Bulmaca; Mandalla Resim Çerçevesi; Duygu Maskesi Atölyesi
+- **🛏️ Battaniye / çarşaf:** Battaniyede Oyuncak Ayı
 - **🧣 Tülbent / eşarp:** Tülbentle Rüzgâr Dansı
 - **🫧 Sabun köpüğü:** Sabun Köpüğü Yakalama
-- **🧵 İp / kurdele:** İpe Boncuk Dizme
+- **🧵 İp / kurdele:** İpe Halka Dizme
 - **⚽ Yumuşak top:** Yumuşak Topla Duvara Atma
-- **🧱 Yumuşak bloklar:** Blok Kulesi ve Yıkma Oyunu
+- **🧱 Bloklar / boş kutular:** Blok Kulesi ve Yıkma Oyunu
 - **🔦 El feneri:** El Feneriyle Gölge Avı
 - **🍂 Yaprak / taş:** Doğa Hazinesi Toplama
-- **Malzeme gerekmez:** Mutfak Dedektifi: Renk ve Doku; Toz Bezi Yardımcısı; Çorap Eşleştirme Yarışı; Parmak Şarkıları ve Yüz Oyunları; Pencereden Renk ve Sayı Avı; Yatarak Ayak Parmağı ve Gıdık Oyunu; Kucakta Salınım ve Ninni; Tülbent Altında Saklambaç; Hayvan Sesi Yürüyüşü; Mimik Pandomimi; Çekmeceden Kaşık Seçme; Hamur Yoğurma Yardımcısı; Çamaşır Sepeti Basketi; Kuş Sesi Taklit Yolculuğu; Ben Neyim? Tahmin Oyunu; Parmak Kuklası Hikâyesi; Gözü Kapalı Ses Dedektifi; Çamaşır Sepeti Eşleştirme; Sırt Üstü Hikâye Yolculuğu
+- **⭕ Büyük oyuncak halkalar:** İpe Halka Dizme
+- **Malzeme gerekmez:** Mutfak Dedektifi: Renk ve Doku; Toz Bezi Yardımcısı; Çorap Eşleştirme Yarışı; Parmak Şarkıları ve Yüz Oyunları; Pencereden Renk ve Sayı Avı; Yatarak Ayak Parmağı ve Gıdık Oyunu; Kucakta Salınım ve Ninni; Tülbent Altında Saklambaç; Hayvan Sesi Yürüyüşü; Mimik Pandomimi; Çekmeceden Kaşık Seçme; Hamur Yoğurma Yardımcısı; Çamaşır Sepeti Basketi; Kuş Sesi Taklit Yolculuğu; Ben Neyim? Tahmin Oyunu; Parmak Kuklası Hikâyesi; Gözü Kapalı Ses Dedektifi; Çamaşır Sepeti Sıralama; Sırt Üstü Hikâye Yolculuğu
 
 ---
 
@@ -130,8 +130,9 @@ adım adım nasıl oynanacağını ve ebeveyne ipucunu anlatır.
 1. Kırılmaz aynayı bebeğin göz hizasına yerleştirin.
 2. Mimiklerinizi yavaşça yapın; bebeğin taklit etmesine zaman tanıyın.
 3. Aynanın önünü tülbentle kapatıp “Ce-ee!” diyerek açın.
+4. Bebek 8-10 aylıksa aynada kendi yansımasını işaret etmesini bekleyin; “Bu sensin!” diyerek gülümseyin.
 
-**Ebeveyn ipucu:** Bebeğiniz aynada size baktığında gülümseyerek “Seninle göz göze gelmek ne güzel!” deyin. Yüz ifadelerinizi yavaşlatarak taklit etmesine zaman tanıyın.
+**Ebeveyn ipucu:** Bebeğiniz aynada size baktığında gülümseyerek “Seninle göz göze gelmek ne güzel!” deyin. Yüz ifadelerinizi yavaşlatarak taklit etmesine zaman tanıyın; 8 aydan sonra aynadaki yansımasını fark ettiğinde de onu adlandırın.
 
 **Güvenlik uyarıları:**
 - ⚠ Kırılabilir ayna kullanmayın. Kırılmaz yüzeyli ayna seçin ve kenarlarını kontrol edin.
@@ -144,16 +145,16 @@ adım adım nasıl oynanacağını ve ebeveyne ipucunu anlatır.
 
 **Malzemeler:** 🛋️ Yastık / minder
 
-**Kazanımlar:** Boyun ve gövde kası, uzanma, merak
+**Kazanımlar:** Boyun ve gövde kası, uzanma, emekleme hazırlığı
 
 **Kök değer:** Güven ve merak
 
 **Adımlar:**
 1. Yumuşak bir minderi zemine serin.
-2. Bebeği karın üstü yatırıp önüne canlı renkli bir bez koyun.
-3. Yanına uzanıp göz hizasından konuşun, uzanmasını bekleyin.
+2. Bebeği karın üstü yatırıp uzanamayacağı kadar uzağa, canlı renkli bir oyuncak koyun.
+3. Önünde diz çöküp göz hizasından konuşun; dönmesini veya emeklemesini bekleyin, oyuncağa ulaşınca alkışlayın.
 
-**Ebeveyn ipucu:** Bezi tutmaya çalıştığında “Uzanmak için çok uğraşıyorsun, yakında tutacaksın!” diyerek çabasını sözle destekleyin.
+**Ebeveyn ipucu:** Oyuncak için çabaladığında “Uzanmak için çok uğraşıyorsun, yakında tutacaksın!” diyerek çabasını sözle destekleyin. Bebek 8-10 aylıksa oyuncağı biraz daha uzağa koyup emeklemesini teşvik edebilirsiniz.
 
 **Güvenlik uyarıları:**
 - ⚠ Yastık ve battaniyeyle oynarken yüzünün kapanmasına izin vermeyin. 1 yaş altı çocuklarda yumuşak yüzeyler boğulma riski taşır.
@@ -266,10 +267,10 @@ adım adım nasıl oynanacağını ve ebeveyne ipucunu anlatır.
 **Ebeveyn ipucu:** Çizgiden dışarı bastığında “Yandın!” demek yerine “Dengede kalmak için kollarını açman harika bir fikir, adım adım ilerliyorsun!” diyerek süreci övün.
 
 **Güvenlik uyarıları:**
-- ⚠ İp ve kurdela boyna veya parmağa dolanabilir. Uzun ip kullanmayın, oyun bitince hemen kaldırın.
+- ⚠ Kâğıt bant zemine yapıştırıldığında kayganlaşabilir ve cilde yapıştırılırsa iz bırakabilir. Bandı yalnızca zemine ya da kâğıda yapıştırın; oyun bitince söküp atın.
 - ⚠ Yastık ve battaniyeyle oynarken çocuğun yüzünü kapatmasına izin vermeyin; oyunu yumuşak ve boş bir zeminde sürdürün.
 
-### 8. Köpüklü Su Dağıtma Oyunu
+### 8. Süngerle Su Sıkma Oyunu
 
 **Yaş:** 2-3 Yaş · **Gelişim alanı:** 🤲 Motor ve duyusal
 **Uygun ruh hâlleri:** 🌊 Hırçın / öfkeli
@@ -308,55 +309,54 @@ adım adım nasıl oynanacağını ve ebeveyne ipucunu anlatır.
 2. Sırayla sevinç, şaşkınlık, üzüntü yüzü yapın.
 3. Çocuğun yüzünü tahmin edip duyguyu adlandırmasını isteyin.
 
-**Ebeveyn ipucu:** “Şu an yüzün nasıl görünüyor, içinde ne hissediyorsun?” diye sorarak duygusal okuryazarlığı güçlendirin.
+**Ebeveyn ipucu:** “Şu an yüzün nasıl görünüyor, sen ne hissediyorsun?” diye sorarak duygusal okuryazarlığı güçlendirin.
 
 **Güvenlik uyarıları:**
 - ⚠ Kırılabilir ayna kullanmayın. Kırılmaz yüzeyli ayna seçin ve kenarlarını kontrol edin.
 
-### 10. Renkli Mandal ve Bakliyat Ayıklama
+### 10. Renkli Mandal ve Kart Ayıklama
 
 **Yaş:** 4-5 Yaş · **Gelişim alanı:** 🤲 Motor ve duyusal
 **Uygun ruh hâlleri:** ☁️ Sıkılmış
-**Hazırlık 3 dk**
+**Hazırlık 2 dk**
 
-**Malzemeler:** 📎 Mandal, 🫘 Nohut / fasulye
+**Malzemeler:** 📎 Mandal, 🖍️ Kâğıt / boya kalemi
 
-**Kazanımlar:** Kıskaçlama (kalem tutma hazırlığı), sınıflama
+**Kazanımlar:** Parmakları kontrollü kullanma, gruplama
 
 **Kök değer:** Sorumluluk ve yardımlaşma
 
 **Adımlar:**
-1. Karışık nohut ve fasulyeyi bir kaba koyun.
-2. Mandalı kıskaç gibi kullanarak ikisini ayırmasını isteyin.
-3. Her türü ayrı kaba yerleştirin.
+1. Büyük, renkli fasulye şekillerini kartondan kesin.
+2. Büyük bir mandalla bir kartı tutmayı gösterin.
+3. Kartları renklerine göre ayırıp kaplara taşıyın.
 
-**Ebeveyn ipucu:** “Ben yemeği hazırlarken senin de renkleri ayırman mutfak işimize büyük katkı sağladı, teşekkür ederim” diyerek aidiyetini güçlendirin.
+**Ebeveyn ipucu:** Mandalı açmak zor gelirse kartları eliyle taşıyabilir.
 
 **Güvenlik uyarıları:**
-- ⚠ Küçük parçaları (nohut, mandal vb.) ağza veya burna götürme riskine karşı çocuğu yakından izleyin; oyun sonunda hepsini toplayın.
-- ⚠ Kuru bakliyatı ağza götürme riskine karşı yakından izleyin. Oyun sonunda taneleri eksiksiz toplayın; yerde kalan tek bir tane bile risk oluşturur.
+- ⚠ Küçük parçaları ağza veya burna götürme riskine karşı çocuğu yakından izleyin; oyun sonunda hepsini toplayın.
 
 ### 11. Yastık Engel Parkuru
 
 **Yaş:** 4-5 Yaş · **Gelişim alanı:** 🧩 Bilişsel
 **Uygun ruh hâlleri:** ⚡ Enerjik
-**Hazırlık 3 dk**
+**Hazırlık 2 dk**
 
 **Malzemeler:** 🛋️ Yastık / minder, 📏 Kâğıt bant
 
-**Kazanımlar:** Planlama, denge, sıralama
+**Kazanımlar:** Hareketleri sırasıyla hatırlama, denge, planlama
 
 **Kök değer:** Azim
 
 **Adımlar:**
-1. Yastıklarla engel, bantla başlangıç ve bitiş çizgisi yapın.
-2. Parkuru birlikte yürüyüp sıralamayı konuşun.
-3. Çocuk sırayı kendi söyleyerek tekrar etsin.
+1. Yastıkları yere dizin. Başlangıç ve bitişi bantla işaretleyin.
+2. Parkuru birlikte geçin. Adımları sırayla anlatın.
+3. Bu kez çocuğunuz ne yapacağını söyleyerek ilerlesin.
 
-**Ebeveyn ipucu:** “Önce yastığın üstünden, sonra çizgiye… Planını çok iyi hatırlıyorsun!” diyerek planlama çabasını övün.
+**Ebeveyn ipucu:** “Sırada ne var?” diye sorun. Parkuru kendi hızında bitirsin.
 
 **Güvenlik uyarıları:**
-- ⚠ İp ve kurdela boyna veya parmağa dolanabilir. Uzun ip kullanmayın, oyun bitince hemen kaldırın.
+- ⚠ Kâğıt bant zemine yapıştırıldığında kayganlaşabilir ve cilde yapıştırılırsa iz bırakabilir. Bandı yalnızca zemine ya da kâğıda yapıştırın; oyun bitince söküp atın.
 - ⚠ Yastık ve battaniyeyle oynarken çocuğun yüzünü kapatmasına izin vermeyin; oyunu yumuşak ve boş bir zeminde sürdürün.
 
 ### 12. Duygu Kavanozu
@@ -367,16 +367,16 @@ adım adım nasıl oynanacağını ve ebeveyne ipucunu anlatır.
 
 **Malzemeler:** 🫙 Boş kavanoz, 🖍️ Kâğıt / boya kalemi
 
-**Kazanımlar:** Duygu adlandırma, ifade edici dil
+**Kazanımlar:** Duyguları adlandırma ve ifade etme, ifade edici dil
 
 **Kök değer:** Empati
 
 **Adımlar:**
-1. Kağıt parçalarına farklı yüz ifadeleri çizin.
-2. Çocuk bugün hissettiği duyguyu seçip kavanoza atsın.
-3. Neden öyle hissettiğini sorun ve dinleyin.
+1. Kâğıtlara farklı yüz ifadeleri çizin.
+2. Çocuğunuz bugün hissettiği duyguyu seçip kırılmaz kavanoza atsın.
+3. “Bugün neden böyle hissettin?” diye sorun ve dinleyin.
 
-**Ebeveyn ipucu:** Yargılamadan dinleyin: “Kızgın hissetmişsin, bunu bana anlattığın için teşekkür ederim.”
+**Ebeveyn ipucu:** Yargılamadan dinleyin. “Bunu benimle paylaştığın için teşekkür ederim.” deyin.
 
 **Güvenlik uyarıları:**
 - ⚠ Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.
@@ -416,14 +416,14 @@ adım adım nasıl oynanacağını ve ebeveyne ipucunu anlatır.
 **Kök değer:** Öz denetim
 
 **Adımlar:**
-1. Zemine bantla basit bir labirent çizin.
-2. Çocuk yolu bir kez yürüsün, sonra gözü kapalı tarif etsin.
-3. Kuralı değiştirip yeni yol çizmesini isteyin.
+1. Yere bantla kısa bir labirent çizin.
+2. Çocuk yolu bir kez yürüsün; sonra durup yolu ezberden tarif etsin.
+3. Birlikte yeni bir yol çizip tekrar deneyin.
 
-**Ebeveyn ipucu:** Yanlış yolda “Yanlış” yerine “Bu yol çıkmaz çıktı, yeni bir plan düşünelim” diyerek hatayı öğrenme fırsatına çevirin.
+**Ebeveyn ipucu:** Bir çıkmaza girerseniz birlikte başka bir yol arayın.
 
 **Güvenlik uyarıları:**
-- ⚠ İp ve kurdela boyna veya parmağa dolanabilir. Uzun ip kullanmayın, oyun bitince hemen kaldırın.
+- ⚠ Kâğıt bant zemine yapıştırıldığında kayganlaşabilir ve cilde yapıştırılırsa iz bırakabilir. Bandı yalnızca zemine ya da kâğıda yapıştırın; oyun bitince söküp atın.
 
 ### 15. Kucakta Salınım ve Ninni
 
@@ -515,7 +515,7 @@ adım adım nasıl oynanacağını ve ebeveyne ipucunu anlatır.
 
 ### 19. Hayvan Sesi Yürüyüşü
 
-**Yaş:** 13-24 Ay · **Gelişim alanı:** 💬 Dil ve ortak dikkat
+**Yaş:** 13-24 Ay, 2-3 Yaş, 4-5 Yaş, 6 Yaş · **Gelişim alanı:** 💬 Dil ve ortak dikkat
 **Uygun ruh hâlleri:** ⚡ Enerjik
 **Hazırlık yok**
 
@@ -577,11 +577,11 @@ adım adım nasıl oynanacağını ve ebeveyne ipucunu anlatır.
 **Ebeveyn ipucu:** Komut verdiğinde “Plan yapmak harika, ben de uyguluyorum” diyerek liderlik duygusunu güçlendirin.
 
 **Güvenlik uyarıları:**
-- ⚠ İp ve kurdela boyna veya parmağa dolanabilir. Uzun ip kullanmayın, oyun bitince hemen kaldırın.
+- ⚠ Kâğıt bant zemine yapıştırıldığında kayganlaşabilir ve cilde yapıştırılırsa iz bırakabilir. Bandı yalnızca zemine ya da kâğıda yapıştırın; oyun bitince söküp atın.
 
 ### 22. Karalama ile Duygu Boşaltma
 
-**Yaş:** 2-3 Yaş, 4-5 Yaş · **Gelişim alanı:** 💬 Dil ve ortak dikkat
+**Yaş:** 2-3 Yaş, 4-5 Yaş, 6 Yaş · **Gelişim alanı:** 💬 Dil ve ortak dikkat
 **Uygun ruh hâlleri:** 🌊 Hırçın / öfkeli
 **Hazırlık yok**
 
@@ -603,7 +603,7 @@ adım adım nasıl oynanacağını ve ebeveyne ipucunu anlatır.
 
 ### 23. Kavanoz Kapağı Çevirme Atölyesi
 
-**Yaş:** 2-3 Yaş · **Gelişim alanı:** 🤲 Motor ve duyusal
+**Yaş:** 2-3 Yaş, 4-5 Yaş, 6 Yaş · **Gelişim alanı:** 🤲 Motor ve duyusal
 **Uygun ruh hâlleri:** ☁️ Sıkılmış
 **Hazırlık 1 dk**
 
@@ -617,6 +617,7 @@ adım adım nasıl oynanacağını ve ebeveyne ipucunu anlatır.
 1. Boş kavanozları ve kapaklarını karışık verin.
 2. Kapakla kavanozu eşleştirmesini isteyin.
 3. Kapağı çevirerek kapatma işini gösterin.
+4. Kavanozları iç içe dizip kapakları sayarak eşleştirin.
 
 **Ebeveyn ipucu:** Zorlandığında “Bu zor, ama sen çok uğraşıyorsun” diyerek çabayı görünür kılın.
 
@@ -627,23 +628,22 @@ adım adım nasıl oynanacağını ve ebeveyne ipucunu anlatır.
 
 **Yaş:** 4-5 Yaş · **Gelişim alanı:** 🤲 Motor ve duyusal
 **Uygun ruh hâlleri:** ⚡ Enerjik
-**Hazırlık 2 dk**
+**Hazırlık 1 dk**
 
-**Malzemeler:** 📏 Kâğıt bant, 🛋️ Yastık / minder
+**Malzemeler:** 🛋️ Yastık / minder
 
-**Kazanımlar:** Denge, planlama, kas gücü
+**Kazanımlar:** Mesafeyi kestirme, denge kurma, kas gücü
 
 **Kök değer:** Azim
 
 **Adımlar:**
-1. Mindeleri zemine adalar gibi serin.
-2. Adalar arasında zıplamasını isteyin.
-3. Mesafeyi kademeli artırın.
+1. Yere kaymayan minderleri yan yana dizin.
+2. Bir adadan diğerine geçmesini isteyin.
+3. Hazırsa arayı biraz açıp yeniden deneyin.
 
-**Ebeveyn ipucu:** “Zorlu bir atlayışı denedin, vazgeçmedin!” diyerek azmi adlandırın.
+**Ebeveyn ipucu:** Minderleri sabitleyin. Elini tutarak başlamayı önerin.
 
 **Güvenlik uyarıları:**
-- ⚠ İp ve kurdela boyna veya parmağa dolanabilir. Uzun ip kullanmayın, oyun bitince hemen kaldırın.
 - ⚠ Yastık ve battaniyeyle oynarken çocuğun yüzünü kapatmasına izin vermeyin; oyunu yumuşak ve boş bir zeminde sürdürün.
 
 ### 25. Yüzer mi Batar mı Deneyi
@@ -654,16 +654,16 @@ adım adım nasıl oynanacağını ve ebeveyne ipucunu anlatır.
 
 **Malzemeler:** 💧 Su / sünger, 🥣 Plastik kap / kase, 🥄 Tahta kaşık
 
-**Kazanımlar:** Tahmin, gözlem, neden-sonuç
+**Kazanımlar:** Tahminini gözlemle karşılaştırma, gözlem, neden-sonuç
 
 **Kök değer:** Merak
 
 **Adımlar:**
-1. Kaba su doldurun, 3 cm’den büyük nesneler seçin (kaşık, plastik kap).
-2. Önce “yüzer mi batar mı?” tahmin etsin.
-3. Atarak sonucu birlikte gözlemleyin.
+1. Bir kaba az su koyun. Büyük bir kaşık ve plastik kap seçin.
+2. “Sence hangisi yüzer, hangisi batar?” diye sorun.
+3. Nesneleri sırayla suya bırakıp sonucu izleyin.
 
-**Ebeveyn ipucu:** Tahmin tutmasa bile “Düşünerek tahmin ettin, şimdi bir şey öğrendik” deyin.
+**Ebeveyn ipucu:** “Nasıl anladın?” diye sorun. Su başında yanından ayrılmayın.
 
 **Güvenlik uyarıları:**
 - ⚠ Su yüksekliği 2-3 cm'yi geçmemelidir. Çocuğu suyun içinde veya yanında yalnız bırakmayın; boğulma sessiz olur, sıçrama sesi her zaman duyulmaz.
@@ -676,16 +676,16 @@ adım adım nasıl oynanacağını ve ebeveyne ipucunu anlatır.
 
 **Malzemeler:** 🖍️ Kâğıt / boya kalemi
 
-**Kazanımlar:** Dikkat, sınıflama, hayal gücü
+**Kazanımlar:** Parçadan bütünü tahmin etme, dikkat, hayal gücü
 
 **Kök değer:** Yaratıcılık
 
 **Adımlar:**
-1. Kağıda basit bir şeklin yarısını çizin.
-2. Diğer yarısını çocuk tamamlasın.
-3. Sırayla yeni şekiller çizip tahmin edin.
+1. Kâğıda bir şeklin yarısını çizin (örneğin üçgenin yarısı).
+2. Diğer yarısını çocuğunuz tamamlasın.
+3. Yeni şekiller çizip sırayla tahmin edin.
 
-**Ebeveyn ipucu:** “Bu çizgiyi nasıl düşündün?” diye sorarak süreci merak edin.
+**Ebeveyn ipucu:** Çizim farklı bir şeye dönüşürse öyküsünü dinleyin.
 
 **Güvenlik uyarıları:**
 - ⚠ Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.
@@ -754,31 +754,9 @@ adım adım nasıl oynanacağını ve ebeveyne ipucunu anlatır.
 **Ebeveyn ipucu:** “Çerçeveyi kendin tasarlaman harika” diyerek kararını destekleyin.
 
 **Güvenlik uyarıları:**
-- ⚠ Küçük parçaları (nohut, mandal vb.) ağza veya burna götürme riskine karşı çocuğu yakından izleyin; oyun sonunda hepsini toplayın.
+- ⚠ Küçük parçaları ağza veya burna götürme riskine karşı çocuğu yakından izleyin; oyun sonunda hepsini toplayın.
 
-### 30. Battaniye Salıncağında Sallanma
-
-**Yaş:** 6-12 Ay, 13-24 Ay · **Gelişim alanı:** 🤲 Motor ve duyusal
-**Uygun ruh hâlleri:** ⚡ Enerjik, 🌊 Hırçın / öfkeli
-**Hazırlık 1 dk**
-
-**Malzemeler:** 🛏️ Battaniye / çarşaf
-
-**Kazanımlar:** Denge, vestibüler uyaran, güven
-
-**Kök değer:** Güvenli bağlanma
-
-**Adımlar:**
-1. Sağlam bir battaniyeyi iki yetişkin kenarlarından tutun.
-2. Bebeği içine yatırın ve alçak, ritmik hareketlerle sallayın.
-3. Sallanma ritmini yavaşlatarak göz teması kurup ninni mırıldanın.
-
-**Ebeveyn ipucu:** Sallanırken “Yavaşladık, şimdi daha sakiniz” diyerek beden ritmi ile sakinleşme arasındaki bağı adlandırın.
-
-**Güvenlik uyarıları:**
-- ⚠ Yastık ve battaniyeyle oynarken yüzünün kapanmasına izin vermeyin. 1 yaş altı çocuklarda yumuşak yüzeyler boğulma riski taşır.
-
-### 31. Sabun Köpüğü Yakalama
+### 30. Sabun Köpüğü Yakalama
 
 **Yaş:** 13-24 Ay, 2-3 Yaş · **Gelişim alanı:** 🤲 Motor ve duyusal
 **Uygun ruh hâlleri:** ⚡ Enerjik
@@ -791,7 +769,7 @@ adım adım nasıl oynanacağını ve ebeveyne ipucunu anlatır.
 **Kök değer:** Neşe
 
 **Adımlar:**
-1. Köpük çubuğunu çocuğun göz hizasında tutun.
+1. Köpük çubuğu ya da pipetle sabun köpüğünü çocuğun göz hizasında oluşturun.
 2. Yavaşça üfleyip birkaç köpük çıkarın, patlamasını bekleyin.
 3. “Kaç tane yakalayabilirsin?” diyerek sayın; sırayla üflemeyi deneyin.
 
@@ -800,7 +778,7 @@ adım adım nasıl oynanacağını ve ebeveyne ipucunu anlatır.
 **Güvenlik uyarıları:**
 - ⚠ Sabun köpüğü göze kaçarsa bol suyla yıkayın. Köpük yapılan zemin kayganlaşır; çocuğun ayakta koşmasına izin vermeyin.
 
-### 32. El Feneriyle Gölge Avı
+### 31. El Feneriyle Gölge Avı
 
 **Yaş:** 2-3 Yaş, 4-5 Yaş · **Gelişim alanı:** 🧩 Bilişsel
 **Uygun ruh hâlleri:** ☁️ Sıkılmış, 🌊 Hırçın / öfkeli
@@ -822,31 +800,29 @@ adım adım nasıl oynanacağını ve ebeveyne ipucunu anlatır.
 **Güvenlik uyarıları:**
 - ⚠ El fenerini doğrudan göze tutmayın; ışığı duvara veya yere yansıtın.
 
-### 33. İpe Boncuk Dizme
+### 32. İpe Halka Dizme
 
 **Yaş:** 4-5 Yaş, 6 Yaş · **Gelişim alanı:** 🤲 Motor ve duyusal
 **Uygun ruh hâlleri:** ☁️ Sıkılmış
-**Hazırlık 2 dk**
+**Hazırlık 1 dk**
 
-**Malzemeler:** 🧵 İp / kurdele, 🫘 Nohut / fasulye
+**Malzemeler:** 🧵 İp / kurdele, ⭕ Büyük oyuncak halkalar
 
-**Kazanımlar:** İnce motor, sıralama, sabır
+**Kazanımlar:** Renk sırasını izleme, iki eli birlikte kullanma, ince motor
 
 **Kök değer:** Sabır
 
 **Adımlar:**
-1. İpin ucuna bir düğüm atın, diğer ucunu bantla sabitleyin.
-2. Nohut ve fasulyeleri renklerine göre ayırın.
-3. “İki nohut, bir fasulye” gibi bir sıra söyleyip dizmesini isteyin.
+1. Kısa bir bağ ve büyük oyuncak halkalar hazırlayın.
+2. Halkaları renklerine göre ayırın.
+3. “İki sarı, bir mavi” gibi bir sıra seçip birlikte dizin.
 
-**Ebeveyn ipucu:** Sırayı şaşırdığında “Planını hatırlamaya çalışıyorsun, istersen birlikte bakalım” diyerek hatayı güvenli bir öğrenme anına çevirin.
+**Ebeveyn ipucu:** Kısa bağı birlikte tutun. İşiniz bitince tüm parçaları kaldırın.
 
 **Güvenlik uyarıları:**
-- ⚠ Küçük parçaları (nohut, mandal vb.) ağza veya burna götürme riskine karşı çocuğu yakından izleyin; oyun sonunda hepsini toplayın.
-- ⚠ Kuru bakliyatı ağza götürme riskine karşı yakından izleyin. Oyun sonunda taneleri eksiksiz toplayın; yerde kalan tek bir tane bile risk oluşturur.
 - ⚠ İp ve kurdela boyna veya parmağa dolanabilir. Uzun ip kullanmayın, oyun bitince hemen kaldırın.
 
-### 34. Yumuşak Topla Duvara Atma
+### 33. Yumuşak Topla Duvara Atma
 
 **Yaş:** 2-3 Yaş, 4-5 Yaş, 6 Yaş · **Gelişim alanı:** 🤲 Motor ve duyusal
 **Uygun ruh hâlleri:** ⚡ Enerjik
@@ -868,20 +844,20 @@ adım adım nasıl oynanacağını ve ebeveyne ipucunu anlatır.
 **Güvenlik uyarıları:**
 - ⚠ Yumuşak top bile hızlı fırlatıldığında cam eşyalara zarar verebilir. Oyun alanındaki kırılabilir eşyaları kaldırın.
 
-### 35. Blok Kulesi ve Yıkma Oyunu
+### 34. Blok Kulesi ve Yıkma Oyunu
 
 **Yaş:** 6-12 Ay, 13-24 Ay · **Gelişim alanı:** 🧩 Bilişsel
 **Uygun ruh hâlleri:** ⚡ Enerjik
 **Hazırlık yok**
 
-**Malzemeler:** 🧱 Yumuşak bloklar
+**Malzemeler:** 🧱 Bloklar / boş kutular
 
 **Kazanımlar:** Neden-sonuç, kavrama, dikkat
 
 **Kök değer:** Merak
 
 **Adımlar:**
-1. Üç yumuşak bloğu üst üste dizin.
+1. Evdeki büyük blokları ya da boş karton/ayakkabı kutularını üst üste dizin.
 2. Çocuğun dokunup devirmesini bekleyin, birlikte gülün.
 3. Her turda bir blok daha ekleyerek kuleyi büyütün.
 
@@ -890,7 +866,7 @@ adım adım nasıl oynanacağını ve ebeveyne ipucunu anlatır.
 **Güvenlik uyarıları:**
 - ⚠ Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.
 
-### 36. Tülbentle Rüzgâr Dansı
+### 35. Tülbentle Rüzgâr Dansı
 
 **Yaş:** 13-24 Ay, 2-3 Yaş · **Gelişim alanı:** 🤲 Motor ve duyusal
 **Uygun ruh hâlleri:** ⚡ Enerjik
@@ -912,7 +888,7 @@ adım adım nasıl oynanacağını ve ebeveyne ipucunu anlatır.
 **Güvenlik uyarıları:**
 - ⚠ Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.
 
-### 37. Yastık Üstünde Denge ve Taklit
+### 36. Yastık Üstünde Denge ve Taklit
 
 **Yaş:** 2-3 Yaş, 4-5 Yaş · **Gelişim alanı:** 🤲 Motor ve duyusal
 **Uygun ruh hâlleri:** ⚡ Enerjik
@@ -934,7 +910,7 @@ adım adım nasıl oynanacağını ve ebeveyne ipucunu anlatır.
 **Güvenlik uyarıları:**
 - ⚠ Yastık ve battaniyeyle oynarken çocuğun yüzünü kapatmasına izin vermeyin; oyunu yumuşak ve boş bir zeminde sürdürün.
 
-### 38. Duygu Maskesi Atölyesi
+### 37. Duygu Maskesi Atölyesi
 
 **Yaş:** 4-5 Yaş, 6 Yaş · **Gelişim alanı:** 💬 Dil ve ortak dikkat
 **Uygun ruh hâlleri:** 🌊 Hırçın / öfkeli, ☁️ Sıkılmış
@@ -942,21 +918,21 @@ adım adım nasıl oynanacağını ve ebeveyne ipucunu anlatır.
 
 **Malzemeler:** 🖍️ Kâğıt / boya kalemi
 
-**Kazanımlar:** Duygu adlandırma, ifade edici dil, yaratıcılık
+**Kazanımlar:** Duyguları çizim ve öyküyle anlatma, duygu adlandırma, yaratıcılık
 
 **Kök değer:** Empati
 
 **Adımlar:**
-1. Kağıttan bir maske kesin, göz yerlerini açın.
-2. Mutlu, üzgün, kızgın yüzlerden birini birlikte çizin.
-3. Maskeyi takıp “Bu kişi ne hissediyor, onu ne rahatlatır?” diye sorun.
+1. Kâğıttan maske kesin. Göz yerlerini siz açın.
+2. Bir duygu seçip yüz ifadesini maskeye çizin.
+3. “Bu kişi ne hissediyor? Ona ne iyi gelir?” diye sorun.
 
-**Ebeveyn ipucu:** “Kızgın maskeyi sen seçtin; bugün sen de böyle hissetmiş olabilir misin?” diye nazikçe bağlantı kurun.
+**Ebeveyn ipucu:** Maskeyi siz kesin. Çocuğunuz dilerse elinde tutsun.
 
 **Güvenlik uyarıları:**
 - ⚠ Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.
 
-### 39. Buz Küpü ile Renk Avı
+### 38. Buz Küpü ile Renk Avı
 
 **Yaş:** 2-3 Yaş, 4-5 Yaş · **Gelişim alanı:** 🤲 Motor ve duyusal
 **Uygun ruh hâlleri:** 🌊 Hırçın / öfkeli
@@ -969,7 +945,7 @@ adım adım nasıl oynanacağını ve ebeveyne ipucunu anlatır.
 **Kök değer:** Öz denetim
 
 **Adımlar:**
-1. Renkli suyu buz kalıbında dondurun (en az 3 saat önce).
+1. Buz kalıbına birkaç damla gıda boyası (ya da sulu boya) damlatıp üzerine su ekleyin ve en az 3 saat önce dondurun.
 2. Buz küplerini geniş bir kaba koyun, erimelerini birlikte izleyin.
 3. Eriyen renkleri parmakla karıştırıp yeni renkleri adlandırın.
 
@@ -977,6 +953,28 @@ adım adım nasıl oynanacağını ve ebeveyne ipucunu anlatır.
 
 **Güvenlik uyarıları:**
 - ⚠ Su yüksekliği 2-3 cm'yi geçmemelidir. Çocuğu suyun içinde veya yanında yalnız bırakmayın; boğulma sessiz olur, sıçrama sesi her zaman duyulmaz.
+
+### 39. Battaniyede Oyuncak Ayı
+
+**Yaş:** 6-12 Ay, 13-24 Ay · **Gelişim alanı:** 🤲 Motor ve duyusal
+**Uygun ruh hâlleri:** 🌊 Hırçın / öfkeli
+**Hazırlık 1 dk**
+
+**Malzemeler:** 🛏️ Battaniye / çarşaf
+
+**Kazanımlar:** Hareketi gözle takip etme, ritim dinleme, sakinleşme
+
+**Kök değer:** Güvenli bağlanma
+
+**Adımlar:**
+1. Battaniyeyi yere serin. Üstüne bir oyuncak ayı koyun.
+2. Battaniyenin kenarını yavaşça kaldırıp ayıyı sallayın.
+3. Sallanma ritmini yavaşlatarak ayının “uyuduğunu” söyleyin.
+
+**Ebeveyn ipucu:** Yalnızca oyuncak sallanır, bebeğinizi battaniyeye koymayın. Bebeğiniz sallanan ayıyı gözleriyle takip ederken yanında kalın.
+
+**Güvenlik uyarıları:**
+- ⚠ Yastık ve battaniyeyle oynarken yüzünün kapanmasına izin vermeyin. 1 yaş altı çocuklarda yumuşak yüzeyler boğulma riski taşır.
 
 ### Günlük hayat kurtarıcıları
 
@@ -1077,10 +1075,10 @@ adım adım nasıl oynanacağını ve ebeveyne ipucunu anlatır.
 
 **Adımlar:**
 1. Çocukla yüz yüze gelin.
-2. Parmak oyunlarını yavaş ve abartılı mimikle yapın.
+2. Parmak oyunlarını yavaş ve abartılı mimikle yapın. Örneğin “Örümcek” oyunu: parmaklarınızı yürütüp “Bir örümcek suya düştü, yağmur yağdı, güneş açtı” diye anlatın; “Beş küçük parmak” oyununda da parmakları tek tek sayın.
 3. Çocuğun tepkisini bekleyip tekrar edin.
 
-**Ebeveyn ipucu:** Güldüğünde “Beraber güldük, bu çok güzel!” diyerek duygusal bağı adlandırın.
+**Ebeveyn ipucu:** Güldüğünde “Beraber güldük, bu çok güzel!” diyerek duygusal bağı adlandırın. Aynı oyunu banyoda, arabada ya da giyinirken tekrar etmekten çekinmeyin.
 
 **Güvenlik uyarıları:**
 - ⚠ Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.
@@ -1203,10 +1201,10 @@ adım adım nasıl oynanacağını ve ebeveyne ipucunu anlatır.
 
 **Adımlar:**
 1. Geniş bir kabı yere koyun.
-2. Yumuşak bezleri kaba atmasını isteyin.
-3. Kabı uzaklaştırarak zorluğu artırın.
+2. Yumuşak bir bezi ya da çorabı top hâline getirip kaba atmasını isteyin.
+3. Kabı biraz uzaklaştırarak zorluğu artırın.
 
-**Ebeveyn ipucu:** Her atışta “Yine denedin!” diyerek çabayı sürdürün.
+**Ebeveyn ipucu:** Her atışta “Yine denedin!” diyerek çabayı sürdürün; bezi top yaparken birlikte sıkıp yuvarlamak da oyunun parçası olabilir.
 
 **Güvenlik uyarıları:**
 - ⚠ Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.
@@ -1266,7 +1264,7 @@ adım adım nasıl oynanacağını ve ebeveyne ipucunu anlatır.
 
 **Adımlar:**
 1. Bir nesneyi aklınızdan seçin.
-2. “Canlı mı, büyük mü?” gibi ipuçları verin.
+2. Çocuk “Canlı mı, büyük mü?” gibi sorular sorsun, siz de cevaplarınızla ipuçları verin.
 3. Çocuk tahmin etsin, sonra rol değiştirin.
 
 **Ebeveyn ipucu:** Yanlış tahminde “İyi bir ipucu topladın” diyerek süreci övün.
@@ -1360,23 +1358,23 @@ adım adım nasıl oynanacağını ve ebeveyne ipucunu anlatır.
 **Güvenlik uyarıları:**
 - ⚠ Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.
 
-### G19. Çamaşır Sepeti Eşleştirme
+### G19. Çamaşır Sepeti Sıralama
 
 **An:** 🧹 Ev işi yaparken · **Yaş:** 2-3 Yaş, 4-5 Yaş, 6 Yaş · **Gelişim alanı:** 🧩 Bilişsel
 **Hazırlık yok**
 
 **Malzemeler:** Malzeme gerekmez
 
-**Kazanımlar:** Eşleştirme, dikkat, sorumluluk
+**Kazanımlar:** Sınıflama, sayma, sorumluluk
 
 **Kök değer:** Yardımlaşma
 
 **Adımlar:**
-1. Temiz çorapları karışık bir sepete koyun.
-2. Renk veya desene göre çiftleri bulmasını isteyin.
-3. Bulduğu çiftleri birlikte katlayıp yerine yerleştirin.
+1. Temiz çamaşırları birlikte üç kaba ayırın: açıklar, koyular ve renkliler.
+2. Her kabı birlikte sayın; hangisinde daha çok olduğunu tahmin etmesini isteyin.
+3. En kalabalık kabı birlikte katlayıp dolaba yerleştirin.
 
-**Ebeveyn ipucu:** “Bana yardım ettiğin için işimiz çok daha hızlı bitti, teşekkür ederim” diyerek katkısını görünür kılın.
+**Ebeveyn ipucu:** “Renklerine göre ayırdın, işimiz çok daha hızlı bitti; teşekkür ederim” diyerek katkısını görünür kılın.
 
 **Güvenlik uyarıları:**
 - ⚠ Etkinlik boyunca çocuğu görüş ve işitme alanınızda tutun; telefon gibi dikkat dağıtıcıları kenara bırakın.
