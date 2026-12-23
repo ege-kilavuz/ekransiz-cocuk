@@ -49,8 +49,8 @@ class ActivityBrowserTest {
 
     @Test
     fun `tum etkinlikler ekrani katalogun tamamini listeler`() {
-        assertEquals(100, ActivityBrowser.filter(all).size)
-        assertEquals(100, all.size)
+        assertEquals(101, ActivityBrowser.filter(all).size)
+        assertEquals(101, all.size)
     }
 
     @Test

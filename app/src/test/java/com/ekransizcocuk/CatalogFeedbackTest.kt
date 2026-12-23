@@ -21,10 +21,10 @@ class CatalogFeedbackTest {
     private fun byId(id: String) = Catalog.find(id)
 
     @Test
-    fun `katalogda 100 etkinlik var ve kimlikler benzersiz`() {
-        assertEquals(100, all.size)
-        assertEquals(100, all.map { it.id }.toSet().size)
-        assertEquals(100, all.map { it.title }.toSet().size)
+    fun `katalogda 101 etkinlik var ve kimlikler benzersiz`() {
+        assertEquals(101, all.size)
+        assertEquals(101, all.map { it.id }.toSet().size)
+        assertEquals(101, all.map { it.title }.toSet().size)
     }
 
     @Test
@@ -98,8 +98,7 @@ class CatalogFeedbackTest {
     @Test
     fun `a14 adim ikinci kisimda net`() {
         val step = byId("a14")!!.steps[1]
-        assertTrue(step.contains("gözlerini kapatıp"))
-        assertTrue(step.contains("tarifinize göre"))
+        assertTrue(step.contains("ezberden tarif etsin"))
     }
 
     @Test
@@ -134,11 +133,20 @@ class CatalogFeedbackTest {
     }
 
     @Test
-    fun `n4 makarna kullanir`() {
+    fun `n4 buyuk halkalarla oynanir`() {
         val n4 = byId("n4")!!
-        assertTrue(Material.MAKARNA in n4.materials)
+        assertTrue(Material.HALKA in n4.materials)
         assertFalse(Material.BAKLIYAT in n4.materials)
-        assertTrue(n4.steps.joinToString(" ").contains("makarna"))
+        assertTrue(n4.steps.joinToString(" ").contains("halka"))
+    }
+
+    @Test
+    fun `a10 kartondan kesilen sekillerle oynanir`() {
+        val a10 = byId("a10")!!
+        assertTrue(Material.KAGIT in a10.materials)
+        assertTrue(Material.MANDAL in a10.materials)
+        assertFalse(Material.BAKLIYAT in a10.materials)
+        assertTrue(a10.steps.joinToString(" ").contains("kartondan"))
     }
 
     @Test
@@ -181,6 +189,13 @@ class CatalogFeedbackTest {
         // Baba ile başka oyunlar da var
         assertTrue(all.count { it.title.contains("Baba") } >= 3)
         assertTrue(all.count { it.title.contains("Babayla") } >= 2)
+    }
+
+    @Test
+    fun `battaniyede oyuncak ayi 6-12 ay icin guvenli sekilde eklenir`() {
+        val y42 = byId("y42")!!
+        assertEquals(listOf(0, 1), y42.ages)
+        assertTrue(y42.tip.contains("bebeğinizi battaniyeye koymayın"))
     }
 
     @Test

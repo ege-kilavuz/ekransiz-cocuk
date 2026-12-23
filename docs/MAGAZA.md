@@ -10,7 +10,7 @@ ve mağaza formlarında verilecek yanıtları özetler.
 | Alan | Değer |
 |---|---|
 | Uygulama kimliği | `com.ekransizcocuk` |
-| Sürüm | `4.21` (versionCode `22`) |
+| Sürüm | `4.22` (versionCode `23`) |
 | minSdk / targetSdk | 24 / 35 |
 | Dil | Türkçe |
 | Fiyat | Ücretsiz |
@@ -167,13 +167,19 @@ $env:JAVA_HOME = "C:\Program Files\Microsoft\jdk-17.0.21.21-hotspot"
 
 ## 6. Sürüm notu şablonu
 
+> **4.22**
+> • Yerleşik etkinliklerin 59'una adım adım görseller eklendi (APK içinde, çevrimdışı)
+> • Kart kapağı, detay başlığı ve "Aşama aşama" bölümünde aynı görsel kullanılıyor
+> • 6-12 ay için "Battaniyede Oyuncak Ayı" etkinliği eklendi (toplam 101 etkinlik)
+> • n4 "İpe Halka Dizme" ve a10 "Renkli Mandal ve Kart Ayıklama" olarak görsellerle uyumlu güncellendi
+
 > **4.21**
-> • Etkinlik sayısı 59’dan 100’e çıkarıldı (41 yeni etkinlik)
+> • Etkinlik sayısı 59’dan 101’e çıkarıldı (42 yeni etkinlik)
 > • Şekil hafıza kartları (4-5, 6 yaş) ve baba-çocuk tamir/oyun etkinlikleri eklendi
 > • "Duygu ve Ruh Hali" adlandırması; duygu filtresinde kabul temelli duygu rehberi
 > • Bant ve ip güvenlik uyarıları ayrıldı; mandal+bakliyat etkinliğinde tek uyarı
 > • 23 geri bildirim maddesi uygulandı (yaş aralığı, adım, malzeme düzeltmeleri)
-> • Tüm etkinlikler dokümanı (MD + HTML) 100 etkinlikle yenilendi
+> • Tüm etkinlikler dokümanı (MD + HTML) 101 etkinlikle yenilendi
 
 > **4.17**
 > • Uygulama içi çevrimdışı "Tüm Etkinlikler" ekranı: 59+ etkinlik tek listede

@@ -71,7 +71,8 @@ enum class Material(
     BLOK("Bloklar / boş kutular", "🧱"),
     FENER("El feneri", "🔦"),
     DOGAL("Yaprak / taş", "🍂"),
-    MAKARNA("İçi delik makarna", "🍝", smallPart = true)
+    MAKARNA("İçi delik makarna", "🍝", smallPart = true),
+    HALKA("Büyük oyuncak halkalar", "⭕")
 }
 
 /** Günlük hayatın ekran verdiren anları. */

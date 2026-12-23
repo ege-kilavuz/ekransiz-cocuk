@@ -26,9 +26,11 @@ ekranını ekler: tüm etkinlikler, malzemeleri, adımları, ipuçları ve güve
 uyarılarıyla tek listede aranıp filtrelenir. Sürüm 4.18 uygulama içi **otomatik
 güncelleme** getirdi; 4.19–4.20 kalıcı imza anahtarı ve CI iyileştirmeleriyle
 geldi. Sürüm 4.21, değerlendirme geri
-bildirimlerini uygular: etkinlik sayısı **100’e** çıkar, duygu filtresi “Duygu ve
+bildirimlerini uygular: etkinlik sayısı **101’e** çıkar, duygu filtresi “Duygu ve
 Ruh Hali” olarak kabul temelli bir duygu rehberliğiyle yenilenir; bant/ip uyarıları,
 adımlar ve malzemeler düzeltilir. Baba-çocuk etkinlikleri ve şekil hafıza oyunu eklenir.
+Sürüm 4.22, yerleşik etkinliklerin 59'unun tamamına (6-12 ay, 13-24 ay, 2-3 yaş, 4-5 yaş, 5-6 yaş) **cihaza gömülü adım adım görseller**
+ekler: kart kapağı, detay başlığı ve “Aşama aşama” bölümünde çevrimdışı görünür.
 
 > KVKK anonim mod: isim, fotoğraf, konum veya hesap istenmez. Tüm veriler yalnızca
 > cihazdaki `SharedPreferences` alanında tutulur, sunucuya hiçbir şey gönderilmez.
@@ -130,14 +132,14 @@ ve **ruh haline özgü yorum** bulunur.
 | 4-5 Yaş | 12 | 12 | 21 | 37 |
 | 6 Yaş | 15 | 10 | 21 | 36 |
 
-Benzersiz toplam 160 etkinlik (100 yerleşik + 60 bulut). Her yaş × ruh hali hücresinde
+Benzersiz toplam 161 etkinlik (101 yerleşik + 60 bulut). Her yaş × ruh hali hücresinde
 en az 7 seçenek var; 6-24 ay için küçük parçalı (mandal/bakliye) etkinlikler otomatik gizlenir.
 
 Kendi kaynağını yayınlamak isteyenler için “İleri düzey” bölümü: URL, dosya, pano, örnek
 katalog, şablon. Bir adres girildiğinde otomatik güncelleme durur ve o kaynak kullanılır.
 Şema ve yayınlama seçenekleri: **[docs/KATALOG.md](docs/KATALOG.md)**.
 
-Yerleşik 100 etkinliğin tamamının açıklaması, malzemeleri, adımları ve güvenlik uyarıları
+Yerleşik 101 etkinliğin tamamının açıklaması, malzemeleri, adımları ve güvenlik uyarıları
 tek dosyada: **[docs/ETKINLIKLER.md](docs/ETKINLIKLER.md)**. Aynı içeriğin arama ve
 filtreli HTML sürümü: **[docs/etkinlikler.html](docs/etkinlikler.html)**
 (çevrimiçi: https://omurdinez.github.io/ekransiz-cocuk/etkinlikler.html).
@@ -185,7 +187,7 @@ app/src/main/java/com/ekransizcocuk/
 ├── MainActivity.kt              # Compose girişi + ViewModel fabrikası
 ├── data/
 │   ├── Models.kt                # Domain, Mood, Material, Context, AgeGroup, Activity, LogEntry, UserState
-│   ├── ActivityCatalog.kt       # 100 yerleşik etkinlik
+│   ├── ActivityCatalog.kt       # 101 yerleşik etkinlik
 │   ├── ActivityRegistry.kt      # yerleşik + dış katalog birleştirme (override/hide)
 │   ├── DefaultCatalogSources.kt # gömülü katalog adresleri (birincil + CDN yedeği)
 │   ├── CatalogImport.kt         # JSON/CSV ayrıştırma, doğrulama, şablon üretimi
@@ -272,7 +274,7 @@ Uzak kapak ve adım görselleri indirildikten sonra `cacheDir/covers` altında s
 internet yokken son görülen görseller açılmaya devam eder.
 
 ### Play Store hazırlığı
-Adaptive icon ve `roundIcon`, sürüm `4.21` / `versionCode 22`, isteğe bağlı
+Adaptive icon ve `roundIcon`, sürüm `4.22` / `versionCode 23`, isteğe bağlı
 `keystore.properties` tabanlı release imzası eklendi. Ayrıntılı kontrol listesi:
 **[docs/MAGAZA.md](docs/MAGAZA.md)** · gizlilik politikası:
 **[docs/GIZLILIK.md](docs/GIZLILIK.md)**.
@@ -546,7 +548,7 @@ uygulamayı silip yeniden kurmak gerekir; sonraki güncellemeler uygulama içind
 Bağımsız değerlendirme raporundaki 23 madde uygulandı; ayrıntılı madde-madde yanıt
 **[docs/GERI_BILDIRIM_YANITI.md](docs/GERI_BILDIRIM_YANITI.md)** dosyasında.
 
-- **Etkinlik sayısı 100:** 41 yeni etkinlik eklendi (`y1`–`y41`). Bunlar arasında
+- **Etkinlik sayısı 101:** 41 yeni etkinlik (`y1`–`y41`) ve görsellerle birlikte eklenen `y42` **Battaniyede Oyuncak Ayı** ile toplam 101. Bunlar arasında
   istenen **Şekil Hafıza Kartları** (4-5 ve 6 yaş) ile baba-çocuk etkinlikleri
   (**Babayla Tamir Atölyesi**, **Baba ile Uçak Oyunu**, **Baba ile Yön ve Harita
   Oyunu**, **Babayla Sandviç Ustası**, **Baba ile Otopark Gözlemi**) ve 6-12 ay için
@@ -563,10 +565,46 @@ Bağımsız değerlendirme raporundaki 23 madde uygulandı; ayrıntılı madde-m
   güncellemeleri. Makarna için yeni `MAKARNA` malzemesi eklendi; `BLOK` etiketi
   “Bloklar / boş kutular” oldu; 58 numaralı etkinlik 18 ile benzerliği kaldırılarak
   “Çamaşır Sepeti Sıralama” olarak yeniden yazıldı.
-- **Dokümanlar:** `docs/ETKINLIKLER.md` ve `docs/etkinlikler.html` 100 etkinlikle
+- **Dokümanlar:** `docs/ETKINLIKLER.md` ve `docs/etkinlikler.html` 101 etkinlikle
   yeniden üretildi.
 - **Açık madde — “Ekran Yerine Sen” filmi:** Video, depo dışındaki bir üretim
   betiğiyle hazırlanan statik bir medya dosyasıdır; bu sürümde içeriği yeniden
   kurgulanmadı. Rapordaki baba/anne temsili ve “çocuk kendi kendine sakinleşsin”
   mesajına dair geri bildirim, videonun yeniden çekilmesi/kurgulanması gereken bir
   sonraki adım olarak kayda geçti (`docs/GERI_BILDIRIM_YANITI.md`).
+
+---
+
+## 21. Gömülü etkinlik görselleri (4.22)
+
+Yerleşik etkinliklerin **59'une** hazırlanan adım adım görseller (900×1350 WebP)
+APK içine gömüldü (`res/drawable-nodpi/ec_*.webp`). Eşleme `ActivityImages.kt`
+içindeki `storyboards` haritasındadır; internet, izin veya indirme gerekmez.
+
+Görseller üç yerde görünür:
+
+- **Kart kapağı:** `ActivityCover` cihazdan eklenen fotoğraf ve uzak `imageUrl`
+  yoksa gömülü görseli kullanır.
+- **Detay başlığı:** `ActivityHero` gömülü görseli gösterir.
+- **“Aşama aşama görsel”:** `ActivitySteps` görseli kırpmadan gösterir.
+
+Görseller 4 panelli şeritlere ek olarak 3 adımlı infografik sayfası biçimindedir;
+altyazıda etkinlik adı, yaş grubu, kazanım ve ebeveyn ipucu yer alır.
+
+- **6-12 ay / 13-24 ay (20 etkinlik):** a1, a2, a3, a4, a5, a6, b1, b2, b3, b4, b5,
+  b6, d1, d3, d5, d7, d9, d11, d13, d15, n2, n7, n14
+- **2-3 yaş (21 etkinlik):** a7, a8, a9, b7, b8, b9, d2, d4, d6, d8, d10, d12, d14,
+  d16, n3, n5, n8, n9, n11, n12, n13
+- **4-5 yaş (8 etkinlik):** a10, a11, a12, b10, b11, b12, n4, n10
+- **5-6 yaş (5 etkinlik):** a13, a14, b13, b14, b15
+- **6-12 ay için yeni etkinlik:** `y42` **Battaniyede Oyuncak Ayı** (görselle birlikte
+  eklendi; yalnızca oyuncak sallanır, bebek battaniyeye konmaz).
+
+Görsellerle uyum için bazı etkinlikler güncellendi:
+
+- **n4** → “İpe Halka Dizme” (kısa bağ + büyük oyuncak halkalar; yeni `HALKA` malzemesi)
+- **a10** → “Renkli Mandal ve Kart Ayıklama” (kartondan kesilen büyük şekiller + büyük
+  mandal; küçük parça riski kalktı)
+- **a11, a12, b10, b11, b12, n10** adım/ipuçları görsellerle hizalandı
+- **a14** adımı görseldeki “yolu yürüsün, sonra durup ezberden tarif etsin” biçimine
+  getirildi

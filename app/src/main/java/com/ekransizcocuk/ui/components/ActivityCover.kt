@@ -190,6 +190,15 @@ fun ActivityCover(
             emojiSize = emojiSize
         )
 
+        ActivityImages.storyboard(activity.id) != null -> Image(
+            painter = androidx.compose.ui.res.painterResource(
+                ActivityImages.storyboard(activity.id)!!
+            ),
+            contentDescription = activity.title,
+            modifier = modifier,
+            contentScale = ContentScale.Crop
+        )
+
         else -> ActivityArt(
             activity = activity,
             modifier = modifier,

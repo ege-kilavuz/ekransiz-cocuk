@@ -8,7 +8,7 @@ listeyi (web sürümü sırası) esas alır.
 
 | Geri bildirim | Yapılan |
 |---|---|
-| Etkinlik sayısı 59; 100’e çıkarılması önerisi | **100 etkinliğe** çıkarıldı (41 yeni: `y1`–`y41`). |
+| Etkinlik sayısı 59; 100’e çıkarılması önerisi | **101 etkinliğe** çıkarıldı (41 yeni `y1`–`y41` + görsellerle `y42`). |
 | Basit şekillerle hafıza oyunu (4-5, 6 yaş) | **Şekil Hafıza Kartları** (`y1`) eklendi; 4-5 ve 6 yaş. |
 | Baba-çocuk oyunu örneği (tamir) | **Babayla Tamir Atölyesi** (`y2`, 4-5 ve 6 yaş) başta olmak üzere 5 baba odaklı etkinlik eklendi: **Baba ile Uçak Oyunu** (`y4`), **Baba ile Yön ve Harita Oyunu** (`y30`), **Babayla Sandviç Ustası** (`y31`), **Baba ile Otopark Gözlemi** (`y32`). |
 | İçeriklerin daha çok anne-çocuk ikilisine hitap etmesi | Yeni etkinliklerde “baba” açıkça özne yapıldı; mevcut etkinliklerde ebeveyn dili nötr (“ebeveyn” / “baba ya da anne”) kullanılıyor. |
@@ -34,8 +34,7 @@ listeyi (web sürümü sırası) esas alır.
 5. **8 numaralı oyun “köpüklü su” diyor ama köpük yok.** Başlık içerikle uyumlu hâle
    getirildi: **“Süngerle Su Sıkma Oyunu”**.
 6. **9 numaralı oyunun ipucu.** “içinde ne hissediyorsun?” → **“sen ne hissediyorsun?”**.
-7. **10 numaralı oyunda iki güvenlik açıklaması.** Mandal + bakliyat kombinasyonunda küçük
-   parça uyarısı tekilleştirildi; artık **tek uyarı** gösteriliyor.
+7. **10 numaralı oyunda iki güvenlik açıklaması.** Mandal + bakliyat kombinasyonundaki küçük parça riski kaldırıldı: etkinlik, görseliyle uyumlu olarak **“Renkli Mandal ve Kart Ayıklama”** biçiminde güncellendi (kartondan kesilen büyük fasulye şekilleri + büyük mandal). Böylece **tek uyarı** gösteriliyor.
 8. **14 numaralı oyun “gözü kapalı tarif etsin”.** Adım netleştirildi: çocuk yolu bir kez
    yürür; ardından gözlerini kapatıp yolu ebeveynden dinler ve tarife göre yürümeyi dener.
 9. **19 numaralı oyunda parmak oyunu önerisi.** Adıma iki örnek eklendi: **“Örümcek”** ve
@@ -60,8 +59,9 @@ listeyi (web sürümü sırası) esas alır.
     olarak düzenlendi.
 19. **47 numaralı oyunda köpük çubuğu.** Adım “Köpük çubuğu ya da pipetle sabun köpüğünü
     çocuğun göz hizasında oluşturun.” şeklinde, kullanılan aracı açıklayacak biçimde yazıldı.
-20. **49 numaralı oyunda nohut/fasulye ipe dizilmiyor.** Etkinlik **“İpe Makarna Dizme”**
-    olarak güncellendi; yeni **İçi delik makarna** (`MAKARNA`) malzemesi eklendi.
+20. **49 numaralı oyunda nohut/fasulye ipe dizilmiyor.** Etkinlik **“İpe Halka Dizme”**
+    olarak güncellendi: kısa bir bağ ve **büyük oyuncak halkalar** (`HALKA`) kullanılıyor,
+    halkalar renge göre ayrılıp “iki sarı, bir mavi” gibi bir sırayla diziliyor.
 21. **51 numaralı oyunda “yumuşak blok”.** Adım “evdeki büyük bloklar ya da boş
     karton/ayakkabı kutuları” olarak yeniden yazıldı; `BLOK` malzemesinin etiketi
     **“Bloklar / boş kutular”** oldu.

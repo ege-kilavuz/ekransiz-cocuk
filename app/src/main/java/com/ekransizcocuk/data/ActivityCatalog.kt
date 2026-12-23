@@ -168,41 +168,43 @@ object Catalog {
         tip = "“Şu an yüzün nasıl görünüyor, sen ne hissediyorsun?” diye sorarak duygusal okuryazarlığı güçlendirin.",
     ),
 
-    Activity(
+        Activity(
         id = "a10",
-        title = "Renkli Mandal ve Bakliyat Ayıklama",
+        title = "Renkli Mandal ve Kart Ayıklama",
         ages = listOf(3),
         moods = listOf(Mood.SIKILMIS),
         domain = Domain.MOTOR,
-        materials = listOf(Material.MANDAL, Material.BAKLIYAT),
-        prepMinutes = 3,
-        gains = listOf("Kıskaçlama (kalem tutma hazırlığı)", "sınıflama"),
+        materials = listOf(Material.MANDAL, Material.KAGIT),
+        prepMinutes = 2,
+        gains = listOf("Parmakları kontrollü kullanma", "gruplama"),
         value = "Sorumluluk ve yardımlaşma",
         steps = listOf(
-            "Karışık nohut ve fasulyeyi bir kaba koyun.",
-            "Mandalı kıskaç gibi kullanarak ikisini ayırmasını isteyin.",
-            "Her türü ayrı kaba yerleştirin.",
+            "Büyük, renkli fasulye şekillerini kartondan kesin.",
+            "Büyük bir mandalla bir kartı tutmayı gösterin.",
+            "Kartları renklerine göre ayırıp kaplara taşıyın.",
         ),
-        tip = "“Ben yemeği hazırlarken senin de renkleri ayırman mutfak işimize büyük katkı sağladı, teşekkür ederim” diyerek aidiyetini güçlendirin.",
+        tip = "Mandalı açmak zor gelirse kartları eliyle taşıyabilir.",
     ),
-    Activity(
+
+        Activity(
         id = "a11",
         title = "Yastık Engel Parkuru",
         ages = listOf(3),
         moods = listOf(Mood.ENERJIK),
         domain = Domain.BIL,
         materials = listOf(Material.MINDER, Material.BANT),
-        prepMinutes = 3,
-        gains = listOf("Planlama", "denge", "sıralama"),
+        prepMinutes = 2,
+        gains = listOf("Hareketleri sırasıyla hatırlama", "denge", "planlama"),
         value = "Azim",
         steps = listOf(
-            "Yastıklarla engel, bantla başlangıç ve bitiş çizgisi yapın.",
-            "Parkuru birlikte yürüyüp sıralamayı konuşun.",
-            "Çocuk sırayı kendi söyleyerek tekrar etsin.",
+            "Yastıkları yere dizin. Başlangıç ve bitişi bantla işaretleyin.",
+            "Parkuru birlikte geçin. Adımları sırayla anlatın.",
+            "Bu kez çocuğunuz ne yapacağını söyleyerek ilerlesin.",
         ),
-        tip = "“Önce yastığın üstünden, sonra çizgiye… Planını çok iyi hatırlıyorsun!” diyerek planlama çabasını övün.",
+        tip = "“Sırada ne var?” diye sorun. Parkuru kendi hızında bitirsin.",
     ),
-    Activity(
+
+        Activity(
         id = "a12",
         title = "Duygu Kavanozu",
         ages = listOf(3),
@@ -210,15 +212,16 @@ object Catalog {
         domain = Domain.DIL,
         materials = listOf(Material.KAVANOZ, Material.KAGIT),
         prepMinutes = 3,
-        gains = listOf("Duygu adlandırma", "ifade edici dil"),
+        gains = listOf("Duyguları adlandırma ve ifade etme", "ifade edici dil"),
         value = "Empati",
         steps = listOf(
-            "Kağıt parçalarına farklı yüz ifadeleri çizin.",
-            "Çocuk bugün hissettiği duyguyu seçip kavanoza atsın.",
-            "Neden öyle hissettiğini sorun ve dinleyin.",
+            "Kâğıtlara farklı yüz ifadeleri çizin.",
+            "Çocuğunuz bugün hissettiği duyguyu seçip kırılmaz kavanoza atsın.",
+            "“Bugün neden böyle hissettin?” diye sorun ve dinleyin.",
         ),
-        tip = "Yargılamadan dinleyin: “Kızgın hissetmişsin, bunu bana anlattığın için teşekkür ederim.”",
+        tip = "Yargılamadan dinleyin. “Bunu benimle paylaştığın için teşekkür ederim.” deyin.",
     ),
+
     Activity(
         id = "a13",
         title = "Duygu Kartları ve Hikâye Tamamlama",
@@ -236,7 +239,7 @@ object Catalog {
         ),
         tip = "“Çok güzel olmuş” demek yerine “Buradaki karakter şu an ne hissediyor olabilir? Onu ne sakinleştirir?” diye sorarak duygusal okuryazarlığını destekleyin.",
     ),
-        Activity(
+            Activity(
         id = "a14",
         title = "Bant Labirenti ve Hafıza Yolu",
         ages = listOf(4),
@@ -247,12 +250,13 @@ object Catalog {
         gains = listOf("Çalışma belleği", "plan yapma", "denge"),
         value = "Öz denetim",
         steps = listOf(
-            "Zemine bantla basit bir labirent çizin.",
-            "Çocuk yolu bir kez yürüsün; ardından gözlerini kapatıp yolu sizden dinlesin ve tarifinize göre yürümeyi denesin.",
-            "Kuralı değiştirip yeni yol çizmesini isteyin.",
+            "Yere bantla kısa bir labirent çizin.",
+            "Çocuk yolu bir kez yürüsün; sonra durup yolu ezberden tarif etsin.",
+            "Birlikte yeni bir yol çizip tekrar deneyin.",
         ),
-        tip = "Yanlış yolda “Yanlış” yerine “Bu yol çıkmaz çıktı, yeni bir plan düşünelim” diyerek hatayı öğrenme fırsatına çevirin.",
+        tip = "Bir çıkmaza girerseniz birlikte başka bir yol arayın.",
     ),
+
 
     Activity(
         id = "d1",
@@ -556,25 +560,26 @@ object Catalog {
         tip = "Zorlandığında “Bu zor, ama sen çok uğraşıyorsun” diyerek çabayı görünür kılın.",
     ),
 
-        Activity(
+            Activity(
         id = "b10",
         title = "Minder Adaları Atlayışı",
         ages = listOf(3),
         moods = listOf(Mood.ENERJIK),
         domain = Domain.MOTOR,
-        materials = listOf(Material.BANT, Material.MINDER),
-        prepMinutes = 2,
-        gains = listOf("Denge", "planlama", "kas gücü"),
+        materials = listOf(Material.MINDER),
+        prepMinutes = 1,
+        gains = listOf("Mesafeyi kestirme", "denge kurma", "kas gücü"),
         value = "Azim",
         steps = listOf(
-            "Mindeleri zemine adalar gibi serin; aralarına bantla başlangıç ve bitiş çizgisi yapıştırın.",
-            "Adalar arasında zıplamasını isteyin.",
-            "Mesafeyi kademeli artırın.",
+            "Yere kaymayan minderleri yan yana dizin.",
+            "Bir adadan diğerine geçmesini isteyin.",
+            "Hazırsa arayı biraz açıp yeniden deneyin.",
         ),
-        tip = "“Zorlu bir atlayışı denedin, vazgeçmedin!” diyerek azmi adlandırın.",
+        tip = "Minderleri sabitleyin. Elini tutarak başlamayı önerin.",
     ),
 
-    Activity(
+
+        Activity(
         id = "b11",
         title = "Yüzer mi Batar mı Deneyi",
         ages = listOf(3),
@@ -582,16 +587,17 @@ object Catalog {
         domain = Domain.BIL,
         materials = listOf(Material.SU, Material.KAP, Material.KASIK),
         prepMinutes = 2,
-        gains = listOf("Tahmin", "gözlem", "neden-sonuç"),
+        gains = listOf("Tahminini gözlemle karşılaştırma", "gözlem", "neden-sonuç"),
         value = "Merak",
         steps = listOf(
-            "Kaba su doldurun, 3 cm’den büyük nesneler seçin (kaşık, plastik kap).",
-            "Önce “yüzer mi batar mı?” tahmin etsin.",
-            "Atarak sonucu birlikte gözlemleyin.",
+            "Bir kaba az su koyun. Büyük bir kaşık ve plastik kap seçin.",
+            "“Sence hangisi yüzer, hangisi batar?” diye sorun.",
+            "Nesneleri sırayla suya bırakıp sonucu izleyin.",
         ),
-        tip = "Tahmin tutmasa bile “Düşünerek tahmin ettin, şimdi bir şey öğrendik” deyin.",
+        tip = "“Nasıl anladın?” diye sorun. Su başında yanından ayrılmayın.",
     ),
-        Activity(
+
+                Activity(
         id = "b12",
         title = "Gizli Resim Bulmaca",
         ages = listOf(3, 4),
@@ -599,15 +605,17 @@ object Catalog {
         domain = Domain.BIL,
         materials = listOf(Material.KAGIT),
         prepMinutes = 1,
-        gains = listOf("Dikkat", "sınıflama", "hayal gücü"),
+        gains = listOf("Parçadan bütünü tahmin etme", "dikkat", "hayal gücü"),
         value = "Yaratıcılık",
         steps = listOf(
-            "Kağıda basit bir şeklin yarısını çizin (örneğin üçgenin yarısı ya da güneşin bir kısmı).",
-            "Diğer yarısını çocuk tamamlasın.",
-            "Sırayla yeni şekiller çizip tahmin edin.",
+            "Kâğıda bir şeklin yarısını çizin (örneğin üçgenin yarısı).",
+            "Diğer yarısını çocuğunuz tamamlasın.",
+            "Yeni şekiller çizip sırayla tahmin edin.",
         ),
-        tip = "“Bu çizgiyi nasıl düşündün?” diye sorarak süreci merak edin.",
+        tip = "Çizim farklı bir şeye dönüşürse öyküsünü dinleyin.",
     ),
+
+
 
     Activity(
         id = "b13",
@@ -859,23 +867,24 @@ object Catalog {
         ),
         tip = "Gölgeyi büyüttüğünde “Feneri uzaklaştırınca gölge küçüldü, bunu sen keşfettin!” diyerek nedeni adlandırın.",
     ),
-        Activity(
+            Activity(
         id = "n4",
-        title = "İpe Makarna Dizme",
+        title = "İpe Halka Dizme",
         ages = listOf(3, 4),
         moods = listOf(Mood.SIKILMIS),
         domain = Domain.MOTOR,
-        materials = listOf(Material.IP, Material.MAKARNA),
-        prepMinutes = 2,
-        gains = listOf("İnce motor", "sıralama", "sabır"),
+        materials = listOf(Material.IP, Material.HALKA),
+        prepMinutes = 1,
+        gains = listOf("Renk sırasını izleme", "iki eli birlikte kullanma", "ince motor"),
         value = "Sabır",
         steps = listOf(
-            "İpin ucuna bir düğüm atın, diğer ucunu bantla sabitleyin.",
-            "İçi delik makarnaları renklerine göre (ya da boyanmışsa) ayırın.",
-            "“İki makarna, bir boncuk” gibi bir sıra söyleyip dizmesini isteyin.",
+            "Kısa bir bağ ve büyük oyuncak halkalar hazırlayın.",
+            "Halkaları renklerine göre ayırın.",
+            "“İki sarı, bir mavi” gibi bir sıra seçip birlikte dizin.",
         ),
-        tip = "Sırayı şaşırdığında “Planını hatırlamaya çalışıyorsun, istersen birlikte bakalım” diyerek hatayı güvenli bir öğrenme anına çevirin.",
+        tip = "Kısa bağı birlikte tutun. İşiniz bitince tüm parçaları kaldırın.",
     ),
+
 
     Activity(
         id = "n5",
@@ -964,7 +973,7 @@ object Catalog {
         ),
         tip = "Dengesini kaybettiğinde “Düşmeden önce toparlandın!” diyerek bedenini kontrol etme çabasını adlandırın.",
     ),
-    Activity(
+        Activity(
         id = "n10",
         title = "Duygu Maskesi Atölyesi",
         ages = listOf(3, 4),
@@ -972,15 +981,16 @@ object Catalog {
         domain = Domain.DIL,
         materials = listOf(Material.KAGIT),
         prepMinutes = 2,
-        gains = listOf("Duygu adlandırma", "ifade edici dil", "yaratıcılık"),
+        gains = listOf("Duyguları çizim ve öyküyle anlatma", "duygu adlandırma", "yaratıcılık"),
         value = "Empati",
         steps = listOf(
-            "Kağıttan bir maske kesin, göz yerlerini açın.",
-            "Mutlu, üzgün, kızgın yüzlerden birini birlikte çizin.",
-            "Maskeyi takıp “Bu kişi ne hissediyor, onu ne rahatlatır?” diye sorun.",
+            "Kâğıttan maske kesin. Göz yerlerini siz açın.",
+            "Bir duygu seçip yüz ifadesini maskeye çizin.",
+            "“Bu kişi ne hissediyor? Ona ne iyi gelir?” diye sorun.",
         ),
-        tip = "“Kızgın maskeyi sen seçtin; bugün sen de böyle hissetmiş olabilir misin?” diye nazikçe bağlantı kurun.",
+        tip = "Maskeyi siz kesin. Çocuğunuz dilerse elinde tutsun.",
     ),
+
         Activity(
         id = "n11",
         title = "Buz Küpü ile Renk Avı",
@@ -1762,6 +1772,24 @@ object Catalog {
             "Çocuk da feneri tutup hikâyeye bir cümle eklesin.",
         ),
         tip = "Yatmadan önce yavaş ses ve loş ışık sakinleşmeyi destekler; hikâyeyi hep aynı cümleyle bitirmek güven verir.",
+    ),
+
+    Activity(
+        id = "y42",
+        title = "Battaniyede Oyuncak Ayı",
+        ages = listOf(0, 1),
+        moods = listOf(Mood.HIRCIN),
+        domain = Domain.MOTOR,
+        materials = listOf(Material.BATTANIYE),
+        prepMinutes = 1,
+        gains = listOf("Hareketi gözle takip etme", "ritim dinleme", "sakinleşme"),
+        value = "Güvenli bağlanma",
+        steps = listOf(
+            "Battaniyeyi yere serin. Üstüne bir oyuncak ayı koyun.",
+            "Battaniyenin kenarını yavaşça kaldırıp ayıyı sallayın.",
+            "Sallanma ritmini yavaşlatarak ayının “uyuduğunu” söyleyin.",
+        ),
+        tip = "Yalnızca oyuncak sallanır, bebeğinizi battaniyeye koymayın. Bebeğiniz sallanan ayıyı gözleriyle takip ederken yanında kalın.",
     ),
 
     )
